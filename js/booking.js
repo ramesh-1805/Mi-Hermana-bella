@@ -201,7 +201,7 @@
 
       const expLabel =
         booking.experience === 'trilogia'
-          ? 'Degustación «Trilogía Ámbar»'
+          ? 'Degustación «Trilogía Rosé»'
           : 'Mesa en Salón a la Carta';
       const guestsLabel = booking.guests === 1 ? '1 comensal' : `${booking.guests} comensales`;
       document.getElementById('summary-experience').textContent = `${guestsLabel} · ${expLabel}`;
@@ -379,7 +379,7 @@
         form.querySelector('input[name="experience"]:checked')?.value || 'carta';
 
       window.setTimeout(() => {
-        const randomCode = `AMB-${Math.floor(1000 + Math.random() * 9000)}`;
+        const randomCode = `TFM-${Math.floor(1000 + Math.random() * 9000)}`;
         currentBooking = {
           code: randomCode,
           experience: selectedExp,
@@ -429,13 +429,13 @@
         const icsLines = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//Maison Ambar//Salon de Degustacion//ES',
+          'PRODID:-//Tu Felicidad en Cada Mordida//Salon de Degustacion//ES',
           'BEGIN:VEVENT',
-          `UID:${currentBooking.code}@maisonambar.es`,
+          `UID:${currentBooking.code}@tufelicidadencadamordida.com`,
           `DTSTAMP:${toICSStamp(new Date())}`,
           `DTSTART:${toICSStamp(startDate)}`,
           `DTEND:${toICSStamp(endDate)}`,
-          `SUMMARY:Mesa en Maison Ámbar (${currentBooking.code})`,
+          `SUMMARY:Mesa en Tu Felicidad en Cada Mordida (${currentBooking.code})`,
           `LOCATION:Calle de Fernando VI 18\\, 28004 Madrid`,
           `DESCRIPTION:Reserva para ${currentBooking.guests} personas. Pieza apartada: ${
             currentBooking.pastry || 'Elección en salón'

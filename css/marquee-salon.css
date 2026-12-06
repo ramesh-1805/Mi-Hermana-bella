@@ -1,18 +1,17 @@
 /* ==========================================================================
-   MAISON ÁMBAR — MARQUEE EDITORIAL DE PRENSA Y COMENSALES, SALÓN Y FOOTER
+   TU FELICIDAD EN CADA MORDIDA — MARQUEE CACAO-RUBÍ, SALÓN Y FOOTER
    ========================================================================== */
 
-/* ---------------- Sección Nocturna de Reseñas ---------------- */
+/* ---------------- Sección Nocturna Cacao-Borgoña con Luz Rosa ---------------- */
 .reviews-section {
   position: relative;
   background:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(180, 92, 30, 0.16), transparent 68%),
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(196, 56, 112, 0.22), transparent 68%),
     var(--bg-espresso);
   color: var(--text-on-dark);
   overflow: hidden;
 }
 
-/* Cinta editorial superior de reconocimientos gastronómicos */
 .press-ribbon {
   display: flex;
   flex-wrap: wrap;
@@ -20,8 +19,8 @@
   gap: 0.75rem 2.5rem;
   padding: 0.95rem var(--gutter);
   margin-bottom: clamp(2.75rem, 5vw, 4rem);
-  border-block: 1px solid rgba(227, 163, 98, 0.2);
-  background: rgba(255, 248, 238, 0.025);
+  border-block: 1px solid rgba(247, 158, 189, 0.24);
+  background: rgba(255, 240, 246, 0.035);
   font-size: 0.74rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -55,8 +54,8 @@
   gap: 0.85rem;
   padding: 0.55rem 1.15rem;
   border-radius: var(--radius-pill);
-  background: rgba(249, 243, 234, 0.05);
-  border: 1px solid rgba(227, 163, 98, 0.24);
+  background: rgba(255, 246, 249, 0.06);
+  border: 1px solid rgba(247, 158, 189, 0.3);
 }
 
 .rating-summary__score {
@@ -81,7 +80,7 @@
   font-size: 0.82rem;
 }
 
-/* ---------------- Marquee Escultórico ---------------- */
+/* ---------------- Marquee ---------------- */
 .marquee-shell {
   display: grid;
   gap: 1.35rem;
@@ -151,7 +150,6 @@
   }
 }
 
-/* Tarjetas de testimonio con comilla ornamental y etiqueta de pieza degustada */
 .review-card {
   position: relative;
   width: clamp(19.5rem, 33vw, 26.5rem);
@@ -161,14 +159,14 @@
   justify-content: space-between;
   gap: 1.15rem;
   padding: 1.75rem 1.85rem;
-  background: linear-gradient(165deg, rgba(40, 27, 20, 0.95) 0%, rgba(26, 17, 12, 0.98) 100%);
-  border: 1px solid rgba(249, 243, 234, 0.11);
+  background: linear-gradient(165deg, rgba(58, 25, 39, 0.95) 0%, rgba(38, 15, 25, 0.98) 100%);
+  border: 1px solid rgba(247, 158, 189, 0.16);
   border-radius: var(--radius-lg);
   transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
 }
 
 .review-card:hover {
-  border-color: rgba(227, 163, 98, 0.42);
+  border-color: rgba(247, 158, 189, 0.5);
   transform: translateY(-2px);
 }
 
@@ -181,14 +179,14 @@
   font-style: italic;
   font-size: 4.2rem;
   line-height: 1;
-  color: rgba(227, 163, 98, 0.2);
+  color: rgba(247, 158, 189, 0.24);
   pointer-events: none;
 }
 
 .review-card--press {
-  background: linear-gradient(145deg, #362216 0%, #1e130d 100%);
-  border-color: rgba(227, 163, 98, 0.38);
-  box-shadow: inset 0 0 0 1px rgba(227, 163, 98, 0.1);
+  background: linear-gradient(145deg, #522037 0%, #2b111d 100%);
+  border-color: rgba(247, 158, 189, 0.44);
+  box-shadow: inset 0 0 0 1px rgba(247, 158, 189, 0.12);
 }
 
 .review-card__top {
@@ -211,9 +209,9 @@
   letter-spacing: 0.05em;
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-pill);
-  background: rgba(249, 243, 234, 0.07);
-  color: #e9cbb0;
-  border: 1px solid rgba(227, 163, 98, 0.2);
+  background: rgba(247, 158, 189, 0.12);
+  color: #ffc8dc;
+  border: 1px solid rgba(247, 158, 189, 0.28);
 }
 
 .review-card__press-tag {
@@ -224,9 +222,9 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  background: rgba(227, 163, 98, 0.18);
-  color: var(--accent-gold-bright);
-  border: 1px solid rgba(227, 163, 98, 0.34);
+  background: rgba(247, 158, 189, 0.2);
+  color: #ffc8dc;
+  border: 1px solid rgba(247, 158, 189, 0.4);
 }
 
 .review-card__quote {
@@ -242,7 +240,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding-top: 0.9rem;
-  border-top: 1px solid rgba(249, 243, 234, 0.09);
+  border-top: 1px solid rgba(255, 246, 249, 0.1);
 }
 
 .review-card__author-info {
@@ -329,10 +327,10 @@
 
 .atelier-pass {
   padding: clamp(1.65rem, 3.2vw, 2.35rem);
-  background: radial-gradient(circle at 100% 0%, #2a1b13 0%, var(--bg-espresso) 72%);
+  background: radial-gradient(circle at 100% 0%, #4a1e33 0%, var(--bg-espresso) 72%);
   color: var(--text-on-dark);
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(227, 163, 98, 0.28);
+  border: 1px solid rgba(247, 158, 189, 0.32);
   box-shadow: var(--shadow-lg);
 }
 
@@ -356,9 +354,9 @@
   font-size: 0.72rem;
   padding: 0.22rem 0.68rem;
   border-radius: var(--radius-pill);
-  background: rgba(227, 163, 98, 0.16);
-  border: 1px solid rgba(227, 163, 98, 0.3);
-  color: #f3c99b;
+  background: rgba(247, 158, 189, 0.18);
+  border: 1px solid rgba(247, 158, 189, 0.36);
+  color: #ffc8dc;
 }
 
 .atelier-pass__title {
@@ -392,11 +390,11 @@
 
 /* ---------------- Footer Editorial ---------------- */
 .site-footer {
-  background: #0e0906;
+  background: #1a0910;
   color: var(--text-on-dark-muted);
   padding-top: 4rem;
   padding-bottom: 2.35rem;
-  border-top: 1px solid rgba(227, 163, 98, 0.18);
+  border-top: 1px solid rgba(247, 158, 189, 0.22);
 }
 
 .footer-inner {

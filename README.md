@@ -1,6 +1,6 @@
-# Maison Ámbar — Alta Pastelería & Salón de Degustación
+# Tu Felicidad en Cada Mordida ❤️🫶🏻 — Pastelería & Repostería
 
-Proyecto web de producción dividido de forma modular en **HTML5 semántico, CSS moderno y JavaScript puro (ES2022+)**, con **cero dependencias externas** y compatible tanto abriendo `index.html` directamente (`file://`) como mediante servidor HTTP.
+Proyecto web de producción dividido de forma modular en **HTML5 semántico, CSS moderno y JavaScript puro (ES2022+)**, con **cero dependencias externas** y una identidad cromática en **Rosa Pétalo/Frambuesa, Crema Vainilla y Cacao Borgoña**.
 
 ## Estructura modular de la carpeta `maison-ambar`
 

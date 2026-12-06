@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAISON ÁMBAR — STICKY HEADER EN CÁPSULA FLOTANTE Y HERO CINEMATOGRÁFICO
+   TU FELICIDAD EN CADA MORDIDA — CÁPSULA STICKY HEADER Y HERO ROSÉ/CACAO
    ========================================================================== */
 
 /* ---------------- Sticky Header Flotante Tipo Cápsula ---------------- */
@@ -8,7 +8,7 @@
   top: clamp(0.65rem, 1.8vh, 1.15rem);
   inset-inline: 0;
   z-index: 60;
-  pointer-events: none; /* Solo la cápsula captura eventos */
+  pointer-events: none;
   transition: top var(--dur-base) var(--ease-out);
 }
 
@@ -27,16 +27,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.55rem 0.65rem 0.55rem 1rem;
+  padding: 0.52rem 0.65rem 0.52rem 0.95rem;
   border-radius: var(--radius-pill);
   color: var(--text-on-dark);
-  background: rgba(20, 13, 9, 0.62);
+  background: rgba(35, 14, 23, 0.66);
   backdrop-filter: blur(18px) saturate(145%);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgba(227, 163, 98, 0.26);
+  border: 1px solid rgba(247, 158, 189, 0.34);
   box-shadow:
-    0 14px 36px -10px rgba(8, 4, 2, 0.45),
-    inset 0 1px 0 rgba(255, 248, 240, 0.08);
+    0 14px 36px -10px rgba(24, 6, 15, 0.48),
+    inset 0 1px 0 rgba(255, 244, 248, 0.1);
   transition:
     background-color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
@@ -47,19 +47,19 @@
 
 .site-header.is-scrolled .header-inner,
 .site-header.is-menu-open .header-inner {
-  background: rgba(252, 249, 244, 0.9);
+  background: rgba(255, 248, 251, 0.93);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   color: var(--text-primary);
-  border-color: rgba(26, 17, 12, 0.13);
+  border-color: rgba(179, 40, 96, 0.18);
   box-shadow: var(--shadow-capsule);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  flex-shrink: 0;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .brand__monogram {
@@ -67,67 +67,72 @@
   place-items: center;
   width: 2.3rem;
   height: 2.3rem;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: linear-gradient(145deg, rgba(227, 163, 98, 0.22), rgba(20, 13, 9, 0.6));
-  border: 1px solid rgba(227, 163, 98, 0.55);
+  background: linear-gradient(145deg, rgba(247, 158, 189, 0.28), rgba(35, 14, 23, 0.7));
+  border: 1px solid rgba(247, 158, 189, 0.65);
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: var(--text-on-dark);
   transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
 }
 
 .site-header.is-scrolled .brand__monogram,
 .site-header.is-menu-open .brand__monogram {
-  background: var(--bg-espresso);
-  border-color: var(--bg-espresso);
-  color: #f4cda2;
+  background: var(--accent-amber);
+  border-color: var(--accent-amber);
+  color: #fffdfa;
 }
 
 .brand__text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand__name {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.18rem;
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  line-height: 1.04;
+  letter-spacing: 0.005em;
 }
 
 .brand__meta {
-  font-size: 0.63rem;
-  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.74;
-  margin-top: 0.16rem;
+  opacity: 0.8;
+  margin-top: 0.14rem;
 }
 
-@media (max-width: 38rem) {
+@media (max-width: 40rem) {
   .header-capsule-wrap {
-    width: calc(100% - 1.25rem);
+    width: calc(100% - 1.15rem);
   }
 
   .header-inner {
-    padding: 0.42rem 0.48rem 0.42rem 0.7rem;
-    gap: 0.45rem;
+    padding: 0.4rem 0.45rem 0.4rem 0.65rem;
+    gap: 0.42rem;
   }
 
   .brand {
-    gap: 0.48rem;
+    gap: 0.45rem;
+    flex: 1 1 auto;
   }
 
   .brand__monogram {
-    width: 2rem;
-    height: 2rem;
-    font-size: 0.88rem;
+    width: 1.95rem;
+    height: 1.95rem;
+    font-size: 0.84rem;
   }
 
   .brand__name {
-    font-size: 1.12rem;
+    font-size: 0.95rem;
+    line-height: 1.06;
+    max-width: 9.8rem;
   }
 
   .brand__meta {
@@ -135,12 +140,12 @@
   }
 }
 
-/* Navegación interna tipo píldora */
+/* Navegación interna tipo píldora rosada */
 .primary-nav {
   display: none;
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 62rem) {
   .primary-nav {
     display: block;
   }
@@ -149,26 +154,26 @@
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   padding: 0.22rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 240, 246, 0.07);
+  border: 1px solid rgba(247, 158, 189, 0.14);
 }
 
 .site-header.is-scrolled .nav-list {
-  background: rgba(26, 17, 12, 0.045);
-  border-color: rgba(26, 17, 12, 0.06);
+  background: var(--bg-surface);
+  border-color: rgba(179, 40, 96, 0.1);
 }
 
 .nav-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.42rem 0.95rem;
+  padding: 0.4rem 0.9rem;
   border-radius: var(--radius-pill);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 500;
-  opacity: 0.86;
+  opacity: 0.88;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
@@ -181,36 +186,38 @@
 
 .nav-link.is-active {
   opacity: 1;
-  background: rgba(249, 243, 234, 0.16);
+  background: rgba(247, 158, 189, 0.24);
   color: var(--text-on-dark);
 }
 
 .site-header.is-scrolled .nav-link.is-active {
   background: var(--bg-elevated);
-  color: var(--text-primary);
-  box-shadow: 0 2px 8px rgba(22, 13, 8, 0.08);
+  color: var(--accent-amber);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(64, 16, 36, 0.08);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .bake-status {
   display: none;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.36rem 0.78rem;
+  gap: 0.42rem;
+  padding: 0.34rem 0.74rem;
   border-radius: var(--radius-pill);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  background: rgba(249, 243, 234, 0.08);
-  border: 1px solid rgba(249, 243, 234, 0.16);
+  background: rgba(255, 246, 249, 0.09);
+  border: 1px solid rgba(247, 158, 189, 0.22);
 }
 
-@media (min-width: 74rem) {
+@media (min-width: 76rem) {
   .bake-status {
     display: inline-flex;
   }
@@ -218,8 +225,8 @@
 
 .site-header.is-scrolled .bake-status,
 .site-header.is-menu-open .bake-status {
-  background: var(--bg-surface);
-  border-color: var(--border-subtle);
+  background: var(--bg-surface-warm);
+  border-color: rgba(179, 40, 96, 0.14);
   color: var(--text-secondary);
 }
 
@@ -228,7 +235,12 @@
   height: 0.44rem;
   border-radius: 50%;
   background: var(--accent-gold-bright);
-  box-shadow: 0 0 0 3px rgba(227, 163, 98, 0.24);
+  box-shadow: 0 0 0 3px rgba(247, 158, 189, 0.28);
+}
+
+.site-header.is-scrolled .bake-status__dot {
+  background: var(--accent-amber);
+  box-shadow: 0 0 0 3px rgba(179, 40, 96, 0.2);
 }
 
 .active-booking-pill {
@@ -244,7 +256,7 @@
   border: 1px solid rgba(31, 94, 57, 0.25);
 }
 
-@media (max-width: 46rem) {
+@media (max-width: 48rem) {
   .active-booking-pill {
     display: none;
   }
@@ -258,15 +270,16 @@
 }
 
 .btn--header {
-  min-height: 2.45rem;
-  padding: 0.48rem 1.15rem;
-  font-size: 0.84rem;
+  min-height: 2.4rem;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.83rem;
+  background: linear-gradient(135deg, #c93572 0%, #9c2052 100%);
+  color: #fffdfa;
+  border: 1px solid rgba(255, 224, 236, 0.32);
 }
 
-.site-header:not(.is-scrolled):not(.is-menu-open) .btn--header {
-  background: linear-gradient(135deg, #c26425 0%, #963f0c 100%);
-  color: #fffdf9;
-  border: 1px solid rgba(255, 225, 190, 0.3);
+.btn--header:hover {
+  background: linear-gradient(135deg, #d63f7d 0%, #ab255c 100%);
 }
 
 .nav-toggle {
@@ -275,10 +288,10 @@
   justify-content: center;
   align-items: center;
   gap: 0.32rem;
-  width: 2.45rem;
-  height: 2.45rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border-radius: 50%;
-  border: 1px solid rgba(249, 243, 234, 0.24);
+  border: 1px solid rgba(247, 158, 189, 0.34);
   color: inherit;
   flex-shrink: 0;
 }
@@ -288,31 +301,31 @@
   border-color: var(--border-strong);
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 62rem) {
   .nav-toggle {
     display: none;
   }
 }
 
-@media (max-width: 38rem) {
+@media (max-width: 40rem) {
   .header-actions {
-    gap: 0.38rem;
+    gap: 0.35rem;
   }
 
   .btn--header {
-    min-height: 2.2rem;
-    padding: 0.36rem 0.82rem;
-    font-size: 0.78rem;
+    min-height: 2.15rem;
+    padding: 0.34rem 0.78rem;
+    font-size: 0.76rem;
   }
 
   .nav-toggle {
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 2.15rem;
+    height: 2.15rem;
   }
 }
 
 .nav-toggle__bar {
-  width: 1.05rem;
+  width: 1.02rem;
   height: 1.5px;
   background: currentColor;
   transition: transform var(--dur-base) var(--ease-out);
@@ -326,15 +339,15 @@
   transform: translateY(-3.3px) rotate(-45deg);
 }
 
-/* Tarjeta flotante del menú móvil */
+/* Menú Móvil Flotante en Rosa Porcelana */
 .mobile-drawer {
   margin-top: 0.55rem;
   padding: 1.4rem 1.35rem 1.65rem;
   border-radius: var(--radius-xl);
-  background: rgba(252, 249, 244, 0.97);
+  background: rgba(255, 249, 251, 0.98);
   backdrop-filter: blur(20px);
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(179, 40, 96, 0.18);
   box-shadow: var(--shadow-lg);
 }
 
@@ -350,7 +363,7 @@
   align-items: center;
   padding-block: 0.7rem;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.58rem;
   font-weight: 600;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -391,36 +404,35 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: saturate(1.08) contrast(1.05);
+  filter: saturate(1.06) contrast(1.04);
 }
 
-/* Claroscuro cinematográfico tipo revista editorial */
+/* Velo cinematográfico en Cacao-Borgoña con matiz rosado cálido */
 .hero__scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 72% 42%, rgba(18, 11, 8, 0.14) 0%, rgba(18, 11, 8, 0.72) 78%),
+    radial-gradient(circle at 74% 40%, rgba(179, 40, 96, 0.14) 0%, rgba(35, 14, 23, 0.74) 78%),
     linear-gradient(
       96deg,
-      rgba(14, 8, 5, 0.92) 0%,
-      rgba(14, 8, 5, 0.72) 45%,
-      rgba(14, 8, 5, 0.28) 100%
+      rgba(28, 10, 18, 0.92) 0%,
+      rgba(28, 10, 18, 0.72) 46%,
+      rgba(28, 10, 18, 0.3) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(14, 8, 5, 0.58) 0%,
-      rgba(14, 8, 5, 0.08) 36%,
-      rgba(14, 8, 5, 0.92) 100%
+      rgba(28, 10, 18, 0.56) 0%,
+      rgba(28, 10, 18, 0.1) 36%,
+      rgba(28, 10, 18, 0.93) 100%
     );
 }
 
-/* Marco arquitectónico interior sutil en pantallas grandes */
 @media (min-width: 64rem) {
   .hero::after {
     content: "";
     position: absolute;
     inset: 0.85rem;
-    border: 1px solid rgba(227, 163, 98, 0.15);
+    border: 1px solid rgba(247, 158, 189, 0.2);
     border-radius: 1.25rem;
     pointer-events: none;
     z-index: 1;
@@ -460,21 +472,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.35rem 0.85rem;
+  padding: 0.36rem 0.9rem;
   margin-bottom: 1.35rem;
   border-radius: var(--radius-pill);
-  background: rgba(227, 163, 98, 0.12);
-  border: 1px solid rgba(227, 163, 98, 0.34);
+  background: rgba(247, 158, 189, 0.15);
+  border: 1px solid rgba(247, 158, 189, 0.42);
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #f3c692;
+  color: #ffc2d7;
 }
 
 .hero__title {
-  font-size: clamp(2.85rem, 6.6vw, 5.85rem);
-  line-height: 0.97;
+  font-size: clamp(2.85rem, 6.5vw, 5.75rem);
+  line-height: 0.98;
   letter-spacing: -0.025em;
   color: var(--text-on-dark);
   margin-bottom: 1.45rem;
@@ -508,7 +520,7 @@
   gap: 0.9rem;
 }
 
-/* Tarjeta editorial lateral en el Hero (visible en escritorio) */
+/* Cápsula lateral del Hero */
 .hero__atelier-note {
   display: none;
 }
@@ -522,11 +534,11 @@
     max-width: 20.5rem;
     padding: 1.35rem 1.5rem;
     border-radius: var(--radius-lg);
-    background: rgba(20, 13, 9, 0.58);
+    background: rgba(35, 14, 23, 0.62);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(227, 163, 98, 0.28);
-    box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(247, 158, 189, 0.34);
+    box-shadow: 0 20px 44px -12px rgba(14, 3, 9, 0.55);
   }
 }
 
@@ -558,7 +570,7 @@
   align-self: flex-start;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #f3c692;
+  color: #ffb8d0;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -567,7 +579,6 @@
   color: #fff;
 }
 
-/* Barra inferior del Hero con divisores editoriales */
 .hero__bottom-bar {
   display: flex;
   flex-wrap: wrap;
@@ -575,7 +586,7 @@
   justify-content: space-between;
   gap: 1.25rem;
   padding-top: 1.35rem;
-  border-top: 1px solid rgba(227, 163, 98, 0.22);
+  border-top: 1px solid rgba(247, 158, 189, 0.24);
 }
 
 .hero__metrics {
@@ -592,7 +603,7 @@
 @media (min-width: 48rem) {
   .hero__metric:not(:last-child) {
     padding-right: 2.5rem;
-    border-right: 1px solid rgba(249, 243, 234, 0.14);
+    border-right: 1px solid rgba(255, 246, 249, 0.16);
   }
 }
 

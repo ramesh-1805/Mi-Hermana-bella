@@ -1,47 +1,50 @@
 /* ==========================================================================
-   MAISON ÁMBAR — DESIGN TOKENS v2 (ALTA PASTELERÍA EDITORIAL)
-   Claroscuro cálido: Cacao Nocturno, Pergamino Crème, Brioche y Oro Tostado
+   TU FELICIDAD EN CADA MORDIDA — DESIGN TOKENS (TRÍADA ROSA · CREMA · CACAO)
+   1. Rosa Pétalo & Frambuesa (Protagonista)
+   2. Crema Vainilla & Porcelana (Equilibrio luminoso)
+   3. Cacao Borgoña / Trufa Rubí (Contraste profundo WCAG AA/AAA)
    ========================================================================== */
 :root {
-  /* Superficies cálidas con profundidad editorial */
-  --bg-canvas: #f6efe4;          /* Pergamino Crème Pâtissière */
-  --bg-surface: #ece1d0;         /* Lino Brioche tostado */
-  --bg-surface-warm: #e5d6c0;    /* Almendra marcona suave */
-  --bg-elevated: #fcf9f4;        /* Porcelana tibia de Limoges */
+  /* 1 & 2: Lienzo Rosa Chantilly y Superficies Crema Vainilla */
+  --bg-canvas: #fff5f8;          /* Rosa Chantilly suave */
+  --bg-surface: #fce6ef;         /* Rosa Pétalo / Macaron */
+  --bg-surface-warm: #fdf1e6;    /* Crema Vainilla pastelera */
+  --bg-elevated: #fffcfa;        /* Porcelana Vainilla luminosa */
 
-  /* Superficies nocturnas de cacao tostado */
-  --bg-espresso: #120b08;        /* Cacao 85% profundo */
-  --bg-espresso-soft: #1b120d;   /* Trufa negra tibia */
-  --bg-espresso-card: #231711;   /* Ganache satinada */
-  --bg-espresso-press: #2c1c13;  /* Coñac oscuro para prensa */
+  /* 3: Superficies profundas Cacao Borgoña / Trufa Rubí */
+  --bg-espresso: #230e17;        /* Ganache Cacao-Rubí profundo */
+  --bg-espresso-soft: #2e1420;   /* Trufa de frambuesa y cacao */
+  --bg-espresso-card: #381927;   /* Terciopelo ciruela-cacao */
+  --bg-espresso-press: #441d2f;  /* Acento editorial nocturno */
 
   /* Jerarquía tipográfica semántica (WCAG AA/AAA verificado) */
-  --text-primary: #1a110c;       /* > 14.5:1 sobre canvas */
-  --text-secondary: #513e35;     /* > 7.5:1 sobre canvas */
-  --text-muted: #6c5549;         /* > 4.8:1 sobre canvas */
-  --text-on-dark: #f9f3ea;       /* > 15:1 sobre espresso */
-  --text-on-dark-muted: #cbbab0; /* > 8.2:1 sobre espresso */
+  --text-primary: #28101a;       /* > 14.5:1 sobre canvas rosa */
+  --text-secondary: #5e3a49;     /* > 7.1:1 sobre canvas rosa */
+  --text-muted: #7a5061;         /* > 4.85:1 sobre canvas rosa */
+  --text-on-dark: #fff6f9;       /* > 15:1 sobre cacao borgoña */
+  --text-on-dark-muted: #e2c7d2; /* > 8.4:1 sobre cacao borgoña */
 
-  /* Acentos cromáticos de obrador */
-  --accent-amber: #963f0c;       /* Caramelo quemado (> 5.6:1 con blanco) */
-  --accent-amber-hover: #7a3107;
-  --accent-gold-bright: #e3a362; /* Oro ámbar luminoso sobre cacao (> 7.2:1) */
-  --accent-gold-line: rgba(227, 163, 98, 0.34);
-  --accent-gold-soft: #f4e4d0;
+  /* Acentos protagonistas en Rosa Frambuesa y Rosa Peonía */
+  --accent-amber: #b32860;       /* Rosa Frambuesa (> 5.8:1 con texto claro) */
+  --accent-amber-hover: #911d4b;
+  --accent-gold-bright: #f79ebd; /* Rosa Peonía luminoso sobre fondos oscuros (> 8.5:1) */
+  --accent-gold-line: rgba(247, 158, 189, 0.36);
+  --accent-gold-soft: #fde8f0;   /* Fondo activo rosa delicado */
 
-  --accent-pistachio-bg: #dde7d5;
-  --accent-pistachio-text: #24432b;
-  --accent-rose-bg: #f2dcde;
-  --accent-rose-text: #6b1f29;
+  /* Etiquetas complementarias en Crema Vainilla y Rosa */
+  --accent-pistachio-bg: #fdf0e4;
+  --accent-pistachio-text: #6e3b1e;
+  --accent-rose-bg: #fad9e6;
+  --accent-rose-text: #851c47;
 
   /* Líneas arquitectónicas y bordes */
-  --border-subtle: rgba(26, 17, 12, 0.11);
-  --border-strong: rgba(26, 17, 12, 0.22);
-  --border-gold-subtle: rgba(150, 63, 12, 0.24);
-  --border-on-dark: rgba(249, 243, 234, 0.13);
+  --border-subtle: rgba(40, 16, 26, 0.1);
+  --border-strong: rgba(40, 16, 26, 0.22);
+  --border-gold-subtle: rgba(179, 40, 96, 0.24);
+  --border-on-dark: rgba(255, 246, 249, 0.14);
 
-  --status-error: #a61b1b;
-  --status-error-bg: #fdf2f2;
+  --status-error: #a61b2b;
+  --status-error-bg: #fff0f2;
   --status-success: #1f5e39;
   --status-success-bg: #eaf5ee;
 
@@ -60,13 +63,13 @@
   --radius-xl: 1.85rem;
   --radius-pill: 999px;
 
-  /* Sombras orgánicas multicapa */
-  --shadow-sm: 0 4px 16px -4px rgba(22, 13, 8, 0.07);
-  --shadow-md: 0 18px 42px -12px rgba(22, 13, 8, 0.15);
-  --shadow-lg: 0 32px 72px -16px rgba(14, 8, 5, 0.34);
-  --shadow-capsule: 0 16px 40px -10px rgba(15, 9, 6, 0.22);
+  /* Sombras cálidas rosadas multicapa */
+  --shadow-sm: 0 4px 16px -4px rgba(64, 16, 36, 0.07);
+  --shadow-md: 0 18px 42px -12px rgba(64, 16, 36, 0.14);
+  --shadow-lg: 0 32px 72px -16px rgba(35, 14, 23, 0.34);
+  --shadow-capsule: 0 16px 40px -10px rgba(48, 14, 28, 0.2);
 
-  /* Movimiento editorial */
+  /* Movimiento fluido */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 170ms;
   --dur-base: 320ms;

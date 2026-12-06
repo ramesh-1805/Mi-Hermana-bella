@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAISON ÁMBAR — BASE EDITORIAL, GRANO TÁCTIL, REVEALS Y BOTONES
+   TU FELICIDAD EN CADA MORDIDA — BASE, GRANO SUTIL, REVEALS Y BOTONES ROSA
    ========================================================================== */
 *,
 *::before,
@@ -29,7 +29,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(227, 163, 98, 0.09), transparent 70%);
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(247, 158, 189, 0.18), transparent 70%);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -39,14 +39,13 @@ body {
   overflow-x: clip;
 }
 
-/* Textura sutil de papel algodón editorial (cero impacto en clics) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.026;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -93,7 +92,6 @@ fieldset {
   display: none !important;
 }
 
-/* Jerarquía Tipográfica Editorial */
 h1,
 h2,
 h3,
@@ -116,7 +114,6 @@ p {
   text-wrap: pretty;
 }
 
-/* Foco de teclado nítido */
 :focus-visible {
   outline: 2px solid var(--accent-amber);
   outline-offset: 3px;
@@ -149,7 +146,6 @@ p {
   transform: translateY(0);
 }
 
-/* Contenedores y cabeceras editoriales */
 .container {
   width: min(100% - (var(--gutter) * 2), var(--container-max));
   margin-inline: auto;
@@ -225,7 +221,7 @@ p {
   max-width: 46ch;
 }
 
-/* Animaciones de aparición progresiva al hacer scroll */
+/* Aparición suave al hacer scroll */
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(20px);
@@ -247,7 +243,7 @@ p {
   }
 }
 
-/* Sistema de Botones de Autor */
+/* Sistema de Botones en Rosa Frambuesa y Cacao Borgoña */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -303,30 +299,30 @@ p {
 
 .btn--primary:hover {
   background-color: var(--accent-amber);
-  box-shadow: 0 12px 28px -8px rgba(150, 63, 12, 0.45);
+  box-shadow: 0 12px 28px -8px rgba(179, 40, 96, 0.45);
 }
 
 .btn--amber {
-  background: linear-gradient(135deg, #ab4c14 0%, #8b3607 100%);
-  color: #fffdf9;
-  border: 1px solid rgba(255, 226, 194, 0.24);
-  box-shadow: 0 10px 26px -8px rgba(150, 63, 12, 0.5);
+  background: linear-gradient(135deg, #c93572 0%, #9c2052 100%);
+  color: #fffdfa;
+  border: 1px solid rgba(255, 224, 236, 0.32);
+  box-shadow: 0 10px 26px -8px rgba(179, 40, 96, 0.52);
 }
 
 .btn--amber:hover {
-  background: linear-gradient(135deg, #ba561a 0%, #993d09 100%);
-  box-shadow: 0 16px 34px -8px rgba(150, 63, 12, 0.65);
+  background: linear-gradient(135deg, #d63f7d 0%, #ab255c 100%);
+  box-shadow: 0 16px 34px -8px rgba(179, 40, 96, 0.66);
 }
 
 .btn--ghost-light {
-  background-color: rgba(249, 243, 234, 0.08);
+  background-color: rgba(255, 246, 249, 0.1);
   color: var(--text-on-dark);
-  border: 1px solid rgba(249, 243, 234, 0.32);
+  border: 1px solid rgba(247, 158, 189, 0.42);
   backdrop-filter: blur(10px);
 }
 
 .btn--ghost-light:hover {
-  background-color: rgba(249, 243, 234, 0.18);
+  background-color: rgba(247, 158, 189, 0.2);
   border-color: var(--accent-gold-bright);
 }
 
@@ -338,18 +334,18 @@ p {
 
 .btn--outline:hover {
   background-color: var(--bg-surface);
-  border-color: var(--text-primary);
+  border-color: var(--accent-amber);
 }
 
 .btn--subtle {
   background-color: var(--bg-surface);
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(179, 40, 96, 0.16);
 }
 
 .btn--subtle:hover {
-  background-color: var(--text-primary);
-  color: var(--bg-elevated);
+  background-color: var(--accent-amber);
+  color: #fffdfa;
 }
 
 .btn-text {
@@ -387,14 +383,14 @@ p {
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-on-dark);
-  background: rgba(18, 11, 8, 0.52);
-  border: 1px solid rgba(227, 163, 98, 0.32);
+  background: rgba(35, 14, 23, 0.56);
+  border: 1px solid rgba(247, 158, 189, 0.38);
   backdrop-filter: blur(12px);
   transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 
 .media-control-btn:hover {
-  background: rgba(227, 163, 98, 0.18);
+  background: rgba(247, 158, 189, 0.2);
   border-color: var(--accent-gold-bright);
 }
 
