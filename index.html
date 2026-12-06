@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Ámbar — Tu Felicidad en Cada Mordida ❤️🫶🏻</title>
+  <meta
+    name="description"
+    content="Obrador de alta pastelería francesa y repostería de autor. Hojaldre inverso horneado al minuto, cacao de origen único, salón íntimo de degustación y reserva de mesa en línea."
+  />
+  <meta name="theme-color" content="#120B08" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Maison Ámbar — Tu Felicidad en Cada Mordida ❤️🫶🏻" />
+  <meta
+    property="og:description"
+    content="Arquitectura dulce horneada al minuto. Descubre nuestra carta en Bento interactivo y reserva mesa en nuestro salón de degustación."
+  />
+  <meta property="og:image" content="assets/images/hero-poster.jpg" />
+
+  <!-- Favicon Monograma Artesanal -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23120B08'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23E3A362' stroke-opacity='0.55' stroke-width='1.5'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia, serif' font-size='26' font-style='italic' fill='%23F9F3EA'%3EM%C3%81%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Preload del Póster Crítico para LCP -->
+  <link rel="preload" as="image" href="assets/images/hero-poster.jpg" fetchpriority="high" />
+
+  <!-- Combinación Tipográfica Editorial: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Arquitectura CSS Modular -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/header-hero.css" />
+  <link rel="stylesheet" href="css/bento-menu.css" />
+  <link rel="stylesheet" href="css/marquee-salon.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+
+  <!-- Datos Estructurados (SEO Local / Gastronomía) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Maison Ámbar",
+    "description": "Obrador de alta pastelería artesanal y salón íntimo de degustación con horneado en vivo.",
+    "servesCuisine": ["Alta Pastelería", "Repostería Francesa", "Viennoiserie Artesanal", "Café de Especialidad"],
+    "priceRange": "€€",
+    "telephone": "+34 910 482 910",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle de Fernando VI, 18",
+      "addressLocality": "Madrid",
+      "postalCode": "28004",
+      "addressCountry": "ES"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:00",
+        "closes": "20:30"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "648"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- =====================================================================
+       STICKY HEADER FLOTANTE EN FORMATO CÁPSULA
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-capsule-wrap">
+      <div class="header-inner">
+        <a href="#inicio" class="brand" aria-label="Maison Ámbar — Volver al inicio">
+          <span class="brand__monogram" aria-hidden="true">MÁ</span>
+          <span class="brand__text">
+            <span class="brand__name">Maison Ámbar</span>
+            <span class="brand__meta">Haute Pâtisserie · Madrid</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="#carta" class="nav-link">La Carta</a></li>
+            <li><a href="#obrador" class="nav-link">El Obrador</a></li>
+            <li><a href="#resenas" class="nav-link">Reseñas</a></li>
+            <li><a href="#salon" class="nav-link">El Salón</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <div class="bake-status" id="bake-status" aria-live="polite">
+            <span class="bake-status__dot" aria-hidden="true"></span>
+            <span class="bake-status__label" id="bake-status-text">Próxima horneada · 17:00</span>
+          </div>
+
+          <button
+            type="button"
+            class="active-booking-pill"
+            id="active-booking-pill"
+            hidden
+            aria-label="Ver detalles de tu reserva activa"
+          >
+            <span class="active-booking-pill__dot" aria-hidden="true"></span>
+            <span id="active-booking-code">Reserva activa</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn--primary btn--header"
+            data-open-reservation
+          >
+            <span>Reservar mesa</span>
+          </button>
+
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Abrir menú de navegación"
+          >
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú Móvil Flotante -->
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav class="mobile-drawer__nav" aria-label="Navegación móvil">
+          <ul class="mobile-drawer__list">
+            <li><a href="#carta" class="mobile-drawer__link">La Carta en Bento</a></li>
+            <li><a href="#obrador" class="mobile-drawer__link">El Obrador Artesanal</a></li>
+            <li><a href="#resenas" class="mobile-drawer__link">Crítica &amp; Comensales</a></li>
+            <li><a href="#salon" class="mobile-drawer__link">Salón &amp; Horarios</a></li>
+          </ul>
+          <div class="mobile-drawer__footer">
+            <p class="mobile-drawer__hours">Martes a Domingo · 09:00 a 20:30 · Fernando VI, 18</p>
+            <button type="button" class="btn btn--amber btn--full" data-open-reservation>
+              Reservar mesa en el salón
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ===================================================================
+         HERO EDITORIAL A PANTALLA COMPLETA CON VIDEO (100svh)
+         =================================================================== -->
+    <section class="hero" id="inicio" aria-label="Presentación principal de Maison Ámbar">
+      <div class="hero__media" aria-hidden="true">
+        <video
+          id="hero-video"
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/images/hero-poster.jpg"
+          width="1280"
+          height="720"
+        >
+          <source src="assets/video/hero-atelier.webm" type="video/webm" />
+        </video>
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__stage">
+          <div class="hero__content">
+            <p class="hero__stamp">
+              <span>✦</span> Obrador Salesas · N.º 18 · Est. MMXIX
+            </p>
+
+            <h1 class="hero__title">
+              Tu Felicidad
+              <em>en Cada Mordida <span class="hero__emoji" aria-hidden="true">❤️🫶🏻</span></em>
+            </h1>
+
+            <p class="hero__lead">
+              Mantequilla de Normandía laminada a 16&nbsp;°C, cacao colombiano de origen único y fruta fresca de
+              estación. Piezas efímeras ensambladas al instante en nuestro salón íntimo de 28 plazas.
+            </p>
+
+            <div class="hero__actions">
+              <button
+                type="button"
+                class="btn btn--amber btn--lg"
+                data-open-reservation
+              >
+                <span>Reservar mesa en el salón</span>
+                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <a href="#carta" class="btn btn--ghost-light btn--lg">
+                Descubrir la colección
+              </a>
+            </div>
+          </div>
+
+          <!-- Cápsula editorial lateral con la pieza del día -->
+          <aside class="hero__atelier-note" aria-label="Pieza destacada del día">
+            <div class="hero__note-kicker">
+              <span>Pieza N.º 01 · Hoy</span>
+              <span>24 uds.</span>
+            </div>
+            <p class="hero__note-title">Milhojas Imperial de Vainilla Tahití</p>
+            <p class="hero__note-desc">
+              Hojaldre inverso caramelizado al moscovado e hilo tibio de caramelo salado. Ensamblado únicamente bajo pedido.
+            </p>
+            <button
+              type="button"
+              class="hero__note-link"
+              data-reserve-dish="Milhojas Imperial de Vainilla Tahití"
+            >
+              Apartar pieza para mi mesa →
+            </button>
+          </aside>
+        </div>
+
+        <div class="hero__bottom-bar">
+          <dl class="hero__metrics" aria-label="Datos destacados del obrador">
+            <div class="hero__metric">
+              <dt>Laminado en vivo</dt>
+              <dd>09:00 · 13:00 · 17:00</dd>
+            </div>
+            <div class="hero__metric">
+              <dt>Salón de té</dt>
+              <dd>28 plazas · Maridaje</dd>
+            </div>
+            <div class="hero__metric">
+              <dt>Crítica &amp; clientes</dt>
+              <dd>4,9 ★ <span class="hero__metric-muted">(648 reseñas)</span></dd>
+            </div>
+          </dl>
+
+          <button
+            type="button"
+            id="video-toggle"
+            class="media-control-btn"
+            aria-pressed="false"
+            aria-label="Pausar video de fondo"
+          >
+            <span class="media-control-btn__icon" id="video-toggle-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </span>
+            <span id="video-toggle-label">Pausar video</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BENTO GRID EDITORIAL PARA EL MENÚ
+         =================================================================== -->
+    <section class="section menu-section" id="carta" aria-labelledby="carta-titulo">
+      <div class="container">
+        <div class="section-header section-header--split" data-reveal>
+          <div>
+            <p class="eyebrow">Colección de Vitrina &amp; Salón</p>
+            <h2 id="carta-titulo" class="section-title">
+              Alta repostería en <em>edición corta.</em>
+            </h2>
+          </div>
+          <p class="section-intro">
+            Cada pieza se elabora en lotes reducidos para proteger el crujiente del laminado y la pureza aromática.
+            Puedes apartar tu creación favorita sin coste adicional al reservar mesa.
+          </p>
+        </div>
+
+        <!-- Filtros por familia pastelera -->
+        <div class="filter-bar" role="toolbar" aria-label="Filtrar creaciones por categoría" data-reveal>
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">
+            Colección completa <span class="filter-chip__count">6</span>
+          </button>
+          <button type="button" class="filter-chip" data-filter="autor" aria-pressed="false">
+            Alta Pastelería
+          </button>
+          <button type="button" class="filter-chip" data-filter="laminados" aria-pressed="false">
+            Hojaldre &amp; Viennoiserie
+          </button>
+          <button type="button" class="filter-chip" data-filter="cacao" aria-pressed="false">
+            Cacao de Origen
+          </button>
+          <button type="button" class="filter-chip" data-filter="sin-gluten" aria-pressed="false">
+            Fruta &amp; Sin Gluten
+          </button>
+        </div>
+
+        <!-- MOSAICO BENTO DE 12 COLUMNAS -->
+        <div class="bento-grid" id="bento-grid">
+          <!-- 1. PIEZA INSIGNIA INMERSIVA A SANGRE (7 cols x 2 rows) -->
+          <article
+            class="bento-card bento-card--featured"
+            data-category="autor laminados"
+            data-dish-id="milhojas"
+            data-reveal
+          >
+            <div class="bento-card__media">
+              <img
+                src="assets/images/bento-milhojas.jpg"
+                alt="Milhojas Imperial de Vainilla Tahití con capas doradas de hojaldre caramelizado y crema de vainilla"
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="bento-card__badges">
+              <span class="badge badge--gold">Creación Insignia · Ensamblado al pedir</span>
+              <span class="badge badge--glass">N.º 01</span>
+            </div>
+
+            <div class="bento-card__body">
+              <p class="bento-card__kicker">Hojaldre Inverso · Doble Vainilla Bourbon &amp; Tahití</p>
+              <div class="bento-card__header">
+                <h3 class="bento-card__title">Milhojas Imperial de Vainilla Tahití</h3>
+                <span class="bento-card__price">14,50&nbsp;€</span>
+              </div>
+
+              <p class="bento-card__desc">
+                Tres láminas finísimas caramelizadas al azúcar moscovado, muselina aireada con grano natural de vaina
+                e hilo tibio de caramelo a la flor de sal de Bretaña.
+              </p>
+
+              <div class="bento-card__footer">
+                <ul class="allergen-list" aria-label="Características y alérgenos">
+                  <li>Gluten</li>
+                  <li>Lácteos</li>
+                  <li>Cupo: 24/día</li>
+                </ul>
+                <div class="bento-card__actions">
+                  <button
+                    type="button"
+                    class="btn-text btn-text--light"
+                    data-inspect-dish="milhojas"
+                    aria-label="Ver notas de cata de Milhojas Imperial de Vainilla Tahití"
+                  >
+                    Notas de cata
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--sm btn--amber"
+                    data-reserve-dish="Milhojas Imperial de Vainilla Tahití"
+                  >
+                    Apartar en mesa
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. PARIS-BREST PISTACHO (5 cols - Superficie Pergamino) -->
+          <article
+            class="bento-card bento-card--parchment bento-card--horizontal"
+            data-category="autor"
+            data-dish-id="pistacho"
+            data-reveal
+          >
+            <div class="bento-card__media">
+              <img
+                src="assets/images/bento-pistacho.jpg"
+                alt="Paris-Brest de Pistacho de Bronte sobre plato de cerámica artesanal"
+                width="720"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bento-card__badges">
+                <span class="badge badge--pistachio">Bronte DOP</span>
+              </div>
+            </div>
+
+            <div class="bento-card__body">
+              <div class="bento-card__meta-top">
+                <span class="bento-card__kicker">Favorito del Salón</span>
+                <span class="bento-card__edition">N.º 02</span>
+              </div>
+              <div class="bento-card__header">
+                <h3 class="bento-card__title">Paris-Brest de Pistacho de Bronte</h3>
+                <span class="bento-card__price">13,00&nbsp;€</span>
+              </div>
+              <p class="bento-card__desc">
+                Corona choux con craquelin crujiente, crema diplomática de pistacho verde siciliano tostado en casa y
+                corazón líquido de praliné puro.
+              </p>
+              <div class="bento-card__footer">
+                <ul class="allergen-list" aria-label="Características">
+                  <li>Frutos secos</li>
+                  <li>Tueste propio</li>
+                </ul>
+                <div class="bento-card__actions">
+                  <button type="button" class="btn-text" data-inspect-dish="pistacho">Ficha</button>
+                  <button
+                    type="button"
+                    class="btn btn--sm btn--primary"
+                    data-reserve-dish="Paris-Brest de Pistacho de Bronte"
+                  >
+                    Apartar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. TARTA ÓPERA CACAO 75% (5 cols - Cofre Nocturno Cacao) -->
+          <article
+            class="bento-card bento-card--dark bento-card--horizontal"
+            data-category="cacao autor"
+            data-dish-id="opera"
+            data-reveal
+          >
+            <div class="bento-card__media">
+              <img
+                src="assets/images/bento-opera.jpg"
+                alt="Tarta Ópera de Cacao 75 por ciento con glaseado espejo oscuro y pan de oro de 24 quilates"
+                width="720"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bento-card__badges">
+                <span class="badge badge--gold">Oro 24k</span>
+              </div>
+            </div>
+
+            <div class="bento-card__body">
+              <div class="bento-card__meta-top">
+                <span class="bento-card__kicker">Cacao Tumaco 75%</span>
+                <span class="bento-card__edition">N.º 03</span>
+              </div>
+              <div class="bento-card__header">
+                <h3 class="bento-card__title">Tarta Ópera Cacao &amp; Avellana</h3>
+                <span class="bento-card__price">13,50&nbsp;€</span>
+              </div>
+              <p class="bento-card__desc">
+                Siete capas de bizcocho Joconde al espresso etíope, ganache espejo de origen único y crujiente de
+                avellana del Piamonte.
+              </p>
+              <div class="bento-card__footer">
+                <ul class="allergen-list" aria-label="Características">
+                  <li>Cacao fino</li>
+                  <li>Bajo dulzor</li>
+                </ul>
+                <div class="bento-card__actions">
+                  <button type="button" class="btn-text btn-text--light" data-inspect-dish="opera">Ficha</button>
+                  <button
+                    type="button"
+                    class="btn btn--sm btn--amber"
+                    data-reserve-dish="Tarta Ópera Cacao 75% & Avellana"
+                  >
+                    Apartar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. CROISSANT LAMINADO AOP (4 cols - Superficie Brioche) -->
+          <article
+            class="bento-card bento-card--brioche bento-card--compact"
+            data-category="laminados"
+            data-dish-id="croissant"
+            data-reveal
+          >
+            <div class="bento-card__media">
+              <img
+                src="assets/images/bento-croissant.jpg"
+                alt="Croissant artesanal laminado mostrando su alveolado interior en panal dorado"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bento-card__badges">
+                <span class="badge badge--glass">Fermentación 48 h</span>
+              </div>
+            </div>
+
+            <div class="bento-card__body">
+              <div class="bento-card__meta-top">
+                <span class="bento-card__kicker">Viennoiserie Tibia</span>
+                <span class="bento-card__edition">N.º 04</span>
+              </div>
+              <div class="bento-card__header">
+                <h3 class="bento-card__title">Croissant Mantequilla Isigny AOP</h3>
+                <span class="bento-card__price">5,80&nbsp;€</span>
+              </div>
+              <p class="bento-card__desc">
+                27 pliegues dorados de mantequilla normanda de barrica, miga alveolada en panal y velo ligero de miel de azahar.
+              </p>
+              <div class="bento-card__footer">
+                <span class="bento-card__tag">09:00 · 13:00 · 17:00</span>
+                <div class="bento-card__actions">
+                  <button type="button" class="btn-text" data-inspect-dish="croissant">Ficha</button>
+                  <button
+                    type="button"
+                    class="btn btn--sm btn--subtle"
+                    data-reserve-dish="Croissant Mantequilla Isigny AOP"
+                  >
+                    Apartar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. SAINT-HONORÉ FRAMBUESA & LICHI (4 cols - Porcelana Floral) -->
+          <article
+            class="bento-card bento-card--compact"
+            data-category="autor"
+            data-dish-id="frambuesa"
+            data-reveal
+          >
+            <div class="bento-card__media">
+              <img
+                src="assets/images/bento-frambuesa.jpg"
+                alt="Saint-Honoré de Frambuesa y Rosa con perlas de choux caramelizadas y frambuesas frescas"
+                width="720"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bento-card__badges">
+                <span class="badge badge--rose">Edición Estacional</span>
+              </div>
+            </div>
+
+            <div class="bento-card__body">
+              <div class="bento-card__meta-top">
+                <span class="bento-card__kicker">Floral &amp; Frutal</span>
+                <span class="bento-card__edition">N.º 05</span>
+              </div>
+              <div class="bento-card__header">
+                <h3 class="bento-card__title">Saint-Honoré de Frambuesa &amp; Lichi</h3>
+                <span class="bento-card__price">12,80&nbsp;€</span>
+              </div>
+              <p class="bento-card__desc">
+                Perlas choux bañadas en caramelo rubio vítreo, compota viva de frambuesa silvestre y ganache batida de rosa damascena.
+              </p>
+              <div class="bento-card__footer">
+                <button type="button" class="btn-text" data-inspect-dish="frambuesa">Notas de cata</button>
+                <button
+                  type="button"
+                  class="btn btn--sm btn--subtle"
+                  data-reserve-dish="Saint-Honoré de Frambuesa & Lichi"
+                >
+                  Apartar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. PAVLOVA YUZU SIN GLUTEN (4 cols - Lino Botánico) -->
+          <article
+            class="bento-card bento-card--botanical bento-card--compact"
+            data-category="sin-gluten"
+            data-dish-id="yuzu"
+            data-reveal
+          >
+            <div class="bento-card__media">
+              <img
+                src="assets/images/bento-yuzu.jpg"
+                alt="Pavlova cítrica de merengue suizo tostado rellena de crema brillante de yuzu"
+                width="720"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="bento-card__badges">
+                <span class="badge badge--pistachio">100% Sin Gluten</span>
+              </div>
+            </div>
+
+            <div class="bento-card__body">
+              <div class="bento-card__meta-top">
+                <span class="bento-card__kicker">Cítrico de Kōchi</span>
+                <span class="bento-card__edition">N.º 06</span>
+              </div>
+              <div class="bento-card__header">
+                <h3 class="bento-card__title">Pavlova Cítrica de Yuzu &amp; Albahaca</h3>
+                <span class="bento-card__price">12,00&nbsp;€</span>
+              </div>
+              <p class="bento-card__desc">
+                Nido etéreo de merengue suizo tostado a soplete, cremoso intenso de yuzu japonés y chantilly fresca sin azúcar añadido.
+              </p>
+              <div class="bento-card__footer">
+                <button type="button" class="btn-text" data-inspect-dish="yuzu">Notas de cata</button>
+                <button
+                  type="button"
+                  class="btn btn--sm btn--subtle"
+                  data-reserve-dish="Pavlova Cítrica de Yuzu & Albahaca"
+                >
+                  Apartar
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. BOLETO DE SALÓN: DEGUSTACIÓN TRILOGÍA ÁMBAR (12 cols) -->
+          <article
+            class="bento-card bento-card--tasting"
+            data-category="all autor laminados cacao sin-gluten"
+            data-reveal
+          >
+            <div class="tasting-banner">
+              <div class="tasting-banner__info">
+                <p class="eyebrow">Pase de Salón para Dos Comensales</p>
+                <h3 class="tasting-banner__title">Menú Degustación <em>«Trilogía Ámbar»</em></h3>
+                <p class="tasting-banner__desc">
+                  Un recorrido pausado en tres actos: apertura con dos viennoiseries tibias recién horneadas, tres
+                  creaciones de alta pastelería a elección de vitrina y maridaje con té Oolong de altura o café Geisha.
+                </p>
+                <ul class="tasting-banner__perks">
+                  <li>Mesa reservada 90 min</li>
+                  <li>Adaptable 100% sin gluten</li>
+                  <li>Piezas garantizadas antes de agotarse</li>
+                </ul>
+              </div>
+
+              <div class="tasting-banner__cta">
+                <div class="tasting-banner__price-box">
+                  <span class="tasting-banner__price-label">Invitación completa · 2 personas</span>
+                  <strong class="tasting-banner__price">46,00&nbsp;€</strong>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn--amber btn--lg"
+                  data-open-reservation
+                  data-preset-experience="trilogia"
+                >
+                  Reservar experiencia Trilogía
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- MARIDAJES LÍQUIDOS DE SALÓN -->
+        <div class="pairings-strip" aria-label="Carta líquida de acompañamiento" data-reveal>
+          <div class="pairings-strip__head">
+            <h3 class="pairings-strip__title">La Bodega Líquida <em>del Salón</em></h3>
+            <p class="pairings-strip__sub">Infusiones de hebra entera y tuestes ligeros calibrados al grado exacto.</p>
+          </div>
+          <div class="pairings-strip__grid">
+            <div class="pairing-item">
+              <div class="pairing-item__top">
+                <span class="pairing-item__name">Té Oolong Dong Ding · Nantou, Taiwán (88&nbsp;°C)</span>
+                <span class="pairing-item__price">5,20&nbsp;€</span>
+              </div>
+              <p class="pairing-item__notes">Notas de orquídea tostada y miel silvestre; armonía ideal con el Milhojas Imperial.</p>
+            </div>
+            <div class="pairing-item">
+              <div class="pairing-item__top">
+                <span class="pairing-item__name">Filtrado V60 · Finca El Paraíso Geisha</span>
+                <span class="pairing-item__price">6,00&nbsp;€</span>
+              </div>
+              <p class="pairing-item__notes">Jazmín blanco, bergamota y melocotón; realza el pistacho siciliano y el yuzu.</p>
+            </div>
+            <div class="pairing-item">
+              <div class="pairing-item__top">
+                <span class="pairing-item__name">Chocolate a la Taza Cacao 70% al Haba Tonka</span>
+                <span class="pairing-item__price">6,50&nbsp;€</span>
+              </div>
+              <p class="pairing-item__notes">Emulsión sedosa al agua mineral de manantial, limpia e intensa sin harinas.</p>
+            </div>
+            <div class="pairing-item">
+              <div class="pairing-item__top">
+                <span class="pairing-item__name">Copa Champagne Blanc de Blancs Brut Nature</span>
+                <span class="pairing-item__price">11,50&nbsp;€</span>
+              </div>
+              <p class="pairing-item__notes">Burbuja finísima y tensión calcárea que refresca el paladar entre pases.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EL OBRADOR: RIGOR TÉCNICO Y OFICIO
+         =================================================================== -->
+    <section class="section craft-section" id="obrador" aria-labelledby="obrador-titulo">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="eyebrow">Manifiesto de Obrador</p>
+          <h2 id="obrador-titulo" class="section-title">
+            La precisión detrás de <em>cada textura.</em>
+          </h2>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card" data-reveal>
+            <span class="craft-card__num" aria-hidden="true">I.</span>
+            <h3 class="craft-card__title">Cámara de laminado a 16&nbsp;°C</h3>
+            <p class="craft-card__text">
+              Trabajamos mantequilla con denominación de origen Isigny-Sainte-Mère sobre mármol frío. Cada pliegue
+              conserva láminas nítidas que crujen con ligereza cristalina.
+            </p>
+          </article>
+
+          <article class="craft-card" data-reveal>
+            <span class="craft-card__num" aria-hidden="true">II.</span>
+            <h3 class="craft-card__title">35&nbsp;% menos azúcar añadido</h3>
+            <p class="craft-card__text">
+              Reducimos drásticamente el dulzor convencional para no maquillar el origen: percibirás la acidez limpia
+              del cítrico, los taninos largos del cacao y el tueste noble del fruto seco.
+            </p>
+          </article>
+
+          <article class="craft-card" data-reveal>
+            <span class="craft-card__num" aria-hidden="true">III.</span>
+            <h3 class="craft-card__title">Cero vitrina del día anterior</h3>
+            <p class="craft-card__text">
+              Un hojaldre pierde su tensión tras pocas horas en frío. Ensamblamos las piezas delicadas al momento de
+              tu visita y horneamos bollería fresca en tres tandas puntuales.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MARQUEE EDITORIAL CON PRENSA Y RESEÑAS
+         =================================================================== -->
+    <section class="section reviews-section" id="resenas" aria-labelledby="resenas-titulo">
+      <div class="press-ribbon" aria-label="Reconocimientos de prensa gastronómica">
+        <span><strong>Cuaderno Sobremesa</strong> · «Mejor Obrador Contemporáneo»</span>
+        <span><strong>Anuario Cacao &amp; Miga</strong> · «9,6 / 10 Excelencia Técnica»</span>
+        <span><strong>Guía del Dulce</strong> · «Tres Soles Reposteros»</span>
+      </div>
+
+      <div class="container">
+        <div class="reviews-header" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow--light">Voces del Salón &amp; Crítica</p>
+            <h2 id="resenas-titulo" class="section-title section-title--light">
+              Lo que se comenta <em>en cada mesa.</em>
+            </h2>
+          </div>
+
+          <div class="reviews-header__controls">
+            <div class="rating-summary" aria-label="Puntuación media de 4,9 sobre 5 estrellas basada en 648 reseñas">
+              <span class="rating-summary__score">4,9</span>
+              <div class="rating-summary__meta">
+                <span class="rating-summary__stars" aria-hidden="true">★★★★★</span>
+                <span>648 reseñas verificadas</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="marquee-toggle"
+              class="media-control-btn"
+              aria-pressed="false"
+              aria-label="Pausar desplazamiento automático de reseñas"
+            >
+              <span id="marquee-toggle-label">Pausar reseñas</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carrusel Marquee de Doble Vía -->
+      <div class="marquee-shell" id="marquee-shell" aria-label="Testimonios destacados de clientes">
+        <!-- Fila 1 -->
+        <div class="marquee-row">
+          <div class="marquee-track" id="marquee-track-primary">
+            <article class="review-card">
+              <div class="review-card__top">
+                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span class="review-card__dish-pill">Milhojas Imperial</span>
+              </div>
+              <blockquote class="review-card__quote">
+                «El sonido del cuchillo atravesando el Milhojas Imperial ya anticipa todo: crujiente impecable,
+                vainilla real con puntitos de vaina y cero empalago. Al nivel de las grandes casas de París.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Elena Valcárcel</strong>
+                  <span>Reserva verificada · Degustación Trilogía</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review-card">
+              <div class="review-card__top">
+                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span class="review-card__dish-pill">Paris-Brest Pistacho</span>
+              </div>
+              <blockquote class="review-card__quote">
+                «Poder apartar el Paris-Brest al reservar la mesa fue un acierto total. El corazón líquido de praliné
+                tostado con flor de sal es inolvidable, y el servicio de té Oolong impecable.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Marco Santamaría</strong>
+                  <span>Comensal habitual · Salón de tarde</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review-card review-card--press">
+              <span class="review-card__press-tag">Crítica Gastronómica</span>
+              <blockquote class="review-card__quote">
+                «Maison Ámbar redefine la merienda de autor: rigor técnico francés, sensibilidad editorial y un
+                respeto absoluto por los tiempos del horno que rara vez se ve fuera de la alta cocina.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Cuaderno Sobremesa</strong>
+                  <span>Selección Mejores Obradores del Año</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review-card">
+              <div class="review-card__top">
+                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span class="review-card__dish-pill">Pavlova de Yuzu</span>
+              </div>
+              <blockquote class="review-card__quote">
+                «Soy celíaca y la Pavlova de Yuzu me emocionó. No es un postre adaptado de compromiso, sino una joya
+                cítrica, ligera y vibrante que compite de tú a tú con toda la vitrina.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Lucía Peñafiel</strong>
+                  <span>Reserva verificada · Mesa para 2</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review-card">
+              <div class="review-card__top">
+                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span class="review-card__dish-pill">Tarta Ópera 75%</span>
+              </div>
+              <blockquote class="review-card__quote">
+                «Llegar a las cinco cuando sale la tanda tibia de croissants y compartir la Tarta Ópera con un Geisha
+                filtrado es, sencillamente, el mejor ritual de fin de semana en Madrid.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Javier &amp; Sofía</strong>
+                  <span>Reserva verificada · Aniversario</span>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <!-- Fila 2 (sentido inverso) -->
+        <div class="marquee-row marquee-row--reverse">
+          <div class="marquee-track marquee-track--reverse" id="marquee-track-secondary">
+            <article class="review-card">
+              <div class="review-card__top">
+                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span class="review-card__dish-pill">Experiencia Salón</span>
+              </div>
+              <blockquote class="review-card__quote">
+                «Un refugio de calma acústica y luz cálida. Sin prisas, vajilla de gres hecha a mano y explicaciones
+                precisas de cada origen de cacao sin caer jamás en pretensiones.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Álvaro Mendoza</strong>
+                  <span>Arquitecto · Visita de domingo</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review-card review-card--press">
+              <span class="review-card__press-tag">Anuario del Dulce</span>
+              <blockquote class="review-card__quote">
+                «Su reducción del 35% de azúcar transforma la degustación: puedes recorrer tres piezas distintas
+                percibiendo cada matiz aromático con una ligereza asombrosa.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Anuario Cacao &amp; Miga</strong>
+                  <span>Calificación Excelente · 9,6 / 10</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review-card">
+              <div class="review-card__top">
+                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span class="review-card__dish-pill">Saint-Honoré</span>
+              </div>
+              <blockquote class="review-card__quote">
+                «El Saint-Honoré de frambuesa y lichi logra el equilibrio exacto entre el crujiente del caramelo rubio
+                y el perfume floral delicado. Volveremos en cada cambio de estación.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Camila Duarte</strong>
+                  <span>Reserva verificada · Salón íntimo</span>
+                </div>
+              </footer>
+            </article>
+
+            <article class="review-card">
+              <div class="review-card__top">
+                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
+                <span class="review-card__dish-pill">Croissant Isigny</span>
+              </div>
+              <blockquote class="review-card__quote">
+                «El chocolate caliente especiado al 70% al agua es puro terciopelo intenso, nada pesado. Acompañado
+                del croissant recién laminado es imbatible.»
+              </blockquote>
+              <footer class="review-card__author">
+                <div class="review-card__author-info">
+                  <strong>Rodrigo Ibáñez</strong>
+                  <span>Comensal verificado · Desayuno tardío</span>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EL SALÓN: UBICACIÓN, HORARIOS Y PASE DE MESA
+         =================================================================== -->
+    <section class="section salon-section" id="salon" aria-labelledby="salon-titulo">
+      <div class="container">
+        <div class="salon-card" data-reveal>
+          <div class="salon-card__content">
+            <p class="eyebrow">Visítanos o Asegura tu Plaza</p>
+            <h2 id="salon-titulo" class="section-title">
+              Un salón de 28 asientos pensado para <em>detener el reloj.</em>
+            </h2>
+            <p class="salon-card__lead">
+              Reservamos el 70&nbsp;% del salón para citas con hora asignada y destinamos el 30&nbsp;% restante, junto
+              con nuestra barra de obrador acristalado, para visitas espontáneas y recogida en tienda.
+            </p>
+
+            <div class="salon-details">
+              <div class="salon-detail">
+                <h3>Dirección</h3>
+                <p>Calle de Fernando VI, 18<br />28004 · Barrio de las Salesas, Madrid</p>
+              </div>
+
+              <div class="salon-detail">
+                <h3>Horario de Salón &amp; Vitrina</h3>
+                <p>Martes a Domingo: 09:00 – 20:30<br /><span class="text-muted">Lunes cerrado por fermentación de masas</span></p>
+              </div>
+
+              <div class="salon-detail">
+                <h3>Tandas de Horneado en Vivo</h3>
+                <p>09:00 · Apertura matinal<br />13:00 · Mediodía · 17:00 · Merienda</p>
+              </div>
+
+              <div class="salon-detail">
+                <h3>Contacto Directo</h3>
+                <p>
+                  <a href="tel:+34910482910">+34 910 482 910</a><br />
+                  <a href="mailto:salon@maisonambar.es">salon@maisonambar.es</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="salon-card__actions">
+              <button type="button" class="btn btn--primary btn--lg" data-open-reservation>
+                Reservar mesa ahora
+              </button>
+              <a href="#carta" class="btn btn--outline btn--lg">Explorar creaciones</a>
+            </div>
+          </div>
+
+          <aside class="salon-card__aside" aria-label="Ventajas de reservar mesa">
+            <div class="atelier-pass">
+              <div class="atelier-pass__header">
+                <span class="atelier-pass__kicker">Pase de Salón</span>
+                <span class="atelier-pass__live">Confirmación inmediata</span>
+              </div>
+              <h3 class="atelier-pass__title">¿Qué incluye tu reserva?</h3>
+              <ul class="atelier-pass__list">
+                <li>
+                  <strong>Mesa garantizada durante 75–90 min</strong>
+                  <span>Luz natural y vista directa al laminado en obrador.</span>
+                </li>
+                <li>
+                  <strong>Apartado previo de vitrina sin sobrecoste</strong>
+                  <span>Asegura ediciones cortas antes de que se agoten.</span>
+                </li>
+                <li>
+                  <strong>Servicio de sumillería de té y café</strong>
+                  <span>Infusiones preparadas en mesa a temperatura exacta.</span>
+                </li>
+                <li>
+                  <strong>Flexibilidad total</strong>
+                  <span>Modifica o cancela sin cargo hasta 3 horas antes.</span>
+                </li>
+              </ul>
+              <button type="button" class="btn btn--amber btn--full" data-open-reservation>
+                Consultar turnos disponibles
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER SEMÁNTICO EDITORIAL
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#inicio" class="brand brand--light">
+          <span class="brand__monogram" aria-hidden="true">MÁ</span>
+          <span class="brand__text">
+            <span class="brand__name">Maison Ámbar</span>
+            <span class="brand__meta">Alta Pastelería &amp; Salón de Degustación</span>
+          </span>
+        </a>
+        <p class="footer-copy">
+          Repostería de autor horneada cada mañana con mantequilla normanda AOP, cacao trazable de finca y fruta fresca de estación.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h2 class="footer-heading">Colección</h2>
+          <ul>
+            <li><a href="#carta">Carta en Bento</a></li>
+            <li><a href="#obrador">Manifiesto de Obrador</a></li>
+            <li><a href="#resenas">Crítica &amp; Reseñas</a></li>
+            <li><a href="#salon">Horarios &amp; Ubicación</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Salón &amp; Encargos</h2>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-open-reservation>Reservar mesa</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-reservation data-preset-experience="trilogia">Degustación Trilogía</button></li>
+            <li><a href="mailto:encargos@maisonambar.es">Tartas de celebración (48h)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Maison Ámbar Obrador S.L. Todos los derechos reservados.</p>
+      <p class="footer-bottom__note">Artesanía digital · Accesibilidad WCAG AA · Cero dependencias.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL INTERACTIVO DE RESERVA DE MESA (<dialog>)
+       ===================================================================== -->
+  <dialog class="modal" id="reservation-modal" aria-labelledby="reservation-modal-title">
+    <div class="modal__surface">
+      <header class="modal__header">
+        <div>
+          <p class="eyebrow">Salón de Degustación · Salesas</p>
+          <h2 id="reservation-modal-title" class="modal__title">Reservar mesa</h2>
+        </div>
+        <button
+          type="button"
+          class="modal__close"
+          data-close-modal
+          aria-label="Cerrar ventana de reserva"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <form id="reservation-form" class="booking-form" novalidate>
+        <fieldset class="form-group">
+          <legend class="form-label">1. Tipo de experiencia</legend>
+          <div class="experience-grid">
+            <label class="choice-card">
+              <input type="radio" name="experience" value="carta" checked />
+              <span class="choice-card__box">
+                <strong class="choice-card__title">Mesa a la Carta</strong>
+                <span class="choice-card__meta">Elige libremente en mesa · Sin prepago</span>
+              </span>
+            </label>
+
+            <label class="choice-card">
+              <input type="radio" name="experience" value="trilogia" />
+              <span class="choice-card__box">
+                <strong class="choice-card__title">Degustación «Trilogía»</strong>
+                <span class="choice-card__meta">46 € (2 pers.) · 5 pases + maridaje</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booking-date" class="form-label">2. Fecha de visita</label>
+            <input
+              type="date"
+              id="booking-date"
+              name="date"
+              class="form-input"
+              required
+              aria-describedby="date-error"
+            />
+            <p class="form-error" id="date-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label" id="guests-label">3. Comensales</span>
+            <div class="stepper" role="group" aria-labelledby="guests-label">
+              <button
+                type="button"
+                class="stepper__btn"
+                id="guests-minus"
+                aria-label="Reducir número de comensales"
+              >−</button>
+              <output id="guests-output" class="stepper__value" for="guests-minus guests-plus">2 personas</output>
+              <input type="hidden" id="booking-guests" name="guests" value="2" />
+              <button
+                type="button"
+                class="stepper__btn"
+                id="guests-plus"
+                aria-label="Aumentar número de comensales"
+              >+</button>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="form-group">
+          <legend class="form-label">
+            4. Turno disponible
+            <span class="form-label__hint" id="slots-status-hint">Disponibilidad en vivo</span>
+          </legend>
+          <div class="slots-grid" id="time-slots" role="radiogroup" aria-describedby="time-error"></div>
+          <input type="hidden" id="booking-time" name="time" value="" required />
+          <p class="form-error" id="time-error" role="alert" hidden></p>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="booking-pastry" class="form-label">
+            5. Apartar creación de vitrina <span class="form-optional">(Opcional · sin sobrecoste)</span>
+          </label>
+          <select id="booking-pastry" name="pastry" class="form-select">
+            <option value="">Decidir directamente en el salón</option>
+            <option value="Milhojas Imperial de Vainilla Tahití">Milhojas Imperial de Vainilla Tahití (14,50 €)</option>
+            <option value="Paris-Brest de Pistacho de Bronte">Paris-Brest de Pistacho de Bronte (13,00 €)</option>
+            <option value="Tarta Ópera Cacao 75% & Avellana">Tarta Ópera Cacao 75% &amp; Avellana (13,50 €)</option>
+            <option value="Croissant Mantequilla Isigny AOP">Croissant Mantequilla Isigny AOP (5,80 €)</option>
+            <option value="Saint-Honoré de Frambuesa & Lichi">Saint-Honoré de Frambuesa &amp; Lichi (12,80 €)</option>
+            <option value="Pavlova Cítrica de Yuzu & Albahaca">Pavlova Cítrica de Yuzu &amp; Albahaca — Sin Gluten (12,00 €)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booking-name" class="form-label">Nombre y apellidos</label>
+            <input
+              type="text"
+              id="booking-name"
+              name="name"
+              class="form-input"
+              autocomplete="name"
+              placeholder="Ej. Clara Montes"
+              required
+              minlength="2"
+              aria-describedby="name-error"
+            />
+            <p class="form-error" id="name-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="booking-phone" class="form-label">Teléfono móvil</label>
+            <input
+              type="tel"
+              id="booking-phone"
+              name="phone"
+              class="form-input"
+              autocomplete="tel"
+              placeholder="+34 600 000 000"
+              required
+              aria-describedby="phone-error"
+            />
+            <p class="form-error" id="phone-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-email" class="form-label">Correo electrónico (para confirmación)</label>
+          <input
+            type="email"
+            id="booking-email"
+            name="email"
+            class="form-input"
+            autocomplete="email"
+            placeholder="clara@ejemplo.es"
+            required
+            aria-describedby="email-error"
+          />
+          <p class="form-error" id="email-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <label for="booking-notes" class="form-label">
+            Alergias, intolerancias o celebración <span class="form-optional">(Opcional)</span>
+          </label>
+          <textarea
+            id="booking-notes"
+            name="notes"
+            class="form-textarea"
+            rows="2"
+            placeholder="Ej. Una persona celíaca, preferencia junto al ventanal..."
+          ></textarea>
+        </div>
+
+        <div class="modal__footer">
+          <p class="modal__disclaimer">Sin cargo por adelantado. Guardamos tu mesa hasta 15 min después de la hora acordada.</p>
+          <button type="submit" class="btn btn--amber btn--lg btn--full" id="booking-submit-btn">
+            <span class="btn__label" id="booking-submit-label">Confirmar reserva de mesa</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="reservation-success" class="booking-success" hidden aria-live="polite">
+        <div class="booking-success__badge" aria-hidden="true">✓</div>
+        <p class="eyebrow">Mesa Confirmada</p>
+        <h3 class="booking-success__title">Te esperamos en el salón, <span id="summary-guest-name"></span>.</h3>
+        <p class="booking-success__subtitle">
+          Hemos registrado tu pase con el localizador <strong id="summary-code"></strong>.
+        </p>
+
+        <dl class="summary-ticket" id="summary-ticket">
+          <div>
+            <dt>Fecha y turno</dt>
+            <dd id="summary-datetime"></dd>
+          </div>
+          <div>
+            <dt>Mesa y experiencia</dt>
+            <dd id="summary-experience"></dd>
+          </div>
+          <div>
+            <dt>Pieza apartada en vitrina</dt>
+            <dd id="summary-pastry"></dd>
+          </div>
+          <div>
+            <dt>Contacto registrado</dt>
+            <dd id="summary-contact"></dd>
+          </div>
+        </dl>
+
+        <div class="booking-success__actions">
+          <button type="button" class="btn btn--outline" id="download-ics-btn">
+            Añadir al calendario (.ics)
+          </button>
+          <button type="button" class="btn btn--subtle" id="cancel-booking-btn">
+            Modificar / Nueva reserva
+          </button>
+          <button type="button" class="btn btn--primary" data-close-modal>
+            Volver a la página
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       MODAL DE FICHA / NOTAS DE CATA DEL BENTO
+       ===================================================================== -->
+  <dialog class="modal modal--dish" id="dish-modal" aria-labelledby="dish-modal-title">
+    <div class="modal__surface modal__surface--dish">
+      <button
+        type="button"
+        class="modal__close modal__close--floating"
+        data-close-dish-modal
+        aria-label="Cerrar ficha de pastelería"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="dish-sheet">
+        <div class="dish-sheet__media">
+          <img id="dish-modal-img" src="assets/images/bento-pistacho.jpg" alt="" width="720" height="540" />
+        </div>
+        <div class="dish-sheet__content">
+          <p class="eyebrow" id="dish-modal-kicker"></p>
+          <div class="dish-sheet__head">
+            <h2 id="dish-modal-title" class="dish-sheet__title"></h2>
+            <span id="dish-modal-price" class="dish-sheet__price"></span>
+          </div>
+          <p id="dish-modal-desc" class="dish-sheet__desc"></p>
+
+          <dl class="dish-sheet__specs">
+            <div>
+              <dt>Temperatura óptima de servicio</dt>
+              <dd id="dish-modal-temp"></dd>
+            </div>
+            <div>
+              <dt>Maridaje recomendado en salón</dt>
+              <dd id="dish-modal-pairing"></dd>
+            </div>
+            <div>
+              <dt>Alérgenos e información</dt>
+              <dd id="dish-modal-allergens"></dd>
+            </div>
+          </dl>
+
+          <div class="dish-sheet__actions">
+            <button type="button" class="btn btn--amber btn--full" id="dish-modal-reserve-btn">
+              Apartar esta pieza y reservar mesa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Arquitectura JavaScript Modular -->
+  <script src="js/catalog.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/hero-video.js" defer></script>
+  <script src="js/bento-marquee.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

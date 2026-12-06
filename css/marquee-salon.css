@@ -1,0 +1,467 @@
+/* ==========================================================================
+   MAISON ÁMBAR — MARQUEE EDITORIAL DE PRENSA Y COMENSALES, SALÓN Y FOOTER
+   ========================================================================== */
+
+/* ---------------- Sección Nocturna de Reseñas ---------------- */
+.reviews-section {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(180, 92, 30, 0.16), transparent 68%),
+    var(--bg-espresso);
+  color: var(--text-on-dark);
+  overflow: hidden;
+}
+
+/* Cinta editorial superior de reconocimientos gastronómicos */
+.press-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.5rem;
+  padding: 0.95rem var(--gutter);
+  margin-bottom: clamp(2.75rem, 5vw, 4rem);
+  border-block: 1px solid rgba(227, 163, 98, 0.2);
+  background: rgba(255, 248, 238, 0.025);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+}
+
+.press-ribbon strong {
+  color: var(--accent-gold-bright);
+  font-weight: 700;
+}
+
+.reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.reviews-header__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: rgba(249, 243, 234, 0.05);
+  border: 1px solid rgba(227, 163, 98, 0.24);
+}
+
+.rating-summary__score {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-summary__meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+  color: var(--text-on-dark-muted);
+}
+
+.rating-summary__stars {
+  color: var(--accent-gold-bright);
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+}
+
+/* ---------------- Marquee Escultórico ---------------- */
+.marquee-shell {
+  display: grid;
+  gap: 1.35rem;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.marquee-row {
+  display: flex;
+  overflow: hidden;
+}
+
+@media (max-width: 47.99rem) {
+  .marquee-row--reverse {
+    display: none;
+  }
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1.35rem;
+  width: max-content;
+  padding-block: 0.35rem;
+  will-change: transform;
+  animation: marquee-scroll 58s linear infinite;
+}
+
+.marquee-track--reverse {
+  animation-direction: reverse;
+  animation-duration: 66s;
+}
+
+.marquee-shell:hover .marquee-track,
+.marquee-shell:focus-within .marquee-track,
+.marquee-shell.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-shell {
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding-inline: var(--gutter);
+  }
+
+  .marquee-row {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .review-card {
+    scroll-snap-align: start;
+  }
+}
+
+/* Tarjetas de testimonio con comilla ornamental y etiqueta de pieza degustada */
+.review-card {
+  position: relative;
+  width: clamp(19.5rem, 33vw, 26.5rem);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.75rem 1.85rem;
+  background: linear-gradient(165deg, rgba(40, 27, 20, 0.95) 0%, rgba(26, 17, 12, 0.98) 100%);
+  border: 1px solid rgba(249, 243, 234, 0.11);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.review-card:hover {
+  border-color: rgba(227, 163, 98, 0.42);
+  transform: translateY(-2px);
+}
+
+.review-card::before {
+  content: "“";
+  position: absolute;
+  top: 0.85rem;
+  right: 1.35rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 4.2rem;
+  line-height: 1;
+  color: rgba(227, 163, 98, 0.2);
+  pointer-events: none;
+}
+
+.review-card--press {
+  background: linear-gradient(145deg, #362216 0%, #1e130d 100%);
+  border-color: rgba(227, 163, 98, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(227, 163, 98, 0.1);
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-right: 1.75rem;
+}
+
+.review-card__stars {
+  color: var(--accent-gold-bright);
+  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+}
+
+.review-card__dish-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(249, 243, 234, 0.07);
+  color: #e9cbb0;
+  border: 1px solid rgba(227, 163, 98, 0.2);
+}
+
+.review-card__press-tag {
+  align-self: flex-start;
+  padding: 0.24rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(227, 163, 98, 0.18);
+  color: var(--accent-gold-bright);
+  border: 1px solid rgba(227, 163, 98, 0.34);
+}
+
+.review-card__quote {
+  font-family: var(--font-display);
+  font-size: 1.26rem;
+  line-height: 1.4;
+  color: var(--text-on-dark);
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(249, 243, 234, 0.09);
+}
+
+.review-card__author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.review-card__author strong {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--text-on-dark);
+}
+
+.review-card__author span {
+  font-size: 0.76rem;
+  color: var(--text-on-dark-muted);
+}
+
+/* ---------------- El Salón & Ubicación ---------------- */
+.salon-card {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .salon-card {
+    grid-template-columns: 1.22fr 0.78fr;
+    gap: 4rem;
+  }
+}
+
+.salon-card__lead {
+  color: var(--text-secondary);
+  font-size: 1.04rem;
+  max-width: 56ch;
+  margin-block: 1rem 2rem;
+}
+
+.salon-details {
+  display: grid;
+  gap: 1.4rem 2.25rem;
+  margin-bottom: 2.35rem;
+  padding-block: 1.65rem;
+  border-block: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 38rem) {
+  .salon-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.salon-detail h3 {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent-amber);
+  margin-bottom: 0.35rem;
+}
+
+.salon-detail p {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.salon-detail a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.salon-detail a:hover {
+  color: var(--accent-amber);
+}
+
+.salon-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.atelier-pass {
+  padding: clamp(1.65rem, 3.2vw, 2.35rem);
+  background: radial-gradient(circle at 100% 0%, #2a1b13 0%, var(--bg-espresso) 72%);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(227, 163, 98, 0.28);
+  box-shadow: var(--shadow-lg);
+}
+
+.atelier-pass__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.atelier-pass__kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+}
+
+.atelier-pass__live {
+  font-size: 0.72rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(227, 163, 98, 0.16);
+  border: 1px solid rgba(227, 163, 98, 0.3);
+  color: #f3c99b;
+}
+
+.atelier-pass__title {
+  font-size: 1.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.atelier-pass__list {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.atelier-pass__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.atelier-pass__list strong {
+  font-size: 0.92rem;
+  color: var(--text-on-dark);
+}
+
+.atelier-pass__list span {
+  font-size: 0.82rem;
+  color: var(--text-on-dark-muted);
+}
+
+/* ---------------- Footer Editorial ---------------- */
+.site-footer {
+  background: #0e0906;
+  color: var(--text-on-dark-muted);
+  padding-top: 4rem;
+  padding-bottom: 2.35rem;
+  border-top: 1px solid rgba(227, 163, 98, 0.18);
+}
+
+.footer-inner {
+  display: grid;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+@media (min-width: 52rem) {
+  .footer-inner {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+  }
+}
+
+.brand--light {
+  color: var(--text-on-dark);
+  margin-bottom: 0.95rem;
+}
+
+.footer-copy {
+  max-width: 44ch;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.footer-heading {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+  margin-bottom: 0.9rem;
+}
+
+.footer-links ul {
+  display: grid;
+  gap: 0.58rem;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover,
+.footer-link-btn:hover {
+  color: var(--accent-gold-bright);
+}
+
+.footer-link-btn {
+  padding: 0;
+  text-align: left;
+  font-size: 0.9rem;
+  color: inherit;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.5rem;
+  font-size: 0.79rem;
+}

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   MAISON ÁMBAR — DESIGN TOKENS v2 (ALTA PASTELERÍA EDITORIAL)
+   Claroscuro cálido: Cacao Nocturno, Pergamino Crème, Brioche y Oro Tostado
+   ========================================================================== */
+:root {
+  /* Superficies cálidas con profundidad editorial */
+  --bg-canvas: #f6efe4;          /* Pergamino Crème Pâtissière */
+  --bg-surface: #ece1d0;         /* Lino Brioche tostado */
+  --bg-surface-warm: #e5d6c0;    /* Almendra marcona suave */
+  --bg-elevated: #fcf9f4;        /* Porcelana tibia de Limoges */
+
+  /* Superficies nocturnas de cacao tostado */
+  --bg-espresso: #120b08;        /* Cacao 85% profundo */
+  --bg-espresso-soft: #1b120d;   /* Trufa negra tibia */
+  --bg-espresso-card: #231711;   /* Ganache satinada */
+  --bg-espresso-press: #2c1c13;  /* Coñac oscuro para prensa */
+
+  /* Jerarquía tipográfica semántica (WCAG AA/AAA verificado) */
+  --text-primary: #1a110c;       /* > 14.5:1 sobre canvas */
+  --text-secondary: #513e35;     /* > 7.5:1 sobre canvas */
+  --text-muted: #6c5549;         /* > 4.8:1 sobre canvas */
+  --text-on-dark: #f9f3ea;       /* > 15:1 sobre espresso */
+  --text-on-dark-muted: #cbbab0; /* > 8.2:1 sobre espresso */
+
+  /* Acentos cromáticos de obrador */
+  --accent-amber: #963f0c;       /* Caramelo quemado (> 5.6:1 con blanco) */
+  --accent-amber-hover: #7a3107;
+  --accent-gold-bright: #e3a362; /* Oro ámbar luminoso sobre cacao (> 7.2:1) */
+  --accent-gold-line: rgba(227, 163, 98, 0.34);
+  --accent-gold-soft: #f4e4d0;
+
+  --accent-pistachio-bg: #dde7d5;
+  --accent-pistachio-text: #24432b;
+  --accent-rose-bg: #f2dcde;
+  --accent-rose-text: #6b1f29;
+
+  /* Líneas arquitectónicas y bordes */
+  --border-subtle: rgba(26, 17, 12, 0.11);
+  --border-strong: rgba(26, 17, 12, 0.22);
+  --border-gold-subtle: rgba(150, 63, 12, 0.24);
+  --border-on-dark: rgba(249, 243, 234, 0.13);
+
+  --status-error: #a61b1b;
+  --status-error-bg: #fdf2f2;
+  --status-success: #1f5e39;
+  --status-success-bg: #eaf5ee;
+
+  /* Combinación tipográfica editorial */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Escala espacial y radios */
+  --container-max: 80rem;
+  --gutter: clamp(1.125rem, 3.5vw, 2.75rem);
+  --section-py: clamp(5rem, 8.5vw, 8rem);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.35rem;
+  --radius-xl: 1.85rem;
+  --radius-pill: 999px;
+
+  /* Sombras orgánicas multicapa */
+  --shadow-sm: 0 4px 16px -4px rgba(22, 13, 8, 0.07);
+  --shadow-md: 0 18px 42px -12px rgba(22, 13, 8, 0.15);
+  --shadow-lg: 0 32px 72px -16px rgba(14, 8, 5, 0.34);
+  --shadow-capsule: 0 16px 40px -10px rgba(15, 9, 6, 0.22);
+
+  /* Movimiento editorial */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 170ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+}

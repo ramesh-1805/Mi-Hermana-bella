@@ -1,0 +1,412 @@
+/* ==========================================================================
+   MAISON ÁMBAR — BASE EDITORIAL, GRANO TÁCTIL, REVEALS Y BOTONES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(227, 163, 98, 0.09), transparent 70%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Textura sutil de papel algodón editorial (cero impacto en clics) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Jerarquía Tipográfica Editorial */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Foco de teclado nítido */
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.hero :focus-visible,
+.reviews-section :focus-visible,
+.site-footer :focus-visible,
+.site-header:not(.is-scrolled):not(.is-menu-open) :focus-visible {
+  outline-color: var(--accent-gold-bright);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-espresso);
+  color: var(--text-on-dark);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-sm);
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Contenedores y cabeceras editoriales */
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+}
+
+.section-header {
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.section-header--split {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 56rem) {
+  .section-header--split {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3.5rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow::before {
+  content: "✦";
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+.eyebrow--light {
+  color: var(--accent-gold-bright);
+}
+
+.section-title {
+  font-size: clamp(2.45rem, 4.8vw, 4.1rem);
+  color: var(--text-primary);
+}
+
+.section-title em {
+  color: var(--accent-amber);
+}
+
+.section-title--light {
+  color: var(--text-on-dark);
+}
+
+.section-title--light em {
+  color: var(--accent-gold-bright);
+}
+
+.section-intro {
+  color: var(--text-secondary);
+  font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+  max-width: 46ch;
+}
+
+/* Animaciones de aparición progresiva al hacer scroll */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 680ms var(--ease-out),
+    transform 680ms var(--ease-out);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Sistema de Botones de Autor */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn .icon {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.btn:hover .icon {
+  transform: translateX(3px);
+}
+
+.btn--lg {
+  min-height: 3.35rem;
+  padding: 0.88rem 1.85rem;
+  font-size: 0.93rem;
+}
+
+.btn--sm {
+  min-height: 2.2rem;
+  padding: 0.38rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background-color: var(--text-primary);
+  color: var(--bg-elevated);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-amber);
+  box-shadow: 0 12px 28px -8px rgba(150, 63, 12, 0.45);
+}
+
+.btn--amber {
+  background: linear-gradient(135deg, #ab4c14 0%, #8b3607 100%);
+  color: #fffdf9;
+  border: 1px solid rgba(255, 226, 194, 0.24);
+  box-shadow: 0 10px 26px -8px rgba(150, 63, 12, 0.5);
+}
+
+.btn--amber:hover {
+  background: linear-gradient(135deg, #ba561a 0%, #993d09 100%);
+  box-shadow: 0 16px 34px -8px rgba(150, 63, 12, 0.65);
+}
+
+.btn--ghost-light {
+  background-color: rgba(249, 243, 234, 0.08);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(249, 243, 234, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+.btn--ghost-light:hover {
+  background-color: rgba(249, 243, 234, 0.18);
+  border-color: var(--accent-gold-bright);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn--outline:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--text-primary);
+}
+
+.btn--subtle {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn--subtle:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-elevated);
+}
+
+.btn-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-amber);
+  padding: 0.35rem 0.2rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.26em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.btn-text:hover {
+  color: var(--text-primary);
+}
+
+.btn-text--light {
+  color: var(--accent-gold-bright);
+}
+
+.btn-text--light:hover {
+  color: var(--text-on-dark);
+}
+
+.media-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.35rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-on-dark);
+  background: rgba(18, 11, 8, 0.52);
+  border: 1px solid rgba(227, 163, 98, 0.32);
+  backdrop-filter: blur(12px);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.media-control-btn:hover {
+  background: rgba(227, 163, 98, 0.18);
+  border-color: var(--accent-gold-bright);
+}
+
+.media-control-btn__icon {
+  display: inline-flex;
+  color: var(--accent-gold-bright);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.is-hidden-card {
+  display: none !important;
+}
