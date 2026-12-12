@@ -60,30 +60,6 @@
       });
     }
 
-    // Reproducción inteligente de videos del catálogo: SOLO reproduce los visibles en pantalla
-    const catalogVideos = Array.from(shell.querySelectorAll('video'));
-    catalogVideos.forEach((vid) => {
-      vid.muted = true;
-      vid.pause();
-    });
-
-    if (catalogVideos.length && !motionQuery.matches && 'IntersectionObserver' in window) {
-      const videoObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const vid = entry.target;
-            if (entry.isIntersecting) {
-              vid.play().catch(() => {});
-            } else if (!vid.paused) {
-              vid.pause();
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      catalogVideos.forEach((vid) => videoObserver.observe(vid));
-    }
-
     if (toggleBtn && toggleLabel) {
       const syncMarqueeBtn = (paused) => {
         shell.classList.toggle('is-paused', paused);
