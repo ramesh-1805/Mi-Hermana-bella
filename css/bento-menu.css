@@ -2,27 +2,68 @@
    TU FELICIDAD EN CADA MORDIDA — BENTO GRID EN ROSA PÉTALO, VAINILLA Y CACAO
    ========================================================================== */
 
-/* Barra de filtros */
+/* Sección La Carta encajada al 100% de la pantalla en escritorio/tablet horizontal */
+.menu-section {
+  padding-top: clamp(5.75rem, 8.5vh, 6.5rem);
+}
+
+@media (min-width: 56rem) {
+  .menu-section {
+    height: 100svh;
+    min-height: 41rem;
+    padding-top: 5.75rem;
+    padding-bottom: 1.5rem;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .menu-section > .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .menu-section .section-header {
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+
+  .menu-section .section-header--split {
+    padding-bottom: 0.8rem;
+  }
+
+  .menu-section .section-title {
+    font-size: clamp(1.85rem, 3vw, 2.55rem);
+  }
+
+  .menu-section .section-intro {
+    font-size: 0.88rem;
+    line-height: 1.48;
+  }
+}
+
+/* Barra de filtros minimalista */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 2.25rem;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
 }
 
 .filter-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0.45rem 1.15rem;
+  gap: 0.4rem;
+  min-height: 2.15rem;
+  padding: 0.32rem 0.92rem;
   border-radius: var(--radius-pill);
-  font-size: 0.83rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--text-secondary);
   background: var(--bg-elevated);
-  border: 1px solid rgba(179, 40, 96, 0.15);
+  border: 1px solid rgba(179, 40, 96, 0.14);
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
@@ -50,11 +91,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------------- Rejilla Bento Asimétrica ---------------- */
+/* ---------------- Rejilla Bento Asimétrica Compacta ---------------- */
 .bento-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.35rem;
+  gap: 1rem;
 }
 
 @media (min-width: 46rem) {
@@ -68,21 +109,40 @@
   }
 }
 
-@media (min-width: 66rem) {
+@media (min-width: 56rem) {
   .bento-grid:not(.is-filtered) {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 37rem;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-rows: minmax(15.25rem, auto);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 
   .bento-grid:not(.is-filtered) .bento-card--featured {
     grid-column: span 7;
-    grid-row: span 2;
-    min-height: 32.5rem;
+    grid-row: 1 / 3;
+    min-height: 0;
+    gap: 1rem;
   }
 
   .bento-grid:not(.is-filtered) .bento-card--horizontal {
     grid-column: span 5;
     grid-row: span 1;
+    flex-direction: row;
+    min-height: 0;
+  }
+
+  .bento-grid:not(.is-filtered) .bento-card--horizontal .bento-card__media {
+    width: 40%;
+    height: 100%;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+  }
+
+  .bento-grid:not(.is-filtered) .bento-card--horizontal .bento-card__body {
+    padding: 0.9rem 1.05rem;
+    gap: 0.35rem;
   }
 
   .bento-grid:not(.is-filtered) .bento-card--compact {
@@ -94,11 +154,11 @@
   }
 
   .bento-grid.is-filtered {
-    grid-template-columns: repeat(auto-fit, minmax(21.5rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
   }
 
   .bento-grid.is-filtered .bento-card--featured {
-    min-height: 27rem;
+    min-height: 22rem;
   }
 
   .bento-grid.is-filtered .bento-card--tasting {
@@ -106,7 +166,7 @@
   }
 }
 
-/* ---------------- Tarjeta Bento Base ---------------- */
+/* ---------------- Tarjeta Bento Base con Profundidad Óptica ---------------- */
 .bento-card {
   position: relative;
   display: flex;
@@ -115,7 +175,7 @@
   border: 1px solid rgba(179, 40, 96, 0.14);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   transition:
     transform var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out),
@@ -123,8 +183,8 @@
 }
 
 .bento-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   border-color: rgba(179, 40, 96, 0.36);
 }
 
@@ -189,11 +249,23 @@
   transform: scale(1.045);
 }
 
+.bento-card[data-dish-id="milhojas"] .bento-card__media img {
+  object-position: 50% 44%;
+}
+
+.bento-card[data-dish-id="pistacho"] .bento-card__media img {
+  object-position: 95% 44%;
+}
+
+.bento-card[data-dish-id="opera"] .bento-card__media img {
+  object-position: 50% 58%;
+}
+
 /* ---------------- Pieza Insignia Inmersiva a Sangre (Cell 1) ---------------- */
 .bento-card--featured {
   justify-content: space-between;
-  gap: 10.5rem;
-  min-height: 30rem;
+  gap: 7rem;
+  min-height: 24rem;
   background: var(--bg-espresso);
   color: var(--text-on-dark);
   border-color: rgba(247, 158, 189, 0.34);
@@ -233,15 +305,15 @@
   position: relative;
   z-index: 2;
   flex: 0 0 auto;
-  padding: clamp(1.4rem, 2.8vw, 2.15rem);
+  padding: clamp(1.15rem, 2.2vw, 1.55rem);
 }
 
 .bento-card--featured .bento-card__kicker {
-  color: var(--accent-gold-bright);
+  display: none;
 }
 
 .bento-card--featured .bento-card__title {
-  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+  font-size: clamp(1.55rem, 2.1vw, 2.05rem);
   color: var(--text-on-dark);
 }
 
@@ -329,25 +401,22 @@
   border: 1px solid rgba(133, 28, 71, 0.2);
 }
 
-/* Cuerpo de tarjeta */
+/* Cuerpo de tarjeta minimalista */
 .bento-card__body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: clamp(1.2rem, 2vw, 1.55rem);
+  gap: 0.5rem;
+  padding: clamp(0.95rem, 1.5vw, 1.2rem);
   flex: 1;
 }
 
 .bento-card__meta-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  display: none;
 }
 
 .bento-card__kicker {
-  font-size: 0.69rem;
+  font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -358,28 +427,32 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .bento-card__title {
-  font-size: clamp(1.36rem, 1.7vw, 1.62rem);
+  font-size: clamp(1.2rem, 1.45vw, 1.42rem);
   line-height: 1.12;
 }
 
 .bento-card__price {
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--accent-amber);
   white-space: nowrap;
-  padding-top: 0.1rem;
+  padding-top: 0.08rem;
 }
 
 .bento-card__desc {
-  font-size: 0.89rem;
-  line-height: 1.58;
+  font-size: 0.82rem;
+  line-height: 1.5;
   color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .bento-card__footer {
@@ -387,16 +460,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
-  padding-top: 0.75rem;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--border-subtle);
   margin-top: auto;
 }
 
 .allergen-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+  display: none;
 }
 
 .allergen-list li,
@@ -457,8 +528,8 @@
 
 .tasting-banner {
   display: grid;
-  gap: 1.5rem;
-  padding: clamp(1.4rem, 2.8vw, 2.2rem);
+  gap: 1.25rem;
+  padding: clamp(1.15rem, 2.2vw, 1.65rem);
   border: 1px solid rgba(179, 40, 96, 0.18);
   border-radius: calc(var(--radius-lg) - 0.35rem);
   align-items: center;
@@ -547,8 +618,8 @@
 
 /* ---------------- Carta Líquida en Crema Vainilla ---------------- */
 .pairings-strip {
-  margin-top: 2.75rem;
-  padding: clamp(1.65rem, 3.2vw, 2.5rem);
+  margin-top: 1.75rem;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
   background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-surface-warm) 100%);
   border: 1px solid rgba(179, 40, 96, 0.15);
   border-radius: var(--radius-lg);
@@ -620,50 +691,51 @@
   color: var(--text-secondary);
 }
 
-/* ---------------- Sección El Obrador en Rosa Pétalo ---------------- */
+/* ---------------- Sección El Obrador en Rosa Pétalo (Encaje 100svh) ---------------- */
 .craft-section {
   background:
     radial-gradient(circle at 85% 30%, rgba(253, 241, 230, 0.7), transparent 55%),
     var(--bg-surface);
-  border-block: 1px solid rgba(179, 40, 96, 0.14);
 }
 
-.craft-grid {
-  display: grid;
-  gap: 1.5rem;
-}
+@media (min-width: 56rem) {
+  .craft-section {
+    min-height: auto;
+    padding-top: 5.5rem;
+    padding-bottom: 3.25rem;
+    display: block;
+  }
 
-@media (min-width: 54rem) {
-  .craft-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .craft-section > .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .craft-section .section-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(179, 40, 96, 0.22);
+  }
+
+  .craft-section .section-title {
+    font-size: clamp(2rem, 3.2vw, 2.85rem);
   }
 }
 
-.craft-card {
-  position: relative;
-  padding: clamp(1.65rem, 2.8vw, 2.35rem);
-  background: var(--bg-elevated);
-  border: 1px solid rgba(179, 40, 96, 0.14);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+.craft-prose {
+  max-width: 74ch;
+  display: grid;
+  gap: 1.15rem;
 }
 
-.craft-card__num {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 2.35rem;
-  color: var(--accent-amber);
-  line-height: 1;
-  margin-bottom: 1rem;
-}
-
-.craft-card__title {
-  font-size: 1.6rem;
-  margin-bottom: 0.7rem;
-}
-
-.craft-card__text {
-  font-size: 0.92rem;
+.craft-prose p {
+  font-size: clamp(1rem, 1.25vw, 1.14rem);
+  line-height: 1.82;
   color: var(--text-secondary);
+}
+
+.craft-prose strong {
+  color: var(--text-primary);
+  font-weight: 700;
 }

@@ -2,9 +2,88 @@
    TU FELICIDAD EN CADA MORDIDA — MARQUEE CACAO-RUBÍ, SALÓN Y FOOTER
    ========================================================================== */
 
+/* ---------------- Cinta Infinita de Beneficios (Estilo Ticker) ---------------- */
+.benefits-ticker {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f79ebd 0%, #f388ae 50%, #f79ebd 100%);
+  color: var(--bg-espresso);
+  border-block: 1px solid rgba(35, 14, 23, 0.14);
+  box-shadow:
+    0 12px 30px -10px rgba(64, 16, 36, 0.18),
+    0 -8px 22px -12px rgba(64, 16, 36, 0.12),
+    inset 0 1px 0 rgba(255, 240, 246, 0.65);
+  padding-block: 0.85rem;
+}
+
+.benefits-ticker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 76%
+  );
+  background-size: 220% 100%;
+  animation: ticker-sheen 6s ease-in-out infinite;
+}
+
+@keyframes ticker-sheen {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+
+.benefits-ticker__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.benefits-ticker__group {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+  padding-right: 1.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: skewX(var(--ticker-skew, 0deg));
+  transition: transform 240ms var(--ease-out);
+}
+
+.benefits-ticker__star {
+  flex-shrink: 0;
+  color: var(--bg-espresso);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .benefits-ticker {
+    overflow-x: auto;
+  }
+
+  .benefits-ticker__track {
+    animation: none;
+  }
+
+  .benefits-ticker__group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* ---------------- Sección Nocturna Cacao-Borgoña con Luz Rosa ---------------- */
 .reviews-section {
   position: relative;
+  padding-top: clamp(7.5rem, 12vh, 9.5rem);
+  padding-bottom: clamp(7rem, 11vh, 9rem);
   background:
     radial-gradient(ellipse 70% 45% at 50% 0%, rgba(196, 56, 112, 0.22), transparent 68%),
     var(--bg-espresso);
@@ -12,16 +91,62 @@
   overflow: hidden;
 }
 
+/* Desvanecido atmosférico superior (Rosa Pétalo -> Cacao-Borgoña) */
+.reviews-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(5rem, 11vh, 8.5rem);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--bg-surface) 0%,
+    rgba(252, 230, 239, 0.72) 22%,
+    rgba(252, 230, 239, 0.28) 50%,
+    rgba(252, 230, 239, 0.06) 78%,
+    rgba(252, 230, 239, 0) 100%
+  );
+}
+
+/* Desvanecido atmosférico inferior (Cacao-Borgoña -> Rosa Chantilly) */
+.reviews-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(5rem, 11vh, 8.5rem);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 245, 248, 0) 0%,
+    rgba(255, 245, 248, 0.08) 26%,
+    rgba(255, 245, 248, 0.3) 54%,
+    rgba(255, 245, 248, 0.72) 80%,
+    var(--bg-canvas) 100%
+  );
+}
+
+.reviews-section > .container,
+.reviews-section > .marquee-shell {
+  position: relative;
+  z-index: 2;
+}
+
 .press-ribbon {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem 2.5rem;
-  padding: 0.95rem var(--gutter);
-  margin-bottom: clamp(2.75rem, 5vw, 4rem);
+  gap: 0.6rem 2rem;
+  padding: 0.72rem var(--gutter);
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
   border-block: 1px solid rgba(247, 158, 189, 0.24);
   background: rgba(255, 240, 246, 0.035);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-on-dark-muted);
@@ -38,7 +163,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.4rem);
 }
 
 .reviews-header__controls {
@@ -56,6 +181,9 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 246, 249, 0.06);
   border: 1px solid rgba(247, 158, 189, 0.3);
+  box-shadow:
+    0 12px 28px -8px rgba(10, 2, 6, 0.55),
+    inset 0 1px 0 rgba(255, 230, 240, 0.14);
 }
 
 .rating-summary__score {
@@ -91,30 +219,19 @@
 .marquee-row {
   display: flex;
   overflow: hidden;
-}
-
-@media (max-width: 47.99rem) {
-  .marquee-row--reverse {
-    display: none;
-  }
+  transform: translate3d(var(--row-shift, 0px), 0, 0) skewX(var(--row-skew, 0deg));
+  transition: transform 280ms var(--ease-out);
+  will-change: transform;
 }
 
 .marquee-track {
   display: flex;
-  gap: 1.35rem;
+  gap: 1.25rem;
   width: max-content;
-  padding-block: 0.35rem;
+  padding-block: 0.45rem;
   will-change: transform;
-  animation: marquee-scroll 58s linear infinite;
 }
 
-.marquee-track--reverse {
-  animation-direction: reverse;
-  animation-duration: 66s;
-}
-
-.marquee-shell:hover .marquee-track,
-.marquee-shell:focus-within .marquee-track,
 .marquee-shell.is-paused .marquee-track {
   animation-play-state: paused;
 }
@@ -145,29 +262,137 @@
     animation: none !important;
   }
 
-  .review-card {
+  .review-card,
+  .cake-card {
     scroll-snap-align: start;
   }
 }
 
+/* ---------------- Tarjetas Fotográficas del Catálogo de Tortas ---------------- */
+.cake-card {
+  position: relative;
+  width: clamp(14rem, 20vw, 18rem);
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #2b111d;
+  border: 1px solid rgba(247, 158, 189, 0.24);
+  box-shadow:
+    0 18px 38px -12px rgba(8, 2, 5, 0.72),
+    0 4px 12px -2px rgba(179, 40, 96, 0.18),
+    inset 0 1px 0 rgba(255, 224, 236, 0.18);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.cake-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(247, 158, 189, 0.62);
+  box-shadow:
+    0 26px 52px -12px rgba(8, 2, 5, 0.85),
+    0 12px 28px -6px rgba(247, 158, 189, 0.28),
+    inset 0 1px 0 rgba(255, 224, 236, 0.28);
+}
+
+.cake-card img,
+.cake-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transition: transform 640ms var(--ease-out);
+}
+
+.cake-card:hover img,
+.cake-card:hover video {
+  transform: scale(1.06);
+}
+
+.cake-card__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.6rem 1.05rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 8, 16, 0) 0%,
+    rgba(24, 8, 16, 0.68) 44%,
+    rgba(24, 8, 16, 0.94) 100%
+  );
+}
+
+.cake-card__tag {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.56rem;
+  border-radius: var(--radius-pill);
+  background: rgba(247, 158, 189, 0.2);
+  color: #ffd3e2;
+  border: 1px solid rgba(247, 158, 189, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.cake-card__title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--text-on-dark);
+  text-shadow: 0 2px 10px rgba(10, 2, 6, 0.65);
+}
+
+.cake-card__cta {
+  margin-top: 0.12rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent-gold-bright);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.cake-card__cta:hover {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
 .review-card {
   position: relative;
-  width: clamp(19.5rem, 33vw, 26.5rem);
+  width: clamp(18rem, 29vw, 23.5rem);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.15rem;
-  padding: 1.75rem 1.85rem;
+  gap: 0.9rem;
+  padding: 1.35rem 1.5rem;
   background: linear-gradient(165deg, rgba(58, 25, 39, 0.95) 0%, rgba(38, 15, 25, 0.98) 100%);
-  border: 1px solid rgba(247, 158, 189, 0.16);
+  border: 1px solid rgba(247, 158, 189, 0.18);
   border-radius: var(--radius-lg);
-  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+  box-shadow:
+    0 16px 36px -12px rgba(8, 2, 5, 0.65),
+    0 4px 12px -2px rgba(179, 40, 96, 0.14),
+    inset 0 1px 0 rgba(255, 224, 236, 0.12);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .review-card:hover {
-  border-color: rgba(247, 158, 189, 0.5);
-  transform: translateY(-2px);
+  border-color: rgba(247, 158, 189, 0.52);
+  transform: translateY(-4px);
+  box-shadow:
+    0 24px 48px -12px rgba(8, 2, 5, 0.78),
+    0 10px 26px -6px rgba(247, 158, 189, 0.24),
+    inset 0 1px 0 rgba(255, 224, 236, 0.2);
 }
 
 .review-card::before {
@@ -330,8 +555,8 @@
   background: radial-gradient(circle at 100% 0%, #4a1e33 0%, var(--bg-espresso) 72%);
   color: var(--text-on-dark);
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(247, 158, 189, 0.32);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(247, 158, 189, 0.34);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 228, 238, 0.16);
 }
 
 .atelier-pass__header {
@@ -390,11 +615,37 @@
 
 /* ---------------- Footer Editorial ---------------- */
 .site-footer {
+  position: relative;
   background: #1a0910;
   color: var(--text-on-dark-muted);
-  padding-top: 4rem;
+  padding-top: clamp(7.5rem, 12vh, 9.5rem);
   padding-bottom: 2.35rem;
-  border-top: 1px solid rgba(247, 158, 189, 0.22);
+  overflow: hidden;
+}
+
+/* Desvanecido atmosférico superior del footer (Rosa Chantilly -> Cacao Oscuro) */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(5rem, 11vh, 8.5rem);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--bg-canvas) 0%,
+    rgba(255, 245, 248, 0.72) 22%,
+    rgba(255, 245, 248, 0.28) 50%,
+    rgba(255, 245, 248, 0.06) 78%,
+    rgba(255, 245, 248, 0) 100%
+  );
+}
+
+.site-footer > .container {
+  position: relative;
+  z-index: 2;
 }
 
 .footer-inner {

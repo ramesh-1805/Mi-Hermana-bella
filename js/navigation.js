@@ -15,12 +15,53 @@
 
     if (!header) return;
 
+    const darkSections = [
+      document.getElementById('inicio'),
+      document.getElementById('resenas'),
+      document.querySelector('.site-footer')
+    ].filter(Boolean);
+
+    const navSections = ['carta', 'obrador', 'resenas', 'salon']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
     const syncScrollState = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 40);
+      const headerRect = header.getBoundingClientRect();
+      const probeY = headerRect.top + headerRect.height * 0.5;
+
+      // 1. Color adaptativo de la barra según el fondo detrás de su centro
+      const isOverDark = darkSections.some((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= probeY && rect.bottom > probeY;
+      });
+      header.classList.toggle('is-scrolled', !isOverDark);
+
+      // 2. Botón activo sincronizado en el mismo píxel exacto (probeY)
+      let activeId = '';
+      for (const sec of navSections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          activeId = sec.id;
+          break;
+        }
+      }
+
+      if (!activeId && navSections.length) {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) {
+          activeId = navSections[navSections.length - 1].id;
+        }
+      }
+
+      const activeHref = activeId ? `#${activeId}` : '';
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', Boolean(activeHref) && link.getAttribute('href') === activeHref);
+      });
     };
 
     syncScrollState();
     window.addEventListener('scroll', syncScrollState, { passive: true });
+    window.addEventListener('resize', syncScrollState, { passive: true });
 
     const setMobileMenu = (open) => {
       if (!navToggle || !mobileDrawer) return;
@@ -54,28 +95,7 @@
       });
     }
 
-    // Resaltado activo de secciones al hacer scroll
-    const sections = ['carta', 'obrador', 'resenas', 'salon']
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if ('IntersectionObserver' in window && sections.length) {
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const activeHref = `#${entry.target.id}`;
-            navLinks.forEach((link) => {
-              link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
-            });
-          });
-        },
-        { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
-      );
-      sections.forEach((sec) => sectionObserver.observe(sec));
-    }
-
-    // Coreografía sutil de aparición progresiva en scroll
+    // Coreografía bidireccional: re-anima cada sección al bajar y al subir
     const revealEls = document.querySelectorAll('[data-reveal]');
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -83,15 +103,18 @@
       revealEls.forEach((el) => el.classList.add('is-visible'));
     } else if (revealEls.length) {
       const revealObserver = new IntersectionObserver(
-        (entries, obs) => {
+        (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
+            } else {
+              const exitedTop = entry.boundingClientRect.top < 0;
+              entry.target.setAttribute('data-reveal-dir', exitedTop ? 'from-top' : 'from-bottom');
+              entry.target.classList.remove('is-visible');
             }
           });
         },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        { rootMargin: '-4% 0px -4% 0px', threshold: 0.06 }
       );
       revealEls.forEach((el) => revealObserver.observe(el));
     }
@@ -122,6 +145,17 @@
       } else {
         bakeText.textContent = 'Próxima horneada · Mañana 09:00';
       }
+    }
+
+    // Enlaces directos a WhatsApp para pedidos
+    const waConfig = app.WHATSAPP_CONFIG;
+    if (waConfig) {
+      const cleanPhone = String(waConfig.phone || '').replace(/\D/g, '');
+      const encodedMsg = encodeURIComponent(waConfig.defaultMessage || '');
+      const waUrl = `https://wa.me/${cleanPhone}?text=${encodedMsg}`;
+      document.querySelectorAll('[data-whatsapp-order]').forEach((link) => {
+        link.setAttribute('href', waUrl);
+      });
     }
   };
 })();

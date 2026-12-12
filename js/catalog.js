@@ -7,41 +7,48 @@
   const app = (window.MaisonAmbar = window.MaisonAmbar || {});
 
   app.STORAGE_KEY = 'maison_ambar_active_booking_v1';
+  app.WHATSAPP_CONFIG = {
+    phone: '584125897720',
+    defaultMessage: 'Hola, le escribo porque estoy interesado en su servicio y me gustaría hacer un pedido.'
+  };
   app.TIME_SLOTS = ['10:00', '11:30', '13:00', '16:30', '17:30', '18:45'];
 
   app.DISH_CATALOG = {
     milhojas: {
-      kicker: 'Creación Insignia · Ensamblado al Minuto',
-      title: 'Milhojas Imperial de Vainilla Tahití',
-      price: '14,50 €',
-      img: 'assets/images/bento-milhojas.jpg',
-      alt: 'Milhojas Imperial de Vainilla Tahití sobre cerámica artesanal',
-      desc: 'Tres láminas finísimas de hojaldre inverso caramelizado con azúcar moscovado, intercaladas al instante de tu pedido con muselina ligera de doble vainilla (Bourbon de Madagascar y Tahití) e hilo tibio de caramelo a la flor de sal.',
-      temp: '14 °C en crema / Hojaldre templado recién caramelizado',
-      pairing: 'Té Oolong Dong Ding (Taiwán, 88 °C) o Champagne Blanc de Blancs',
-      allergens: 'Contiene gluten (trigo), lácteos y huevo. Trazas de frutos de cáscara.'
+      kicker: 'Especialidad de la Casa · Merengue & Frutos Rojos',
+      title: 'Mini Pavlovas de Fresa y Mora',
+      price: '',
+      img: 'assets/images/catalogo/torta-14.jpg',
+      focal: '50% 44%',
+      alt: 'Mini Pavlovas artesanales de merengue crujiente con crema chantilly, fresas frescas, moras, menta y coulis de frutos rojos',
+      desc: 'Delicados nidos de merengue crujiente por fuera y suaves por dentro, coronados con crema chantilly ligera, fresas frescas, moras seleccionadas, hojas de menta y salsa natural de frutos rojos.',
+      temp: 'Claras de huevo frescas, azúcar pulverizada, un toque de fécula de maíz, gotas de limón, fresas frescas, moras y hojas de hierbabuena.',
+      pairing: 'Crema chantilly batida al momento con esencia de vainilla suave y coulis casero de frutos rojos reducido a fuego lento.',
+      allergens: 'Contiene huevo y lácteos (sin harina de trigo en el merengue). Se recomienda consumir frescas el mismo día para mantener el merengue crujiente.'
     },
     pistacho: {
-      kicker: 'Favorito del Salón · Fruto Seco de Origen',
-      title: 'Paris-Brest de Pistacho de Bronte',
-      price: '13,00 €',
-      img: 'assets/images/bento-pistacho.jpg',
-      alt: 'Paris-Brest de Pistacho de Bronte relleno de crema diplomática y praliné',
-      desc: 'Corona de pasta choux coronada con craquelin crujiente y pistachos verdes sicilianos tostados a baja temperatura en nuestro obrador. Rellena de crema diplomática sedosa y un corazón líquido de praliné puro al 100 %.',
-      temp: '8 °C — Reposo previo de 6 minutos antes del pase a mesa',
-      pairing: 'Filtrado V60 · Finca El Paraíso Geisha (notas de jazmín y bergamota)',
-      allergens: 'Contiene frutos de cáscara (pistacho, almendra), gluten, lácteos y huevo.'
+      kicker: 'Estilo Vintage · Decoración Floral a Mano',
+      title: 'Torta Vintage de Flores Azules',
+      price: '',
+      img: 'assets/images/catalogo/torta-19.jpg',
+      focal: '95% 44%',
+      alt: 'Torta vintage blanca decorada a mano con flores azules, perlas y acabado degradado celeste',
+      desc: 'Bizcocho casero de vainilla súper esponjoso, decorado completamente a mano en estilo vintage con flores azules de manga pastelera, detalles en celeste y perlas comestibles.',
+      temp: 'Harina de trigo seleccionada, huevos frescos, azúcar refinada, leche líquida, mantequilla, esencia de vainilla y polvo de hornear.',
+      pairing: 'Relleno cremoso a tu elección (arequipe, crema pastelera, ganache de chocolate o crema de vainilla) y cobertura de crema suave con flores azules y perlas de azúcar.',
+      allergens: 'Contiene gluten (trigo), huevo y lácteos. Conservar refrigerada y retirar 15 minutos antes de servir para disfrutar su textura más suave.'
     },
     opera: {
-      kicker: 'Origen Único · Cacao Tumaco 75%',
-      title: 'Tarta Ópera Cacao 75% & Avellana',
-      price: '13,50 €',
-      img: 'assets/images/bento-opera.jpg',
-      alt: 'Tarta Ópera Cacao 75% con glaseado espejo oscuro y pan de oro',
-      desc: 'Siete capas milimétricas de bizcocho Joconde de almendra embebido en espresso de tueste ligero, ganache intensa de cacao colombiano al 75 %, feuilletine crujiente de avellana del Piamonte y hoja de oro comestible de 24 quilates.',
-      temp: '12 °C para fundencia limpia de la manteca de cacao',
-      pairing: 'Espresso doble etíope o copa de Pedro Ximénez añejo en pequeñas dosis',
-      allergens: 'Contiene frutos de cáscara (avellana, almendra), soja, gluten, lácteos y huevo.'
+      kicker: 'Diseño Personalizado · Acabado en Blanco & Dorado',
+      title: 'Torta Temática Vaquera & Dorado',
+      price: '',
+      img: 'assets/images/catalogo/torta-02.jpg',
+      focal: '50% 58%',
+      alt: 'Torta personalizada blanca texturizada con detalles dorados, perlas y decoración temática vaquera',
+      desc: 'Torta alta personalizada con acabado rústico en crema blanca texturizada, destellos dorados comestibles, perlas metálicas y toppers temáticos hechos a medida para tu celebración.',
+      temp: 'Harina de trigo seleccionada, huevos frescos, azúcar, mantequilla, leche líquida, esencia de vainilla (o cacao en versión chocolate) y polvo de hornear.',
+      pairing: 'Relleno cremoso a tu elección (arequipe, crema de chocolate, crema pastelera o vainilla) y cobertura de crema suave texturizada con matizador dorado comestible y perlas de azúcar.',
+      allergens: 'Contiene gluten (trigo), huevo y lácteos. Conservar refrigerada y sacar 15 minutos antes de cortar para disfrutar la miga suave.'
     },
     croissant: {
       kicker: 'Viennoiserie · Fermentación Lenta 48 h',

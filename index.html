@@ -99,19 +99,14 @@
 
         <nav class="primary-nav" aria-label="Navegación principal">
           <ul class="nav-list">
-            <li><a href="#carta" class="nav-link">La Carta</a></li>
-            <li><a href="#obrador" class="nav-link">El Obrador</a></li>
-            <li><a href="#resenas" class="nav-link">Reseñas</a></li>
-            <li><a href="#salon" class="nav-link">El Salón</a></li>
+            <li><a href="#carta" class="nav-link">Postres</a></li>
+            <li><a href="#obrador" class="nav-link">¿Por qué elegirnos?</a></li>
+            <li><a href="#resenas" class="nav-link">Catálogo</a></li>
+            <li><a href="#salon" class="nav-link">Cómo pedir</a></li>
           </ul>
         </nav>
 
         <div class="header-actions">
-          <div class="bake-status" id="bake-status" aria-live="polite">
-            <span class="bake-status__dot" aria-hidden="true"></span>
-            <span class="bake-status__label" id="bake-status-text">Próxima horneada · 17:00</span>
-          </div>
-
           <button
             type="button"
             class="active-booking-pill"
@@ -123,13 +118,19 @@
             <span id="active-booking-code">Reserva activa</span>
           </button>
 
-          <button
-            type="button"
+          <a
+            href="https://wa.me/584125897720?text=Hola%2C%20le%20escribo%20porque%20estoy%20interesado%20en%20su%20servicio%20y%20me%20gustar%C3%ADa%20hacer%20un%20pedido."
             class="btn btn--primary btn--header"
-            data-open-reservation
+            data-whatsapp-order
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hacer pedido por WhatsApp"
           >
-            <span>Reservar mesa</span>
-          </button>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            <span>Hacer pedido</span>
+          </a>
 
           <button
             type="button"
@@ -149,16 +150,22 @@
       <div class="mobile-drawer" id="mobile-drawer" hidden>
         <nav class="mobile-drawer__nav" aria-label="Navegación móvil">
           <ul class="mobile-drawer__list">
-            <li><a href="#carta" class="mobile-drawer__link">La Carta en Bento</a></li>
-            <li><a href="#obrador" class="mobile-drawer__link">El Obrador Artesanal</a></li>
-            <li><a href="#resenas" class="mobile-drawer__link">Crítica &amp; Comensales</a></li>
-            <li><a href="#salon" class="mobile-drawer__link">Salón &amp; Horarios</a></li>
+            <li><a href="#carta" class="mobile-drawer__link">Nuestros Postres</a></li>
+            <li><a href="#obrador" class="mobile-drawer__link">¿Por qué elegirnos?</a></li>
+            <li><a href="#resenas" class="mobile-drawer__link">Catálogo de tortas</a></li>
+            <li><a href="#salon" class="mobile-drawer__link">Cómo hacer tu pedido</a></li>
           </ul>
           <div class="mobile-drawer__footer">
-            <p class="mobile-drawer__hours">Martes a Domingo · 09:00 a 20:30 · Fernando VI, 18</p>
-            <button type="button" class="btn btn--amber btn--full" data-open-reservation>
-              Reservar mesa en el salón
-            </button>
+            <p class="mobile-drawer__hours">Lunes a Sábado · 07:00 a 20:00</p>
+            <a
+              href="https://wa.me/584125897720?text=Hola%2C%20le%20escribo%20porque%20estoy%20interesado%20en%20su%20servicio%20y%20me%20gustar%C3%ADa%20hacer%20un%20pedido."
+              class="btn btn--amber btn--full"
+              data-whatsapp-order
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Hacer pedido por WhatsApp
+            </a>
           </div>
         </nav>
       </div>
@@ -192,7 +199,7 @@
         <div class="hero__stage">
           <div class="hero__content">
             <p class="hero__stamp">
-              <span>✦</span> Alta Pastelería &amp; Repostería Artesanal · Horneado en Vivo
+              <span>✦</span> Alta Pastelería &amp; Repostería Artesanal
             </p>
 
             <h1 class="hero__title">
@@ -200,80 +207,150 @@
               <em>en Cada Mordida <span class="hero__emoji" aria-hidden="true">❤️🫶🏻</span></em>
             </h1>
 
-            <p class="hero__lead">
-              Mantequilla de Normandía laminada a 16&nbsp;°C, cacao colombiano de origen único y fruta fresca de
-              estación. Piezas efímeras ensambladas al instante en nuestro salón íntimo de 28 plazas.
+            <p class="hero__tagline">
+              Porque los momentos que se quedan en el corazón siempre empiezan con un buen postre. Preparamos
+              tortas suaves, rellenos irresistibles y detalles hechos a mano para celebrar a quienes amas, o
+              regalarte esa mordida feliz que te mereces hoy.
             </p>
-
-            <div class="hero__actions">
-              <button
-                type="button"
-                class="btn btn--amber btn--lg"
-                data-open-reservation
-              >
-                <span>Reservar mesa en el salón</span>
-                <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-
-              <a href="#carta" class="btn btn--ghost-light btn--lg">
-                Descubrir la colección
-              </a>
-            </div>
           </div>
 
-          <!-- Cápsula editorial lateral con la pieza del día -->
-          <aside class="hero__atelier-note" aria-label="Pieza destacada del día">
-            <div class="hero__note-kicker">
-              <span>Pieza N.º 01 · Hoy</span>
-              <span>24 uds.</span>
-            </div>
-            <p class="hero__note-title">Milhojas Imperial de Vainilla Tahití</p>
-            <p class="hero__note-desc">
-              Hojaldre inverso caramelizado al moscovado e hilo tibio de caramelo salado. Ensamblado únicamente bajo pedido.
-            </p>
-            <button
-              type="button"
-              class="hero__note-link"
-              data-reserve-dish="Milhojas Imperial de Vainilla Tahití"
-            >
-              Apartar pieza para mi mesa →
-            </button>
-          </aside>
-        </div>
+          <!-- Órbita Circular 3D de Repostería (Seguimiento magnético al cursor) -->
+          <div class="hero-orbit" id="hero-orbit" aria-label="Especialidades de Tu Felicidad en Cada Mordida">
+            <div class="hero-orbit__glow" aria-hidden="true"></div>
+            <div class="hero-orbit__ring" aria-hidden="true"></div>
 
-        <div class="hero__bottom-bar">
-          <dl class="hero__metrics" aria-label="Datos destacados del obrador">
-            <div class="hero__metric">
-              <dt>Laminado en vivo</dt>
-              <dd>09:00 · 13:00 · 17:00</dd>
-            </div>
-            <div class="hero__metric">
-              <dt>Salón de té</dt>
-              <dd>28 plazas · Maridaje</dd>
-            </div>
-            <div class="hero__metric">
-              <dt>Crítica &amp; clientes</dt>
-              <dd>4,9 ★ <span class="hero__metric-muted">(648 reseñas)</span></dd>
-            </div>
-          </dl>
+            <!-- 1. Torta de Fresa -->
+            <a href="#carta" class="orbit-tile orbit-tile--1" data-orbit-tile aria-label="Tortas de fresa y crema — Ver postres">
+              <span class="orbit-tile__inner">
+                <svg class="orbit-tile__art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="cakeSide" x1="18" y1="42" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFD4A3"/><stop offset="1" stop-color="#E89A5C"/>
+                    </linearGradient>
+                    <linearGradient id="cakeTop" x1="20" y1="26" x2="74" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFF7EC"/><stop offset="1" stop-color="#F7DFC4"/>
+                    </linearGradient>
+                    <radialGradient id="berry" cx="44%" cy="34%" r="60%">
+                      <stop stop-color="#FF6B94"/><stop offset="1" stop-color="#B81D4E"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M18 44L72 28L78 44L24 60L18 44Z" fill="url(#cakeTop)"/>
+                  <path d="M18 44L78 44V70C78 73.5 75.2 76 71.8 76H24.2C20.8 76 18 73.5 18 70V44Z" fill="url(#cakeSide)"/>
+                  <path d="M18 55H78V62H18V55Z" fill="#FFD1E1"/>
+                  <path d="M18 44C28 48 36 46 46 44C56 42 66 47 78 44V49C66 52 56 47 46 49C36 51 28 53 18 49V44Z" fill="#FFF8F1"/>
+                  <ellipse cx="47" cy="31" rx="9" ry="10.5" transform="rotate(-14 47 31)" fill="url(#berry)"/>
+                  <path d="M43 21C45 18 49 18 51 21C48 23 46 23 43 21Z" fill="#4CAF6A"/>
+                  <circle cx="44" cy="28" r="2" fill="#FFF" fill-opacity="0.55"/>
+                </svg>
+                <span class="orbit-tile__label">Tortas</span>
+              </span>
+            </a>
 
-          <button
-            type="button"
-            id="video-toggle"
-            class="media-control-btn"
-            aria-pressed="false"
-            aria-label="Pausar video de fondo"
-          >
-            <span class="media-control-btn__icon" id="video-toggle-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="5" width="4" height="14" rx="1" />
-                <rect x="14" y="5" width="4" height="14" rx="1" />
-              </svg>
-            </span>
-            <span id="video-toggle-label">Pausar video</span>
-          </button>
+            <!-- 2. Cupcake Rosé -->
+            <a href="#carta" class="orbit-tile orbit-tile--2" data-orbit-tile aria-label="Cupcakes artesanales — Ver postres">
+              <span class="orbit-tile__inner">
+                <svg class="orbit-tile__art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="cupBase" x1="28" y1="54" x2="68" y2="80" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F6C28B"/><stop offset="1" stop-color="#C97B42"/>
+                    </linearGradient>
+                    <radialGradient id="frosting" cx="38%" cy="30%" r="70%">
+                      <stop stop-color="#FFD1E3"/><stop offset="0.6" stop-color="#F48FB4"/><stop offset="1" stop-color="#C23A72"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M26 52H70L64 78C63.4 80.5 61.2 82 58.6 82H37.4C34.8 82 32.6 80.5 32 78L26 52Z" fill="url(#cupBase)"/>
+                  <path d="M36 52L38 82M48 52V82M60 52L58 82" stroke="#A65E2E" stroke-opacity="0.3" stroke-width="2"/>
+                  <path d="M22 52C22 43 30 39 36 39C37 31 44 26 50 26C56 26 62 32 62 39C69 39 74 44 74 52C74 56 70 58 66 58H30C25 58 22 56 22 52Z" fill="url(#frosting)"/>
+                  <circle cx="49" cy="24" r="6" fill="#D9265E"/>
+                  <circle cx="47" cy="22" r="1.8" fill="#FFF" fill-opacity="0.6"/>
+                  <circle cx="37" cy="45" r="2.2" fill="#FFF6E8"/>
+                  <circle cx="57" cy="43" r="2" fill="#FFF6E8"/>
+                  <circle cx="48" cy="50" r="2" fill="#FFE0A3"/>
+                </svg>
+                <span class="orbit-tile__label">Cupcakes</span>
+              </span>
+            </a>
+
+            <!-- 3. Dona Glaseada Rosa -->
+            <a href="#carta" class="orbit-tile orbit-tile--3" data-orbit-tile aria-label="Donas glaseadas — Ver postres">
+              <span class="orbit-tile__inner">
+                <svg class="orbit-tile__art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="donutDough" cx="40%" cy="35%" r="65%">
+                      <stop stop-color="#FFE0B2"/><stop offset="1" stop-color="#D48B4A"/>
+                    </radialGradient>
+                    <radialGradient id="donutGlaze" cx="35%" cy="28%" r="72%">
+                      <stop stop-color="#FFC2DA"/><stop offset="0.6" stop-color="#EB6D9E"/><stop offset="1" stop-color="#B02A60"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="48" cy="49" r="30" fill="url(#donutDough)"/>
+                  <path d="M18 47C18 31 31.5 19 48 19C64.5 19 78 31 78 47C78 53 73 56 69 53C65 50 62 56 57 56C52 56 51 50 47 52C42 54 39 58 34 55C29 52 25 56 21 53C19 51.5 18 49.5 18 47Z" fill="url(#donutGlaze)"/>
+                  <circle cx="48" cy="49" r="11" fill="#230E17"/>
+                  <rect x="33" y="30" width="7" height="2.8" rx="1.4" transform="rotate(-24 33 30)" fill="#FFF5E6"/>
+                  <rect x="55" y="28" width="7" height="2.8" rx="1.4" transform="rotate(28 55 28)" fill="#FFE08A"/>
+                  <rect x="62" y="42" width="6.5" height="2.6" rx="1.3" transform="rotate(-15 62 42)" fill="#FFF5E6"/>
+                  <rect x="27" y="42" width="6.5" height="2.6" rx="1.3" transform="rotate(35 27 42)" fill="#FFE08A"/>
+                </svg>
+                <span class="orbit-tile__label">Donas</span>
+              </span>
+            </a>
+
+            <!-- 4. Macaron Rosé -->
+            <a href="#carta" class="orbit-tile orbit-tile--4" data-orbit-tile aria-label="Macarons franceses — Ver postres">
+              <span class="orbit-tile__inner">
+                <svg class="orbit-tile__art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="macShell" x1="20" y1="26" x2="76" y2="66" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFD0E2"/><stop offset="1" stop-color="#D95D8E"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M20 42C20 29 32 23 48 23C64 23 76 29 76 42C76 45 73 47 69 47H27C23 47 20 45 20 42Z" fill="url(#macShell)"/>
+                  <rect x="21" y="46" width="54" height="10" rx="5" fill="#FFF4E6"/>
+                  <path d="M20 55C20 53 23 52 27 52H69C73 52 76 53 76 55C76 67 64 73 48 73C32 73 20 67 20 55Z" fill="url(#macShell)"/>
+                  <ellipse cx="42" cy="31" rx="11" ry="3.5" fill="#FFF" fill-opacity="0.4"/>
+                </svg>
+                <span class="orbit-tile__label">Macarons</span>
+              </span>
+            </a>
+
+            <!-- 5. Galleta Chispas de Cacao -->
+            <a href="#carta" class="orbit-tile orbit-tile--5" data-orbit-tile aria-label="Galletas artesanales — Ver postres">
+              <span class="orbit-tile__inner">
+                <svg class="orbit-tile__art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="cookieBase" cx="38%" cy="32%" r="68%">
+                      <stop stop-color="#F7CE9B"/><stop offset="1" stop-color="#BD7438"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="48" cy="48" r="29" fill="url(#cookieBase)"/>
+                  <circle cx="37" cy="36" r="4.5" fill="#3B1A12"/>
+                  <circle cx="57" cy="34" r="3.8" fill="#3B1A12"/>
+                  <circle cx="62" cy="52" r="4.8" fill="#3B1A12"/>
+                  <circle cx="44" cy="57" r="4.2" fill="#3B1A12"/>
+                  <circle cx="32" cy="52" r="3.2" fill="#3B1A12"/>
+                  <circle cx="51" cy="45" r="3" fill="#52261B"/>
+                </svg>
+                <span class="orbit-tile__label">Cookies</span>
+              </span>
+            </a>
+
+            <!-- 6. Croissant Dorado -->
+            <a href="#carta" class="orbit-tile orbit-tile--6" data-orbit-tile aria-label="Croissants laminados — Ver postres">
+              <span class="orbit-tile__inner">
+                <svg class="orbit-tile__art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="croisGrad" x1="20" y1="28" x2="76" y2="68" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFE0A6"/><stop offset="0.55" stop-color="#E59A4B"/><stop offset="1" stop-color="#A85C1E"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M18 58C20 38 35 28 48 28C61 28 76 38 78 58C78 65 71 69 65 65C60 61 55 58 48 58C41 58 36 61 31 65C25 69 18 65 18 58Z" fill="url(#croisGrad)"/>
+                  <path d="M35 32C33 43 34 52 37 59M61 32C63 43 62 52 59 59M48 28V57" stroke="#8C4814" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
+                  <ellipse cx="48" cy="36" rx="10" ry="3.5" fill="#FFF7E6" fill-opacity="0.38"/>
+                </svg>
+                <span class="orbit-tile__label">Hojaldre</span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -292,27 +369,7 @@
           </div>
           <p class="section-intro">
             Cada pieza se elabora en lotes reducidos para proteger el crujiente del laminado y la pureza aromática.
-            Puedes apartar tu creación favorita sin coste adicional al reservar mesa.
           </p>
-        </div>
-
-        <!-- Filtros por familia pastelera -->
-        <div class="filter-bar" role="toolbar" aria-label="Filtrar creaciones por categoría" data-reveal>
-          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">
-            Colección completa <span class="filter-chip__count">6</span>
-          </button>
-          <button type="button" class="filter-chip" data-filter="autor" aria-pressed="false">
-            Alta Pastelería
-          </button>
-          <button type="button" class="filter-chip" data-filter="laminados" aria-pressed="false">
-            Hojaldre &amp; Viennoiserie
-          </button>
-          <button type="button" class="filter-chip" data-filter="cacao" aria-pressed="false">
-            Cacao de Origen
-          </button>
-          <button type="button" class="filter-chip" data-filter="sin-gluten" aria-pressed="false">
-            Fruta &amp; Sin Gluten
-          </button>
         </div>
 
         <!-- MOSAICO BENTO DE 12 COLUMNAS -->
@@ -326,8 +383,8 @@
           >
             <div class="bento-card__media">
               <img
-                src="assets/images/bento-milhojas.jpg"
-                alt="Milhojas Imperial de Vainilla Tahití con capas doradas de hojaldre caramelizado y crema de vainilla"
+                src="assets/images/catalogo/torta-14.jpg"
+                alt="Mini Pavlovas artesanales de merengue crujiente con crema chantilly, fresas frescas, moras y coulis de frutos rojos"
                 width="960"
                 height="720"
                 loading="lazy"
@@ -336,43 +393,42 @@
             </div>
 
             <div class="bento-card__badges">
-              <span class="badge badge--gold">Creación Insignia · Ensamblado al pedir</span>
+              <span class="badge badge--gold">Especialidad de la Casa · Hechas al Pedido</span>
               <span class="badge badge--glass">N.º 01</span>
             </div>
 
             <div class="bento-card__body">
-              <p class="bento-card__kicker">Hojaldre Inverso · Doble Vainilla Bourbon &amp; Tahití</p>
+              <p class="bento-card__kicker">Merengue Crujiente · Crema Suave &amp; Frutos Rojos</p>
               <div class="bento-card__header">
-                <h3 class="bento-card__title">Milhojas Imperial de Vainilla Tahití</h3>
-                <span class="bento-card__price">14,50&nbsp;€</span>
+                <h3 class="bento-card__title">Mini Pavlovas de Fresa y Mora</h3>
               </div>
 
               <p class="bento-card__desc">
-                Tres láminas finísimas caramelizadas al azúcar moscovado, muselina aireada con grano natural de vaina
-                e hilo tibio de caramelo a la flor de sal de Bretaña.
+                Nidos ligeros de merengue horneado a baja temperatura, rellenos de crema chantilly fresca, fresas,
+                moras jugosas, hojas de menta y coulis artesanal de frutos rojos.
               </p>
 
               <div class="bento-card__footer">
                 <ul class="allergen-list" aria-label="Características y alérgenos">
-                  <li>Gluten</li>
-                  <li>Lácteos</li>
-                  <li>Cupo: 24/día</li>
+                  <li>Merengue</li>
+                  <li>Fruta fresca</li>
+                  <li>Bajo pedido</li>
                 </ul>
                 <div class="bento-card__actions">
                   <button
                     type="button"
                     class="btn-text btn-text--light"
                     data-inspect-dish="milhojas"
-                    aria-label="Ver notas de cata de Milhojas Imperial de Vainilla Tahití"
+                    aria-label="Ver detalles de Mini Pavlovas de Fresa y Mora"
                   >
-                    Notas de cata
+                    Ver detalles
                   </button>
                   <button
                     type="button"
                     class="btn btn--sm btn--amber"
-                    data-reserve-dish="Milhojas Imperial de Vainilla Tahití"
+                    data-reserve-dish="Mini Pavlovas de Fresa y Mora"
                   >
-                    Apartar en mesa
+                    Pedir este
                   </button>
                 </div>
               </div>
@@ -388,44 +444,43 @@
           >
             <div class="bento-card__media">
               <img
-                src="assets/images/bento-pistacho.jpg"
-                alt="Paris-Brest de Pistacho de Bronte sobre plato de cerámica artesanal"
+                src="assets/images/catalogo/torta-19.jpg"
+                alt="Torta Vintage de Flores Azules decorada a mano con rosetas, perlas y detalle celeste"
                 width="720"
                 height="720"
                 loading="lazy"
                 decoding="async"
               />
               <div class="bento-card__badges">
-                <span class="badge badge--pistachio">Bronte DOP</span>
+                <span class="badge badge--pistachio">Estilo Vintage</span>
               </div>
             </div>
 
             <div class="bento-card__body">
               <div class="bento-card__meta-top">
-                <span class="bento-card__kicker">Favorito del Salón</span>
+                <span class="bento-card__kicker">Decoración Floral a Mano</span>
                 <span class="bento-card__edition">N.º 02</span>
               </div>
               <div class="bento-card__header">
-                <h3 class="bento-card__title">Paris-Brest de Pistacho de Bronte</h3>
-                <span class="bento-card__price">13,00&nbsp;€</span>
+                <h3 class="bento-card__title">Torta Vintage de Flores Azules</h3>
               </div>
               <p class="bento-card__desc">
-                Corona choux con craquelin crujiente, crema diplomática de pistacho verde siciliano tostado en casa y
-                corazón líquido de praliné puro.
+                Bizcocho esponjoso de vainilla cubierto en crema suave, borde de rosetas en tonos azules, perlas
+                delicadas y acabado artesanal.
               </p>
               <div class="bento-card__footer">
                 <ul class="allergen-list" aria-label="Características">
-                  <li>Frutos secos</li>
-                  <li>Tueste propio</li>
+                  <li>Vainilla y crema</li>
+                  <li>Bajo pedido</li>
                 </ul>
                 <div class="bento-card__actions">
-                  <button type="button" class="btn-text" data-inspect-dish="pistacho">Ficha</button>
+                  <button type="button" class="btn-text" data-inspect-dish="pistacho">Ver detalles</button>
                   <button
                     type="button"
                     class="btn btn--sm btn--primary"
-                    data-reserve-dish="Paris-Brest de Pistacho de Bronte"
+                    data-reserve-dish="Torta Vintage de Flores Azules"
                   >
-                    Apartar
+                    Pedir este
                   </button>
                 </div>
               </div>
@@ -441,592 +496,476 @@
           >
             <div class="bento-card__media">
               <img
-                src="assets/images/bento-opera.jpg"
-                alt="Tarta Ópera de Cacao 75 por ciento con glaseado espejo oscuro y pan de oro de 24 quilates"
+                src="assets/images/catalogo/torta-02.jpg"
+                alt="Torta Temática Vaquera y Dorado con crema blanca texturizada, pinceladas doradas y perlas"
                 width="720"
                 height="720"
                 loading="lazy"
                 decoding="async"
               />
               <div class="bento-card__badges">
-                <span class="badge badge--gold">Oro 24k</span>
+                <span class="badge badge--gold">Temática Dorada</span>
               </div>
             </div>
 
             <div class="bento-card__body">
               <div class="bento-card__meta-top">
-                <span class="bento-card__kicker">Cacao Tumaco 75%</span>
+                <span class="bento-card__kicker">Crema Texturizada · Detalles Dorados</span>
                 <span class="bento-card__edition">N.º 03</span>
               </div>
               <div class="bento-card__header">
-                <h3 class="bento-card__title">Tarta Ópera Cacao &amp; Avellana</h3>
-                <span class="bento-card__price">13,50&nbsp;€</span>
+                <h3 class="bento-card__title">Torta Temática Vaquera &amp; Dorado</h3>
               </div>
               <p class="bento-card__desc">
-                Siete capas de bizcocho Joconde al espresso etíope, ganache espejo de origen único y crujiente de
-                avellana del Piamonte.
+                Bizcocho húmedo a elección cubierto en crema blanca texturizada con pinceladas doradas, perlas
+                metálicas y decoración personalizada.
               </p>
               <div class="bento-card__footer">
                 <ul class="allergen-list" aria-label="Características">
-                  <li>Cacao fino</li>
-                  <li>Bajo dulzor</li>
+                  <li>Personalizable</li>
+                  <li>Bajo pedido</li>
                 </ul>
                 <div class="bento-card__actions">
-                  <button type="button" class="btn-text btn-text--light" data-inspect-dish="opera">Ficha</button>
+                  <button type="button" class="btn-text btn-text--light" data-inspect-dish="opera">Ver detalles</button>
                   <button
                     type="button"
                     class="btn btn--sm btn--amber"
-                    data-reserve-dish="Tarta Ópera Cacao 75% & Avellana"
+                    data-reserve-dish="Torta Temática Vaquera & Dorado"
                   >
-                    Apartar
+                    Pedir este
                   </button>
                 </div>
               </div>
             </div>
           </article>
-
-          <!-- 4. CROISSANT LAMINADO AOP (4 cols - Superficie Brioche) -->
-          <article
-            class="bento-card bento-card--brioche bento-card--compact"
-            data-category="laminados"
-            data-dish-id="croissant"
-            data-reveal
-          >
-            <div class="bento-card__media">
-              <img
-                src="assets/images/bento-croissant.jpg"
-                alt="Croissant artesanal laminado mostrando su alveolado interior en panal dorado"
-                width="800"
-                height="600"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="bento-card__badges">
-                <span class="badge badge--glass">Fermentación 48 h</span>
-              </div>
-            </div>
-
-            <div class="bento-card__body">
-              <div class="bento-card__meta-top">
-                <span class="bento-card__kicker">Viennoiserie Tibia</span>
-                <span class="bento-card__edition">N.º 04</span>
-              </div>
-              <div class="bento-card__header">
-                <h3 class="bento-card__title">Croissant Mantequilla Isigny AOP</h3>
-                <span class="bento-card__price">5,80&nbsp;€</span>
-              </div>
-              <p class="bento-card__desc">
-                27 pliegues dorados de mantequilla normanda de barrica, miga alveolada en panal y velo ligero de miel de azahar.
-              </p>
-              <div class="bento-card__footer">
-                <span class="bento-card__tag">09:00 · 13:00 · 17:00</span>
-                <div class="bento-card__actions">
-                  <button type="button" class="btn-text" data-inspect-dish="croissant">Ficha</button>
-                  <button
-                    type="button"
-                    class="btn btn--sm btn--subtle"
-                    data-reserve-dish="Croissant Mantequilla Isigny AOP"
-                  >
-                    Apartar
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. SAINT-HONORÉ FRAMBUESA & LICHI (4 cols - Porcelana Floral) -->
-          <article
-            class="bento-card bento-card--compact"
-            data-category="autor"
-            data-dish-id="frambuesa"
-            data-reveal
-          >
-            <div class="bento-card__media">
-              <img
-                src="assets/images/bento-frambuesa.jpg"
-                alt="Saint-Honoré de Frambuesa y Rosa con perlas de choux caramelizadas y frambuesas frescas"
-                width="720"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="bento-card__badges">
-                <span class="badge badge--rose">Edición Estacional</span>
-              </div>
-            </div>
-
-            <div class="bento-card__body">
-              <div class="bento-card__meta-top">
-                <span class="bento-card__kicker">Floral &amp; Frutal</span>
-                <span class="bento-card__edition">N.º 05</span>
-              </div>
-              <div class="bento-card__header">
-                <h3 class="bento-card__title">Saint-Honoré de Frambuesa &amp; Lichi</h3>
-                <span class="bento-card__price">12,80&nbsp;€</span>
-              </div>
-              <p class="bento-card__desc">
-                Perlas choux bañadas en caramelo rubio vítreo, compota viva de frambuesa silvestre y ganache batida de rosa damascena.
-              </p>
-              <div class="bento-card__footer">
-                <button type="button" class="btn-text" data-inspect-dish="frambuesa">Notas de cata</button>
-                <button
-                  type="button"
-                  class="btn btn--sm btn--subtle"
-                  data-reserve-dish="Saint-Honoré de Frambuesa & Lichi"
-                >
-                  Apartar
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. PAVLOVA YUZU SIN GLUTEN (4 cols - Lino Botánico) -->
-          <article
-            class="bento-card bento-card--botanical bento-card--compact"
-            data-category="sin-gluten"
-            data-dish-id="yuzu"
-            data-reveal
-          >
-            <div class="bento-card__media">
-              <img
-                src="assets/images/bento-yuzu.jpg"
-                alt="Pavlova cítrica de merengue suizo tostado rellena de crema brillante de yuzu"
-                width="720"
-                height="720"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="bento-card__badges">
-                <span class="badge badge--pistachio">100% Sin Gluten</span>
-              </div>
-            </div>
-
-            <div class="bento-card__body">
-              <div class="bento-card__meta-top">
-                <span class="bento-card__kicker">Cítrico de Kōchi</span>
-                <span class="bento-card__edition">N.º 06</span>
-              </div>
-              <div class="bento-card__header">
-                <h3 class="bento-card__title">Pavlova Cítrica de Yuzu &amp; Albahaca</h3>
-                <span class="bento-card__price">12,00&nbsp;€</span>
-              </div>
-              <p class="bento-card__desc">
-                Nido etéreo de merengue suizo tostado a soplete, cremoso intenso de yuzu japonés y chantilly fresca sin azúcar añadido.
-              </p>
-              <div class="bento-card__footer">
-                <button type="button" class="btn-text" data-inspect-dish="yuzu">Notas de cata</button>
-                <button
-                  type="button"
-                  class="btn btn--sm btn--subtle"
-                  data-reserve-dish="Pavlova Cítrica de Yuzu & Albahaca"
-                >
-                  Apartar
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7. BOLETO DE SALÓN: DEGUSTACIÓN TRILOGÍA ÁMBAR (12 cols) -->
-          <article
-            class="bento-card bento-card--tasting"
-            data-category="all autor laminados cacao sin-gluten"
-            data-reveal
-          >
-            <div class="tasting-banner">
-              <div class="tasting-banner__info">
-                <p class="eyebrow">Pase de Salón para Dos Comensales</p>
-                <h3 class="tasting-banner__title">Menú Degustación <em>«Trilogía Rosé»</em></h3>
-                <p class="tasting-banner__desc">
-                  Un recorrido pausado en tres actos: apertura con dos viennoiseries tibias recién horneadas, tres
-                  creaciones de alta pastelería a elección de vitrina y maridaje con té Oolong de altura o café Geisha.
-                </p>
-                <ul class="tasting-banner__perks">
-                  <li>Mesa reservada 90 min</li>
-                  <li>Adaptable 100% sin gluten</li>
-                  <li>Piezas garantizadas antes de agotarse</li>
-                </ul>
-              </div>
-
-              <div class="tasting-banner__cta">
-                <div class="tasting-banner__price-box">
-                  <span class="tasting-banner__price-label">Invitación completa · 2 personas</span>
-                  <strong class="tasting-banner__price">46,00&nbsp;€</strong>
-                </div>
-                <button
-                  type="button"
-                  class="btn btn--amber btn--lg"
-                  data-open-reservation
-                  data-preset-experience="trilogia"
-                >
-                  Reservar experiencia Trilogía
-                </button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- MARIDAJES LÍQUIDOS DE SALÓN -->
-        <div class="pairings-strip" aria-label="Carta líquida de acompañamiento" data-reveal>
-          <div class="pairings-strip__head">
-            <h3 class="pairings-strip__title">La Bodega Líquida <em>del Salón</em></h3>
-            <p class="pairings-strip__sub">Infusiones de hebra entera y tuestes ligeros calibrados al grado exacto.</p>
-          </div>
-          <div class="pairings-strip__grid">
-            <div class="pairing-item">
-              <div class="pairing-item__top">
-                <span class="pairing-item__name">Té Oolong Dong Ding · Nantou, Taiwán (88&nbsp;°C)</span>
-                <span class="pairing-item__price">5,20&nbsp;€</span>
-              </div>
-              <p class="pairing-item__notes">Notas de orquídea tostada y miel silvestre; armonía ideal con el Milhojas Imperial.</p>
-            </div>
-            <div class="pairing-item">
-              <div class="pairing-item__top">
-                <span class="pairing-item__name">Filtrado V60 · Finca El Paraíso Geisha</span>
-                <span class="pairing-item__price">6,00&nbsp;€</span>
-              </div>
-              <p class="pairing-item__notes">Jazmín blanco, bergamota y melocotón; realza el pistacho siciliano y el yuzu.</p>
-            </div>
-            <div class="pairing-item">
-              <div class="pairing-item__top">
-                <span class="pairing-item__name">Chocolate a la Taza Cacao 70% al Haba Tonka</span>
-                <span class="pairing-item__price">6,50&nbsp;€</span>
-              </div>
-              <p class="pairing-item__notes">Emulsión sedosa al agua mineral de manantial, limpia e intensa sin harinas.</p>
-            </div>
-            <div class="pairing-item">
-              <div class="pairing-item__top">
-                <span class="pairing-item__name">Copa Champagne Blanc de Blancs Brut Nature</span>
-                <span class="pairing-item__price">11,50&nbsp;€</span>
-              </div>
-              <p class="pairing-item__notes">Burbuja finísima y tensión calcárea que refresca el paladar entre pases.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         EL OBRADOR: RIGOR TÉCNICO Y OFICIO
+         CINTA INFINITA DE BENEFICIOS Y MÉTODOS DE PAGO
+         =================================================================== -->
+    <div class="benefits-ticker" aria-label="Beneficios y métodos de pago">
+      <div class="benefits-ticker__track">
+        <div class="benefits-ticker__group">
+          <span>UN SOLO PLAN</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>SIN COMISIÓN POR VENTA</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>PEDIDOS POR WHATSAPP</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>COBROS POR PAGO MÓVIL</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>COBROS POR BINANCE</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="benefits-ticker__group" aria-hidden="true">
+          <span>UN SOLO PLAN</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>SIN COMISIÓN POR VENTA</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>PEDIDOS POR WHATSAPP</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>COBROS POR PAGO MÓVIL</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>COBROS POR BINANCE</span>
+          <svg class="benefits-ticker__star" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ¿POR QUÉ ELEGIRNOS?: SOLO TEXTO EDITORIAL (SIN TARJETAS)
          =================================================================== -->
     <section class="section craft-section" id="obrador" aria-labelledby="obrador-titulo">
       <div class="container">
         <div class="section-header" data-reveal>
-          <p class="eyebrow">Manifiesto de Obrador</p>
+          <p class="eyebrow">¿Por qué elegirnos?</p>
           <h2 id="obrador-titulo" class="section-title">
-            La precisión detrás de <em>cada textura.</em>
+            Hecho con amor y un <em>sabor inolvidable.</em>
           </h2>
         </div>
 
-        <div class="craft-grid">
-          <article class="craft-card" data-reveal>
-            <span class="craft-card__num" aria-hidden="true">I.</span>
-            <h3 class="craft-card__title">Cámara de laminado a 16&nbsp;°C</h3>
-            <p class="craft-card__text">
-              Trabajamos mantequilla con denominación de origen Isigny-Sainte-Mère sobre mármol frío. Cada pliegue
-              conserva láminas nítidas que crujen con ligereza cristalina.
-            </p>
-          </article>
-
-          <article class="craft-card" data-reveal>
-            <span class="craft-card__num" aria-hidden="true">II.</span>
-            <h3 class="craft-card__title">35&nbsp;% menos azúcar añadido</h3>
-            <p class="craft-card__text">
-              Reducimos drásticamente el dulzor convencional para no maquillar el origen: percibirás la acidez limpia
-              del cítrico, los taninos largos del cacao y el tueste noble del fruto seco.
-            </p>
-          </article>
-
-          <article class="craft-card" data-reveal>
-            <span class="craft-card__num" aria-hidden="true">III.</span>
-            <h3 class="craft-card__title">Cero vitrina del día anterior</h3>
-            <p class="craft-card__text">
-              Un hojaldre pierde su tensión tras pocas horas en frío. Ensamblamos las piezas delicadas al momento de
-              tu visita y horneamos bollería fresca en tres tandas puntuales.
-            </p>
-          </article>
+        <div class="craft-prose" data-reveal>
+          <p>
+            Este proyecto nació desde cero, entre madrugadas de horno, pruebas de recetas y las ganas sinceras de
+            demostrar que un buen postre puede cambiarle el día a cualquiera. Cuando emprendí
+            <strong>Tu Felicidad en Cada Mordida</strong>, me hice una sola promesa: nunca entregaría nada que no
+            le serviría con orgullo a mi propia familia. Por eso cada torta, cada crema y cada acabado salen de
+            nuestra cocina con la misma dedicación con la que preparamos una celebración en casa.
+          </p>
+          <p>
+            <strong>Dulzor en su punto justo:</strong> equilibramos cada receta reduciendo el exceso de azúcar para
+            que disfrutes el sabor auténtico del chocolate, la vainilla natural o el pistacho sin que resulte
+            empalagoso.
+          </p>
+          <p>
+            <strong>Horneado fresco para tu pedido:</strong> no vendemos postres guardados de días anteriores;
+            preparamos cada torta y postre recién hecho para que llegue suave, crujiente y perfecto justo para tu
+            momento especial.
+          </p>
+          <p>
+            <strong>Cuando decides hacer tu pedido aquí,</strong> no solo compras algo bonito para la mesa: apoyas un emprendimiento
+            real que cuida cada detalle, te responde personalmente por WhatsApp y pone el corazón para que tu
+            cumpleaños, sorpresa o antojo de hoy salga inolvidable. Danos la oportunidad de endulzar tu próximo
+            momento y comprueba por qué una sola mordida lo dice todo.
+          </p>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         MARQUEE EDITORIAL CON PRENSA Y RESEÑAS
+         CATÁLOGO DE TORTAS VENDIDAS (GALERÍA MARQUEE)
          =================================================================== -->
     <section class="section reviews-section" id="resenas" aria-labelledby="resenas-titulo">
-      <div class="press-ribbon" aria-label="Reconocimientos de prensa gastronómica">
-        <span><strong>Cuaderno Sobremesa</strong> · «Mejor Obrador Contemporáneo»</span>
-        <span><strong>Anuario Cacao &amp; Miga</strong> · «9,6 / 10 Excelencia Técnica»</span>
-        <span><strong>Guía del Dulce</strong> · «Tres Soles Reposteros»</span>
-      </div>
-
       <div class="container">
         <div class="reviews-header" data-reveal>
           <div>
-            <p class="eyebrow eyebrow--light">Voces del Salón &amp; Crítica</p>
+            <p class="eyebrow eyebrow--light">Catálogo de tortas vendidas</p>
             <h2 id="resenas-titulo" class="section-title section-title--light">
-              Lo que se comenta <em>en cada mesa.</em>
+              Creaciones que ya <em>endulzaron momentos.</em>
             </h2>
-          </div>
-
-          <div class="reviews-header__controls">
-            <div class="rating-summary" aria-label="Puntuación media de 4,9 sobre 5 estrellas basada en 648 reseñas">
-              <span class="rating-summary__score">4,9</span>
-              <div class="rating-summary__meta">
-                <span class="rating-summary__stars" aria-hidden="true">★★★★★</span>
-                <span>648 reseñas verificadas</span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              id="marquee-toggle"
-              class="media-control-btn"
-              aria-pressed="false"
-              aria-label="Pausar desplazamiento automático de reseñas"
-            >
-              <span id="marquee-toggle-label">Pausar reseñas</span>
-            </button>
           </div>
         </div>
       </div>
 
-      <!-- Carrusel Marquee de Doble Vía -->
-      <div class="marquee-shell" id="marquee-shell" aria-label="Testimonios destacados de clientes">
-        <!-- Fila 1 -->
+      <!-- Galería Marquee de Doble Vía — Tortas Vendidas -->
+      <div class="marquee-shell" id="marquee-shell" aria-label="Catálogo fotográfico de tortas vendidas">
+        <!-- Fila 1 (8 fotos) -->
         <div class="marquee-row">
           <div class="marquee-track" id="marquee-track-primary">
-            <article class="review-card">
-              <div class="review-card__top">
-                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span class="review-card__dish-pill">Milhojas Imperial</span>
-              </div>
-              <blockquote class="review-card__quote">
-                «El sonido del cuchillo atravesando el Milhojas Imperial ya anticipa todo: crujiente impecable,
-                vainilla real con puntitos de vaina y cero empalago. Al nivel de las grandes casas de París.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Elena Valcárcel</strong>
-                  <span>Reserva verificada · Degustación Trilogía</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-01.jpg" alt="Torta rosada temática Princesa y Castillo con flores y velas de cumpleaños" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Cumpleaños</span>
+                <strong class="cake-card__title">Princesa &amp; Castillo</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Princesa%20y%20Castillo%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
 
-            <article class="review-card">
-              <div class="review-card__top">
-                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span class="review-card__dish-pill">Paris-Brest Pistacho</span>
-              </div>
-              <blockquote class="review-card__quote">
-                «Poder apartar el Paris-Brest al reservar la mesa fue un acierto total. El corazón líquido de praliné
-                tostado con flor de sal es inolvidable, y el servicio de té Oolong impecable.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Marco Santamaría</strong>
-                  <span>Comensal habitual · Salón de tarde</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-02.jpg" alt="Torta temática vaquera blanca con detalles dorados, herradura y sombrero" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Temática</span>
+                <strong class="cake-card__title">Estilo Vaquero &amp; Dorado</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Estilo%20Vaquero%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
 
-            <article class="review-card review-card--press">
-              <span class="review-card__press-tag">Crítica Gastronómica</span>
-              <blockquote class="review-card__quote">
-                «Tu Felicidad en Cada Mordida redefine la merienda de autor: rigor técnico francés, sensibilidad
-                artesanal y un respeto absoluto por los tiempos del horno que enamora desde el primer bocado.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Cuaderno Sobremesa</strong>
-                  <span>Selección Mejores Obradores del Año</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-03.jpg" alt="Torta de dos pisos en rojo y blanco para graduación de Kinder" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">2 Pisos</span>
+                <strong class="cake-card__title">Graduación Kinder</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Graduaci%C3%B3n%20Kinder%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
 
-            <article class="review-card">
-              <div class="review-card__top">
-                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span class="review-card__dish-pill">Pavlova de Yuzu</span>
-              </div>
-              <blockquote class="review-card__quote">
-                «Soy celíaca y la Pavlova de Yuzu me emocionó. No es un postre adaptado de compromiso, sino una joya
-                cítrica, ligera y vibrante que compite de tú a tú con toda la vitrina.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Lucía Peñafiel</strong>
-                  <span>Reserva verificada · Mesa para 2</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card cake-card--video">
+              <video src="assets/video/catalogo/video-01.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video de torta artesanal recién terminada"></video>
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">▶ Video Real</span>
+                <strong class="cake-card__title">Detalle en 360°</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20vi%20uno%20de%20sus%20videos%20en%20el%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20encargar%20una%20torta%20personalizada." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
 
-            <article class="review-card">
-              <div class="review-card__top">
-                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span class="review-card__dish-pill">Tarta Ópera 75%</span>
-              </div>
-              <blockquote class="review-card__quote">
-                «Llegar a las cinco cuando sale la tanda tibia de croissants y compartir la Tarta Ópera con un Geisha
-                filtrado es, sencillamente, el mejor ritual de fin de semana en Madrid.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Javier &amp; Sofía</strong>
-                  <span>Reserva verificada · Aniversario</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-04.jpg" alt="Torta de dos pisos degradado azul y blanco con mariposas brillantes y flores" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">2 Pisos</span>
+                <strong class="cake-card__title">Mariposas Azules</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Mariposas%20Azules%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-05.jpg" alt="Torta clásica blanca con borde turquesa, flores celestes y perlas" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Clásica</span>
+                <strong class="cake-card__title">Rosetas Celeste &amp; Blanco</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Rosetas%20Celeste%20y%20Blanco%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-06.jpg" alt="Torta de dos pisos de Mickey Sobre Ruedas en cuadros blanco y negro con piso rojo" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">2 Pisos</span>
+                <strong class="cake-card__title">Mickey Sobre Ruedas</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Mickey%20Sobre%20Ruedas%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-07.jpg" alt="Torta rectangular amarilla temática abejita con flores rosadas y margaritas" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Infantil</span>
+                <strong class="cake-card__title">Abejita Feliz</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Abejita%20Feliz%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card cake-card--video">
+              <video src="assets/video/catalogo/video-02.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video de torta decorada a mano lista para entrega"></video>
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">▶ Video Real</span>
+                <strong class="cake-card__title">Acabado Artesanal</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20vi%20uno%20de%20sus%20videos%20en%20el%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20encargar%20una%20torta%20personalizada." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-08.jpg" alt="Torta decorada con rosetas blancas y flores coral de merengue para cumpleaños" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Floral</span>
+                <strong class="cake-card__title">Rosas Coral &amp; Merengue</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Rosas%20Coral%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-16.jpg" alt="Torta temática Angel y Stitch Ohana con rosetas coral y azul turquesa" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Cumpleaños</span>
+                <strong class="cake-card__title">Angel &amp; Stitch Ohana</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Angel%20y%20Stitch%20Ohana%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-17.jpg" alt="Torta de dos pisos blanca con cascada de rosas rojas y amarillas en crema" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Floral · 2 Pisos</span>
+                <strong class="cake-card__title">Cascada de Rosas</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Cascada%20de%20Rosas%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card cake-card--video">
+              <video src="assets/video/catalogo/video-03.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video de entrega especial personalizada"></video>
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">▶ Video Real</span>
+                <strong class="cake-card__title">Entrega Especial</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20vi%20uno%20de%20sus%20videos%20en%20el%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20encargar%20una%20torta%20personalizada." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
-        <!-- Fila 2 (sentido inverso) -->
+        <!-- Fila 2 (7 fotos en sentido inverso) -->
         <div class="marquee-row marquee-row--reverse">
           <div class="marquee-track marquee-track--reverse" id="marquee-track-secondary">
-            <article class="review-card">
-              <div class="review-card__top">
-                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span class="review-card__dish-pill">Experiencia Salón</span>
-              </div>
-              <blockquote class="review-card__quote">
-                «Un refugio de calma acústica y luz cálida. Sin prisas, vajilla de gres hecha a mano y explicaciones
-                precisas de cada origen de cacao sin caer jamás en pretensiones.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Álvaro Mendoza</strong>
-                  <span>Arquitecto · Visita de domingo</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-09.jpg" alt="Torta doble temática Paw Patrol mitad rosa Skye y mitad azul Chase" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Doble Temática</span>
+                <strong class="cake-card__title">Paw Patrol Skye &amp; Chase</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Paw%20Patrol%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
 
-            <article class="review-card review-card--press">
-              <span class="review-card__press-tag">Anuario del Dulce</span>
-              <blockquote class="review-card__quote">
-                «Su reducción del 35% de azúcar transforma la degustación: puedes recorrer tres piezas distintas
-                percibiendo cada matiz aromático con una ligereza asombrosa.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Anuario Cacao &amp; Miga</strong>
-                  <span>Calificación Excelente · 9,6 / 10</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-10.jpg" alt="Torta rectangular temática Minecraft con césped verde y personajes" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Gamer</span>
+                <strong class="cake-card__title">Mundo Minecraft</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Minecraft%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
 
-            <article class="review-card">
-              <div class="review-card__top">
-                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span class="review-card__dish-pill">Saint-Honoré</span>
-              </div>
-              <blockquote class="review-card__quote">
-                «El Saint-Honoré de frambuesa y lichi logra el equilibrio exacto entre el crujiente del caramelo rubio
-                y el perfume floral delicado. Volveremos en cada cambio de estación.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Camila Duarte</strong>
-                  <span>Reserva verificada · Salón íntimo</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-11.jpg" alt="Torta de tres pisos temática Super Mario Bros en colores azul, verde y amarillo" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">3 Pisos</span>
+                <strong class="cake-card__title">Super Mario Bros</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Super%20Mario%20Bros%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
 
-            <article class="review-card">
-              <div class="review-card__top">
-                <span class="review-card__stars" aria-label="5 de 5 estrellas">★★★★★</span>
-                <span class="review-card__dish-pill">Croissant Isigny</span>
-              </div>
-              <blockquote class="review-card__quote">
-                «El chocolate caliente especiado al 70% al agua es puro terciopelo intenso, nada pesado. Acompañado
-                del croissant recién laminado es imbatible.»
-              </blockquote>
-              <footer class="review-card__author">
-                <div class="review-card__author-info">
-                  <strong>Rodrigo Ibáñez</strong>
-                  <span>Comensal verificado · Desayuno tardío</span>
-                </div>
-              </footer>
-            </article>
+            <figure class="cake-card cake-card--video">
+              <video src="assets/video/catalogo/video-04.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video de torta temática de cumpleaños recién decorada"></video>
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">▶ Video Real</span>
+                <strong class="cake-card__title">Torta Temática</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20vi%20uno%20de%20sus%20videos%20en%20el%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20encargar%20una%20torta%20personalizada." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-12.jpg" alt="Torta de dos pisos temática Demon Slayer en tonos coral y azul marino con rosetas" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Anime · 2 Pisos</span>
+                <strong class="cake-card__title">Demon Slayer</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Demon%20Slayer%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-13.jpg" alt="Torta temática Stitch en tonos azul y rosa pastel con espirales de crema" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Cumpleaños</span>
+                <strong class="cake-card__title">Stitch Azul &amp; Rosa</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Stitch%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-14.jpg" alt="Mini pavlovas artesanales con fresas frescas, moras, crema y coulis de frutos rojos" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Postre Especial</span>
+                <strong class="cake-card__title">Mini Pavlovas de Fresa</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encantaron%20las%20Mini%20Pavlovas%20de%20Fresa%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedirlas." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-15.jpg" alt="Torta de dos pisos temática Bob Esponja en amarillo y celeste con personajes" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">2 Pisos</span>
+                <strong class="cake-card__title">Bob Esponja</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Bob%20Esponja%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card cake-card--video">
+              <video src="assets/video/catalogo/video-05.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video de detalles de crema y decoración artesanal"></video>
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">▶ Video Real</span>
+                <strong class="cake-card__title">Hecha a Pedido</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20vi%20uno%20de%20sus%20videos%20en%20el%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20encargar%20una%20torta%20personalizada." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-18.jpg" alt="Torta de dos pisos temática Pikachu y Pokébola en amarillo, rojo, negro y blanco" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">2 Pisos</span>
+                <strong class="cake-card__title">Pikachu &amp; Pokébola</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Pikachu%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-19.jpg" alt="Torta vintage blanca con flores azules, perlas y detalle degradado celeste" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Vintage</span>
+                <strong class="cake-card__title">Flores Azules &amp; Perlas</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20torta%20Flores%20Azules%20y%20Perlas%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card">
+              <img src="assets/images/catalogo/torta-20.jpg" alt="Tarta de fresas frescas con coulis rojo, hojas de menta y corona de crema chantilly" loading="lazy" decoding="async" />
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">Postre Especial</span>
+                <strong class="cake-card__title">Tarta de Fresas con Crema</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20me%20encant%C3%B3%20la%20Tarta%20de%20Fresas%20con%20Crema%20del%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20pedir%20una%20similar." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
+
+            <figure class="cake-card cake-card--video">
+              <video src="assets/video/catalogo/video-06.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video de celebración y torta personalizada entregada"></video>
+              <figcaption class="cake-card__overlay">
+                <span class="cake-card__tag">▶ Video Real</span>
+                <strong class="cake-card__title">Lista para Celebrar</strong>
+                <a class="cake-card__cta" href="https://wa.me/584125897720?text=Hola%2C%20vi%20uno%20de%20sus%20videos%20en%20el%20cat%C3%A1logo%20y%20me%20gustar%C3%ADa%20encargar%20una%20torta%20personalizada." target="_blank" rel="noopener noreferrer">Pedir similar ↗</a>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         EL SALÓN: UBICACIÓN, HORARIOS Y PASE DE MESA
+         CÓMO PEDIR: PASOS, HORARIOS Y CONTACTO DIRECTO POR WHATSAPP
          =================================================================== -->
     <section class="section salon-section" id="salon" aria-labelledby="salon-titulo">
       <div class="container">
         <div class="salon-card" data-reveal>
           <div class="salon-card__content">
-            <p class="eyebrow">Visítanos o Asegura tu Plaza</p>
+            <p class="eyebrow">Cómo pedir</p>
             <h2 id="salon-titulo" class="section-title">
-              Un salón de 28 asientos pensado para <em>detener el reloj.</em>
+              Encargar tu postre favorito es <em>así de sencillo.</em>
             </h2>
             <p class="salon-card__lead">
-              Reservamos el 70&nbsp;% del salón para citas con hora asignada y destinamos el 30&nbsp;% restante, junto
-              con nuestra barra de obrador acristalado, para visitas espontáneas y recogida en tienda.
+              Elaboramos tortas, postres de autor y detalles dulces bajo pedido. Escríbenos por WhatsApp, cuéntanos
+              qué deseas y coordinamos la entrega para tu fecha especial.
             </p>
 
             <div class="salon-details">
               <div class="salon-detail">
-                <h3>Dirección</h3>
-                <p>Calle de Fernando VI, 18<br />28004 · Barrio de las Salesas, Madrid</p>
+                <h3>1. Elige tu creación</h3>
+                <p>Selecciona tu postre favorito del catálogo o consulta por tortas personalizadas.</p>
               </div>
 
               <div class="salon-detail">
-                <h3>Horario de Salón &amp; Vitrina</h3>
-                <p>Martes a Domingo: 09:00 – 20:30<br /><span class="text-muted">Lunes cerrado por fermentación de masas</span></p>
-              </div>
-
-              <div class="salon-detail">
-                <h3>Tandas de Horneado en Vivo</h3>
-                <p>09:00 · Apertura matinal<br />13:00 · Mediodía · 17:00 · Merienda</p>
-              </div>
-
-              <div class="salon-detail">
-                <h3>Contacto Directo</h3>
+                <h3>2. Escríbenos por WhatsApp</h3>
                 <p>
-                  <a href="tel:+34910482910">+34 910 482 910</a><br />
-                  <a href="mailto:hola@tufelicidadencadamordida.com">hola@tufelicidadencadamordida.com</a>
+                  <a href="https://wa.me/584125897720?text=Hola%2C%20le%20escribo%20porque%20estoy%20interesado%20en%20su%20servicio%20y%20me%20gustar%C3%ADa%20hacer%20un%20pedido." data-whatsapp-order target="_blank" rel="noopener noreferrer">+58 412 589 7720</a><br />
+                  <span class="text-muted">Respuesta directa y personalizada</span>
                 </p>
+              </div>
+
+              <div class="salon-detail">
+                <h3>3. Horario de pedidos</h3>
+                <p>Lunes a Sábado: 07:00 – 20:00<br /><span class="text-muted">Encargos personalizados con 24–48 h de antelación</span></p>
+              </div>
+
+              <div class="salon-detail">
+                <h3>4. Entrega puntual</h3>
+                <p>Coordinamos entrega a domicilio o retiro acordado para que llegue fresco e impecable.</p>
               </div>
             </div>
 
             <div class="salon-card__actions">
-              <button type="button" class="btn btn--primary btn--lg" data-open-reservation>
-                Reservar mesa ahora
-              </button>
-              <a href="#carta" class="btn btn--outline btn--lg">Explorar creaciones</a>
+              <a
+                href="https://wa.me/584125897720?text=Hola%2C%20le%20escribo%20porque%20estoy%20interesado%20en%20su%20servicio%20y%20me%20gustar%C3%ADa%20hacer%20un%20pedido."
+                class="btn btn--amber btn--lg"
+                data-whatsapp-order
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Hacer pedido por WhatsApp
+              </a>
+              <a href="#carta" class="btn btn--outline btn--lg">Ver nuestros postres</a>
             </div>
           </div>
 
-          <aside class="salon-card__aside" aria-label="Ventajas de reservar mesa">
+          <aside class="salon-card__aside" aria-label="Qué incluye tu pedido">
             <div class="atelier-pass">
               <div class="atelier-pass__header">
-                <span class="atelier-pass__kicker">Pase de Salón</span>
-                <span class="atelier-pass__live">Confirmación inmediata</span>
+                <span class="atelier-pass__kicker">Tu Pedido</span>
+                <span class="atelier-pass__live">Atención por WhatsApp</span>
               </div>
-              <h3 class="atelier-pass__title">¿Qué incluye tu reserva?</h3>
+              <h3 class="atelier-pass__title">¿Qué incluye tu encargo?</h3>
               <ul class="atelier-pass__list">
                 <li>
-                  <strong>Mesa garantizada durante 75–90 min</strong>
-                  <span>Luz natural y vista directa al laminado en obrador.</span>
+                  <strong>Horneado fresco del mismo día</strong>
+                  <span>Preparado especialmente para la hora de tu entrega.</span>
                 </li>
                 <li>
-                  <strong>Apartado previo de vitrina sin sobrecoste</strong>
-                  <span>Asegura ediciones cortas antes de que se agoten.</span>
+                  <strong>Empaque delicado de presentación</strong>
+                  <span>Cajas listas para regalar o llevar a tu mesa.</span>
                 </li>
                 <li>
-                  <strong>Servicio de sumillería de té y café</strong>
-                  <span>Infusiones preparadas en mesa a temperatura exacta.</span>
+                  <strong>Tarjeta o dedicatoria personal</strong>
+                  <span>Añadimos tu mensaje especial sin coste adicional.</span>
                 </li>
                 <li>
-                  <strong>Flexibilidad total</strong>
-                  <span>Modifica o cancela sin cargo hasta 3 horas antes.</span>
+                  <strong>Asesoría en porciones y sabores</strong>
+                  <span>Te ayudamos a elegir según el número de invitados.</span>
                 </li>
               </ul>
-              <button type="button" class="btn btn--amber btn--full" data-open-reservation>
-                Consultar turnos disponibles
-              </button>
+              <a
+                href="https://wa.me/584125897720?text=Hola%2C%20le%20escribo%20porque%20estoy%20interesado%20en%20su%20servicio%20y%20me%20gustar%C3%ADa%20hacer%20un%20pedido."
+                class="btn btn--amber btn--full"
+                data-whatsapp-order
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribir al +58 412 589 7720
+              </a>
             </div>
           </aside>
         </div>
@@ -1054,20 +993,20 @@
 
       <div class="footer-links">
         <div>
-          <h2 class="footer-heading">Colección</h2>
+          <h2 class="footer-heading">Recorrido</h2>
           <ul>
-            <li><a href="#carta">Carta en Bento</a></li>
-            <li><a href="#obrador">Manifiesto de Obrador</a></li>
-            <li><a href="#resenas">Crítica &amp; Reseñas</a></li>
-            <li><a href="#salon">Horarios &amp; Ubicación</a></li>
+            <li><a href="#carta">Nuestros Postres</a></li>
+            <li><a href="#obrador">¿Por qué elegirnos?</a></li>
+            <li><a href="#resenas">Catálogo</a></li>
+            <li><a href="#salon">Cómo pedir</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="footer-heading">Salón &amp; Encargos</h2>
+          <h2 class="footer-heading">Pedidos &amp; Encargos</h2>
           <ul>
-            <li><button type="button" class="footer-link-btn" data-open-reservation>Reservar mesa</button></li>
-            <li><button type="button" class="footer-link-btn" data-open-reservation data-preset-experience="trilogia">Degustación Trilogía</button></li>
-            <li><a href="mailto:encargos@tufelicidadencadamordida.com">Tartas de celebración (48h)</a></li>
+            <li><a href="https://wa.me/584125897720?text=Hola%2C%20le%20escribo%20porque%20estoy%20interesado%20en%20su%20servicio%20y%20me%20gustar%C3%ADa%20hacer%20un%20pedido." data-whatsapp-order target="_blank" rel="noopener noreferrer">Hacer pedido por WhatsApp</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-reservation>Agendar fecha de entrega</button></li>
+            <li><a href="mailto:encargos@tufelicidadencadamordida.com">Tortas de celebración (48h)</a></li>
           </ul>
         </div>
       </div>
@@ -1324,15 +1263,15 @@
 
           <dl class="dish-sheet__specs">
             <div>
-              <dt>Temperatura óptima de servicio</dt>
+              <dt>Ingredientes principales</dt>
               <dd id="dish-modal-temp"></dd>
             </div>
             <div>
-              <dt>Maridaje recomendado en salón</dt>
+              <dt>Relleno y cobertura</dt>
               <dd id="dish-modal-pairing"></dd>
             </div>
             <div>
-              <dt>Alérgenos e información</dt>
+              <dt>Alérgenos y conservación</dt>
               <dd id="dish-modal-allergens"></dd>
             </div>
           </dl>

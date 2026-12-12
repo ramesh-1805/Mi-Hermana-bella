@@ -480,6 +480,7 @@
 
           dishImg.src = item.img;
           dishImg.alt = item.alt;
+          dishImg.style.objectPosition = item.focal || '50% 50%';
           dishKicker.textContent = item.kicker;
           dishTitle.textContent = item.title;
           dishPrice.textContent = item.price;

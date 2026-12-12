@@ -35,8 +35,10 @@
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   border: 1px solid rgba(247, 158, 189, 0.34);
   box-shadow:
-    0 14px 36px -10px rgba(24, 6, 15, 0.48),
-    inset 0 1px 0 rgba(255, 244, 248, 0.1);
+    0 1px 2px rgba(10, 2, 6, 0.35),
+    0 14px 34px -8px rgba(18, 4, 11, 0.56),
+    0 24px 56px -16px rgba(10, 2, 6, 0.42),
+    inset 0 1px 0 rgba(255, 244, 248, 0.16);
   transition:
     background-color var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),
@@ -52,7 +54,7 @@
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   color: var(--text-primary);
   border-color: rgba(179, 40, 96, 0.18);
-  box-shadow: var(--shadow-capsule);
+  box-shadow: var(--shadow-capsule), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .brand {
@@ -275,11 +277,17 @@
   font-size: 0.83rem;
   background: linear-gradient(135deg, #c93572 0%, #9c2052 100%);
   color: #fffdfa;
-  border: 1px solid rgba(255, 224, 236, 0.32);
+  border: 1px solid rgba(255, 224, 236, 0.34);
+  box-shadow:
+    0 6px 18px -6px rgba(179, 40, 96, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn--header:hover {
   background: linear-gradient(135deg, #d63f7d 0%, #ab255c 100%);
+  box-shadow:
+    0 10px 24px -6px rgba(179, 40, 96, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 .nav-toggle {
@@ -348,7 +356,7 @@
   backdrop-filter: blur(20px);
   color: var(--text-primary);
   border: 1px solid rgba(179, 40, 96, 0.18);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .mobile-drawer__list {
@@ -427,6 +435,26 @@
     );
 }
 
+/* Desvanecido atmosférico suave hacia el fondo Rosa Chantilly de La Carta */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(6.5rem, 15vh, 11rem);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 245, 248, 0) 0%,
+    rgba(255, 245, 248, 0.08) 28%,
+    rgba(255, 245, 248, 0.3) 54%,
+    rgba(255, 245, 248, 0.72) 80%,
+    var(--bg-canvas) 100%
+  );
+}
+
 @media (min-width: 64rem) {
   .hero::after {
     content: "";
@@ -441,55 +469,240 @@
 
 .hero__container {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: clamp(6.75rem, 14vh, 9.75rem);
-  padding-bottom: clamp(1.75rem, 4vh, 2.75rem);
-  gap: 2.5rem;
+  justify-content: flex-start;
+  padding-top: clamp(7.25rem, 15vh, 9.25rem);
+  padding-bottom: clamp(4rem, 9vh, 6rem);
+  gap: 2rem;
 }
 
 .hero__stage {
   display: grid;
-  gap: 2rem;
-  align-items: end;
-  margin-block: auto;
+  gap: 1.75rem;
+  align-items: center;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 56rem) {
   .hero__stage {
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 3rem;
+    grid-template-columns: 1.14fr 0.86fr;
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+}
+
+/* ---------------- Órbita Circular Cerrada 3D + Seguimiento al Cursor ---------------- */
+.hero-orbit {
+  position: relative;
+  width: min(100%, 29rem);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  justify-self: center;
+  perspective: 800px;
+}
+
+.hero-orbit__glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 158, 189, 0.34) 0%, rgba(179, 40, 96, 0.16) 48%, transparent 74%);
+  filter: blur(26px);
+  pointer-events: none;
+  animation: orbit-glow-pulse 5.5s ease-in-out infinite;
+}
+
+/* Aro circular cerrado que une y enfatiza la órbita de las 6 piezas */
+.hero-orbit__ring {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(247, 158, 189, 0.42);
+  box-shadow:
+    0 0 24px rgba(247, 158, 189, 0.2),
+    inset 0 0 24px rgba(247, 158, 189, 0.12);
+  pointer-events: none;
+  animation: orbit-ring-spin 26s linear infinite;
+}
+
+.hero-orbit__ring::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(247, 158, 189, 0.28);
+  animation: orbit-ring-spin 18s linear infinite reverse;
+}
+
+@keyframes orbit-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.orbit-tile {
+  position: absolute;
+  width: 29.5%;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  padding: 2px;
+  background: rgba(255, 240, 246, 0.16);
+  box-shadow:
+    0 2px 6px rgba(10, 2, 6, 0.42),
+    0 18px 38px -10px rgba(10, 2, 6, 0.78),
+    0 0 0 1px rgba(255, 224, 236, 0.08);
+  --mx: 0px;
+  --my: 0px;
+  --ix: 0px;
+  --iy: 0px;
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: translate(-50%, -50%) translate3d(var(--mx), var(--my), 0) rotate(var(--rot, 0deg));
+  transition:
+    transform 340ms var(--ease-out),
+    box-shadow 360ms var(--ease-out),
+    background 360ms var(--ease-out);
+  will-change: transform;
+}
+
+.orbit-tile__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(26% - 1.5px);
+  background: linear-gradient(155deg, rgba(46, 20, 32, 0.9) 0%, rgba(22, 9, 15, 0.95) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 246, 0.18);
+  overflow: hidden;
+}
+
+.orbit-tile__art {
+  width: 66%;
+  height: 66%;
+  filter: drop-shadow(0 8px 14px rgba(14, 4, 9, 0.55));
+  transform: translate3d(var(--ix), var(--iy), 0);
+  transition: transform 220ms var(--ease-out);
+}
+
+.orbit-tile__label {
+  position: absolute;
+  bottom: 0.42rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd3e2;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+/* 6 posiciones exactas a 60° sobre un círculo cerrado perfecto (radio = 34% desde el centro 50%,50%) */
+.orbit-tile--1 { left: 50%;   top: 16%; --rot: -6deg; z-index: 2; }
+.orbit-tile--2 { left: 79.4%; top: 33%; --rot: 7deg;  z-index: 2; }
+.orbit-tile--3 { left: 79.4%; top: 67%; --rot: -5deg; z-index: 2; }
+.orbit-tile--4 { left: 50%;   top: 84%; --rot: 5deg;  z-index: 2; }
+.orbit-tile--5 { left: 20.6%; top: 67%; --rot: -7deg; z-index: 2; }
+.orbit-tile--6 { left: 20.6%; top: 33%; --rot: 6deg;  z-index: 2; }
+
+/* Se ilumina SOLO mientras el cursor o foco está encima; al salir vuelve al estado base */
+.orbit-tile:hover,
+.orbit-tile:focus-visible {
+  z-index: 6;
+  transform:
+    translate(-50%, -50%)
+    translate3d(var(--mx), var(--my), 0)
+    rotateX(var(--rx))
+    rotateY(var(--ry))
+    scale(1.15);
+  background: linear-gradient(135deg, #ff7eb6 0%, #ffd6a5 32%, #7ae7ff 66%, #e07eff 100%);
+  box-shadow:
+    0 24px 48px -12px rgba(10, 2, 6, 0.84),
+    0 0 28px -4px rgba(247, 158, 189, 0.58);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 300ms var(--ease-out),
+    background 300ms var(--ease-out);
+}
+
+.orbit-tile:hover .orbit-tile__art,
+.orbit-tile:focus-visible .orbit-tile__art {
+  transform: translate3d(var(--ix), var(--iy), 0) scale(1.07);
+}
+
+.orbit-tile:hover .orbit-tile__label,
+.orbit-tile:focus-visible .orbit-tile__label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-tile,
+  .orbit-tile__art {
+    transition: none;
   }
 }
 
 .hero__content {
-  max-width: 46rem;
+  max-width: 48rem;
 }
 
 .hero__stamp {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.36rem 0.9rem;
-  margin-bottom: 1.35rem;
+  padding: 0.42rem 1rem;
+  margin-bottom: 1.15rem;
   border-radius: var(--radius-pill);
-  background: rgba(247, 158, 189, 0.15);
-  border: 1px solid rgba(247, 158, 189, 0.42);
-  font-size: 0.7rem;
+  background: rgba(247, 158, 189, 0.16);
+  border: 1px solid rgba(247, 158, 189, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 8px 22px -8px rgba(10, 2, 6, 0.55),
+    inset 0 1px 0 rgba(255, 240, 246, 0.22);
+  font-size: 0.73rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #ffc2d7;
+  color: #ffc8dc;
 }
 
 .hero__title {
-  font-size: clamp(2.85rem, 6.5vw, 5.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-size: clamp(3.35rem, 7.6vw, 6.65rem);
+  line-height: 0.93;
+  letter-spacing: -0.028em;
   color: var(--text-on-dark);
-  margin-bottom: 1.45rem;
+  text-shadow: 0 12px 36px rgba(18, 4, 10, 0.55);
+  margin-bottom: 1.35rem;
+}
+
+.hero__tagline {
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  line-height: 1.72;
+  color: var(--text-on-dark-muted);
+  max-width: 46ch;
+  margin-bottom: 1.15rem;
+}
+
+.hero__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(247, 158, 189, 0.28);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffc8dc;
 }
 
 .hero__title em {
@@ -511,7 +724,7 @@
   line-height: 1.68;
   color: var(--text-on-dark-muted);
   max-width: 50ch;
-  margin-bottom: 2.15rem;
+  margin-bottom: 0;
 }
 
 .hero__actions {
