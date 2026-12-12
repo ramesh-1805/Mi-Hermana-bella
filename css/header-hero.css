@@ -472,23 +472,18 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding-top: clamp(7.25rem, 15vh, 9.25rem);
-  padding-bottom: clamp(4rem, 9vh, 6rem);
+  justify-content: center;
+  align-items: center;
+  padding-top: clamp(6.5rem, 12vh, 8.25rem);
+  padding-bottom: clamp(5rem, 11vh, 7.5rem);
   gap: 2rem;
 }
 
 .hero__stage {
   display: grid;
-  gap: 1.75rem;
+  justify-items: center;
   align-items: center;
-}
-
-@media (min-width: 56rem) {
-  .hero__stage {
-    grid-template-columns: 1.14fr 0.86fr;
-    gap: clamp(1rem, 2.2vw, 2rem);
-  }
+  width: 100%;
 }
 
 /* ---------------- Órbita Circular Cerrada 3D + Seguimiento al Cursor ---------------- */
@@ -643,7 +638,12 @@
 }
 
 .hero__content {
-  max-width: 48rem;
+  max-width: 54rem;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero__stamp {
@@ -675,10 +675,11 @@
 }
 
 .hero__tagline {
-  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
   line-height: 1.72;
   color: var(--text-on-dark-muted);
-  max-width: 46ch;
+  max-width: 52ch;
+  margin-inline: auto;
   margin-bottom: 1.15rem;
 }
 
