@@ -56,12 +56,32 @@
           clone.setAttribute('aria-hidden', 'true');
           clone.dataset.marqueeClone = 'true';
           track.appendChild(clone);
-          clone.querySelectorAll('video').forEach((vid) => {
-            vid.muted = true;
-            vid.play().catch(() => {});
-          });
         });
       });
+    }
+
+    // Reproducción inteligente de videos del catálogo: SOLO reproduce los visibles en pantalla
+    const catalogVideos = Array.from(shell.querySelectorAll('video'));
+    catalogVideos.forEach((vid) => {
+      vid.muted = true;
+      vid.pause();
+    });
+
+    if (catalogVideos.length && !motionQuery.matches && 'IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              vid.play().catch(() => {});
+            } else if (!vid.paused) {
+              vid.pause();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      catalogVideos.forEach((vid) => videoObserver.observe(vid));
     }
 
     if (toggleBtn && toggleLabel) {
@@ -85,7 +105,7 @@
       });
     }
 
-    // Efecto cinético continuo con cambio de dirección al subir/bajar (cinta rosa + catálogo de tortas)
+    // Efecto cinético continuo 60fps SIN reflow por frame + pausa automática fuera de pantalla
     if (!motionQuery.matches) {
       const rows = shell.querySelectorAll('.marquee-row');
       const ticker = document.querySelector('.benefits-ticker');
@@ -93,50 +113,91 @@
       let lastY = window.scrollY;
       let resetTimer = 0;
 
-      // Dirección global sincronizada con el scroll (bajar = -1, subir = +1)
       let scrollDir = -1;
       let scrollBoost = 0;
       let lastTime = performance.now();
+      let tickerVisible = true;
+      let marqueeVisible = false;
+      let rafId = 0;
 
-      // Estado independiente para la cinta rosa y cada fila del catálogo
-      const tickerState = tickerTrack ? { el: tickerTrack, offset: 0, baseSpeed: 72, parity: 1 } : null;
+      const tickerState = tickerTrack
+        ? { el: tickerTrack, offset: 0, halfWidth: 0, baseSpeed: 72, parity: 1 }
+        : null;
       const trackStates = tracks.map((el, idx) => ({
         el,
         offset: 0,
+        halfWidth: 0,
         baseSpeed: idx % 2 === 0 ? 54 : 46,
-        parity: idx % 2 === 0 ? 1 : -1 // fila 1 y fila 2 siempre en sentidos opuestos
+        parity: idx % 2 === 0 ? 1 : -1
       }));
 
+      // Cachea los anchos solo al cargar y al cambiar tamaño de ventana (cero layout thrashing)
+      const measureWidths = () => {
+        if (tickerState) tickerState.halfWidth = tickerState.el.scrollWidth / 2;
+        trackStates.forEach((st) => {
+          st.halfWidth = st.el.scrollWidth / 2;
+        });
+      };
+
+      measureWidths();
+      window.addEventListener('resize', measureWidths, { passive: true });
+      window.addEventListener('load', measureWidths, { once: true });
+
+      const stepTrack = (state, dt, boostFactor) => {
+        if (state.halfWidth <= 0) return;
+        const dir = scrollDir * state.parity;
+        state.offset += (dir * state.baseSpeed + scrollBoost * state.parity * boostFactor) * dt;
+
+        if (state.offset <= -state.halfWidth) state.offset += state.halfWidth;
+        if (state.offset > 0) state.offset -= state.halfWidth;
+
+        state.el.style.transform = `translate3d(${state.offset.toFixed(1)}px, 0, 0)`;
+      };
+
       const animateAll = (now) => {
+        if (!tickerVisible && !marqueeVisible) {
+          rafId = 0;
+          return;
+        }
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
-        const stepTrack = (state, boostFactor) => {
-          const halfWidth = state.el.scrollWidth / 2;
-          if (halfWidth <= 0) return;
-
-          const dir = scrollDir * state.parity;
-          state.offset += (dir * state.baseSpeed + scrollBoost * state.parity * boostFactor) * dt;
-
-          if (state.offset <= -halfWidth) state.offset += halfWidth;
-          if (state.offset > 0) state.offset -= halfWidth;
-
-          state.el.style.transform = `translate3d(${state.offset.toFixed(2)}px, 0, 0)`;
-        };
-
-        if (tickerState) {
-          stepTrack(tickerState, 1);
+        if (tickerState && tickerVisible) {
+          stepTrack(tickerState, dt, 1);
         }
 
-        if (!shell.classList.contains('is-paused')) {
-          trackStates.forEach((st) => stepTrack(st, 0.85));
+        if (marqueeVisible && !shell.classList.contains('is-paused')) {
+          trackStates.forEach((st) => stepTrack(st, dt, 0.85));
         }
 
         scrollBoost *= Math.pow(0.04, dt);
-        window.requestAnimationFrame(animateAll);
+        rafId = window.requestAnimationFrame(animateAll);
       };
 
-      window.requestAnimationFrame(animateAll);
+      const ensureLoop = () => {
+        if (!rafId && (tickerVisible || marqueeVisible)) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(animateAll);
+        }
+      };
+
+      if ('IntersectionObserver' in window) {
+        const visObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.target === ticker) tickerVisible = entry.isIntersecting;
+              if (entry.target === shell) marqueeVisible = entry.isIntersecting;
+            });
+            ensureLoop();
+          },
+          { rootMargin: '120px 0px' }
+        );
+        if (ticker) visObserver.observe(ticker);
+        visObserver.observe(shell);
+      } else {
+        marqueeVisible = true;
+        ensureLoop();
+      }
 
       const onScroll = () => {
         const currentY = window.scrollY;
@@ -145,30 +206,27 @@
         lastY = currentY;
 
         if (rawDelta > 0) {
-          scrollDir = -1; // bajando
+          scrollDir = -1;
         } else if (rawDelta < 0) {
-          scrollDir = 1; // subiendo -> invierte dirección suavemente
+          scrollDir = 1;
         }
-        scrollBoost = Math.max(-360, Math.min(360, -rawDelta * 6));
+        scrollBoost = Math.max(-340, Math.min(340, -rawDelta * 5.5));
 
-        rows.forEach((row, idx) => {
-          const dir = idx % 2 === 0 ? -1 : 1;
-          const skew = (delta * 0.045 * dir).toFixed(2);
-          row.style.setProperty('--row-skew', `${skew}deg`);
-        });
+        if (marqueeVisible) {
+          rows.forEach((row, idx) => {
+            const dir = idx % 2 === 0 ? -1 : 1;
+            row.style.setProperty('--row-skew', `${(delta * 0.045 * dir).toFixed(2)}deg`);
+          });
+        }
 
-        if (ticker) {
+        if (ticker && tickerVisible) {
           ticker.style.setProperty('--ticker-skew', `${(-delta * 0.14).toFixed(2)}deg`);
         }
 
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(() => {
-          rows.forEach((row) => {
-            row.style.setProperty('--row-skew', '0deg');
-          });
-          if (ticker) {
-            ticker.style.setProperty('--ticker-skew', '0deg');
-          }
+          rows.forEach((row) => row.style.setProperty('--row-skew', '0deg'));
+          if (ticker) ticker.style.setProperty('--ticker-skew', '0deg');
         }, 160);
       };
 

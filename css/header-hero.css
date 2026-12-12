@@ -30,9 +30,9 @@
   padding: 0.52rem 0.65rem 0.52rem 0.95rem;
   border-radius: var(--radius-pill);
   color: var(--text-on-dark);
-  background: rgba(35, 14, 23, 0.66);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  background: rgba(35, 14, 23, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(247, 158, 189, 0.34);
   box-shadow:
     0 1px 2px rgba(10, 2, 6, 0.35),
@@ -49,9 +49,9 @@
 
 .site-header.is-scrolled .header-inner,
 .site-header.is-menu-open .header-inner {
-  background: rgba(255, 248, 251, 0.93);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: rgba(255, 248, 251, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--text-primary);
   border-color: rgba(179, 40, 96, 0.18);
   box-shadow: var(--shadow-capsule), inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -506,9 +506,7 @@
   inset: 14%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(247, 158, 189, 0.34) 0%, rgba(179, 40, 96, 0.16) 48%, transparent 74%);
-  filter: blur(26px);
   pointer-events: none;
-  animation: orbit-glow-pulse 5.5s ease-in-out infinite;
 }
 
 /* Aro circular cerrado que une y enfatiza la órbita de las 6 piezas */
@@ -545,26 +543,26 @@
 
 .orbit-tile {
   position: absolute;
+  left: 50%;
+  top: 50%;
   width: 29.5%;
   aspect-ratio: 1;
   border-radius: 26%;
   padding: 2px;
   background: rgba(255, 240, 246, 0.16);
-  box-shadow:
-    0 2px 6px rgba(10, 2, 6, 0.42),
-    0 18px 38px -10px rgba(10, 2, 6, 0.78),
-    0 0 0 1px rgba(255, 224, 236, 0.08);
+  box-shadow: 0 16px 32px -10px rgba(10, 2, 6, 0.74);
+  --ox: 0px;
+  --oy: 0px;
   --mx: 0px;
   --my: 0px;
   --ix: 0px;
   --iy: 0px;
   --rx: 0deg;
   --ry: 0deg;
-  transform: translate(-50%, -50%) translate3d(var(--mx), var(--my), 0) rotate(var(--rot, 0deg));
+  transform: translate3d(calc(-50% + var(--ox) + var(--mx)), calc(-50% + var(--oy) + var(--my)), 0) rotate(var(--rot, 0deg));
   transition:
-    transform 340ms var(--ease-out),
-    box-shadow 360ms var(--ease-out),
-    background 360ms var(--ease-out);
+    box-shadow 300ms var(--ease-out),
+    background 300ms var(--ease-out);
   will-change: transform;
 }
 
@@ -577,9 +575,7 @@
   width: 100%;
   height: 100%;
   border-radius: calc(26% - 1.5px);
-  background: linear-gradient(155deg, rgba(46, 20, 32, 0.9) 0%, rgba(22, 9, 15, 0.95) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(155deg, rgba(46, 20, 32, 0.96) 0%, rgba(22, 9, 15, 0.98) 100%);
   box-shadow: inset 0 1px 0 rgba(255, 240, 246, 0.18);
   overflow: hidden;
 }
@@ -605,21 +601,20 @@
   transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
 }
 
-/* 6 posiciones exactas a 60° sobre un círculo cerrado perfecto (radio = 34% desde el centro 50%,50%) */
-.orbit-tile--1 { left: 50%;   top: 16%; --rot: -6deg; z-index: 2; }
-.orbit-tile--2 { left: 79.4%; top: 33%; --rot: 7deg;  z-index: 2; }
-.orbit-tile--3 { left: 79.4%; top: 67%; --rot: -5deg; z-index: 2; }
-.orbit-tile--4 { left: 50%;   top: 84%; --rot: 5deg;  z-index: 2; }
-.orbit-tile--5 { left: 20.6%; top: 67%; --rot: -7deg; z-index: 2; }
-.orbit-tile--6 { left: 20.6%; top: 33%; --rot: 6deg;  z-index: 2; }
+/* 6 posiciones sobre la órbita (posicionadas por GPU translate3d desde el centro 50%,50%) */
+.orbit-tile--1 { --rot: -6deg; z-index: 2; }
+.orbit-tile--2 { --rot: 7deg;  z-index: 2; }
+.orbit-tile--3 { --rot: -5deg; z-index: 2; }
+.orbit-tile--4 { --rot: 5deg;  z-index: 2; }
+.orbit-tile--5 { --rot: -7deg; z-index: 2; }
+.orbit-tile--6 { --rot: 6deg;  z-index: 2; }
 
 /* Se ilumina SOLO mientras el cursor o foco está encima; al salir vuelve al estado base */
 .orbit-tile:hover,
 .orbit-tile:focus-visible {
   z-index: 6;
   transform:
-    translate(-50%, -50%)
-    translate3d(var(--mx), var(--my), 0)
+    translate3d(calc(-50% + var(--ox) + var(--mx)), calc(-50% + var(--oy) + var(--my)), 0)
     rotateX(var(--rx))
     rotateY(var(--ry))
     scale(1.15);
@@ -627,10 +622,6 @@
   box-shadow:
     0 24px 48px -12px rgba(10, 2, 6, 0.84),
     0 0 28px -4px rgba(247, 158, 189, 0.58);
-  transition:
-    transform 120ms ease-out,
-    box-shadow 300ms var(--ease-out),
-    background 300ms var(--ease-out);
 }
 
 .orbit-tile:hover .orbit-tile__art,
@@ -664,8 +655,6 @@
   border-radius: var(--radius-pill);
   background: rgba(247, 158, 189, 0.16);
   border: 1px solid rgba(247, 158, 189, 0.44);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow:
     0 8px 22px -8px rgba(10, 2, 6, 0.55),
     inset 0 1px 0 rgba(255, 240, 246, 0.22);

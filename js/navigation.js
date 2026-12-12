@@ -59,9 +59,20 @@
       });
     };
 
+    let scrollTicking = false;
+    const onScrollSync = () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          syncScrollState();
+          scrollTicking = false;
+        });
+      }
+    };
+
     syncScrollState();
-    window.addEventListener('scroll', syncScrollState, { passive: true });
-    window.addEventListener('resize', syncScrollState, { passive: true });
+    window.addEventListener('scroll', onScrollSync, { passive: true });
+    window.addEventListener('resize', onScrollSync, { passive: true });
 
     const setMobileMenu = (open) => {
       if (!navToggle || !mobileDrawer) return;
