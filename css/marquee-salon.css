@@ -276,6 +276,7 @@
   contain: layout style paint;
   background: var(--bg-espresso);
   border: 1px solid rgba(247, 158, 189, 0.22);
+  box-shadow: none;
   transition:
     transform var(--dur-base) var(--ease-out),
     border-color var(--dur-base) var(--ease-out);
