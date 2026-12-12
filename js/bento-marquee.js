@@ -178,7 +178,6 @@
       const onScroll = () => {
         const currentY = window.scrollY;
         const rawDelta = currentY - lastY;
-        const delta = Math.max(-42, Math.min(42, rawDelta));
         lastY = currentY;
 
         if (rawDelta > 0) {
@@ -186,24 +185,7 @@
         } else if (rawDelta < 0) {
           scrollDir = 1;
         }
-        scrollBoost = Math.max(-340, Math.min(340, -rawDelta * 5.5));
-
-        if (marqueeVisible) {
-          rows.forEach((row, idx) => {
-            const dir = idx % 2 === 0 ? -1 : 1;
-            row.style.setProperty('--row-skew', `${(delta * 0.045 * dir).toFixed(2)}deg`);
-          });
-        }
-
-        if (ticker && tickerVisible) {
-          ticker.style.setProperty('--ticker-skew', `${(-delta * 0.14).toFixed(2)}deg`);
-        }
-
-        window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(() => {
-          rows.forEach((row) => row.style.setProperty('--row-skew', '0deg'));
-          if (ticker) ticker.style.setProperty('--ticker-skew', '0deg');
-        }, 160);
+        scrollBoost = Math.max(-280, Math.min(280, -rawDelta * 4.5));
       };
 
       window.addEventListener('scroll', onScroll, { passive: true });
