@@ -184,14 +184,18 @@
 
     nameInput.addEventListener('input', () => setFieldError(nameInput, 'name-error', ''));
     phoneInput.addEventListener('input', () => setFieldError(phoneInput, 'phone-error', ''));
-    emailInput.addEventListener('input', () => setFieldError(emailInput, 'email-error', ''));
+    if (emailInput) {
+      emailInput.addEventListener('input', () => setFieldError(emailInput, 'email-error', ''));
+    }
 
     const PAYMENT_LABELS = {
       pago_movil: 'Pago Móvil (Bs. BCV)',
       binance: 'Binance Pay / USDT',
       divisas: 'Efectivo en Divisas ($)',
-      transferencia: 'Transferencia / Zelle'
+      transferencia: 'Transferencia Bancaria'
     };
+
+    let lastOrderText = '';
 
     const populateSuccessView = (booking) => {
       document.getElementById('summary-guest-name').textContent = booking.name.split(' ')[0];
@@ -203,24 +207,30 @@
       const pastryLabel = booking.pastry || 'Torta personalizada';
       document.getElementById('summary-experience').textContent = `${payLabel} · ${qtyLabel}`;
       document.getElementById('summary-pastry').textContent = pastryLabel;
-      document.getElementById('summary-contact').textContent = booking.email
-        ? `${booking.phone} · ${booking.email}`
-        : booking.phone;
+      document.getElementById('summary-contact').textContent = booking.phone;
+
+      const lines = [
+        `Hola, quiero confirmar mi pedido (${booking.code}):`,
+        `- Postre/Torta: ${pastryLabel}`,
+        `- Cantidad: ${qtyLabel}`,
+        `- Fecha y hora: ${formatHumanDate(booking.date)} a las ${booking.time}`,
+        `- Método de pago: ${payLabel}`,
+        `- Nombre: ${booking.name}`,
+        `- Teléfono: ${booking.phone}`
+      ];
+      if (booking.notes) lines.push(`- Detalles: ${booking.notes}`);
+      lastOrderText = lines.join('\n');
 
       const waBtn = document.getElementById('send-whatsapp-order-btn');
       if (waBtn) {
         const phone = String(app.WHATSAPP_CONFIG?.phone || '584125897720').replace(/\D/g, '');
-        const lines = [
-          `Hola, quiero confirmar mi pedido (${booking.code}):`,
-          `- Postre/Torta: ${pastryLabel}`,
-          `- Cantidad: ${qtyLabel}`,
-          `- Fecha y hora: ${formatHumanDate(booking.date)} a las ${booking.time}`,
-          `- Método de pago: ${payLabel}`,
-          `- Nombre: ${booking.name}`,
-          `- Teléfono: ${booking.phone}`
-        ];
-        if (booking.notes) lines.push(`- Detalles: ${booking.notes}`);
-        waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+        waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(lastOrderText)}`;
+      }
+
+      const gmailBtn = document.getElementById('send-gmail-order-btn');
+      if (gmailBtn) {
+        const subject = `Pedido ${booking.code} — ${pastryLabel}`;
+        gmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=maidrenny@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastOrderText)}`;
       }
 
       form.hidden = true;
@@ -231,6 +241,19 @@
         activePill.hidden = false;
       }
     };
+
+    document.querySelectorAll('[data-copy-order]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!lastOrderText) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastOrderText).catch(() => {});
+        }
+        const hint = document.getElementById('send-channels-hint');
+        if (hint) {
+          hint.textContent = '¡Resumen copiado! Solo pégalo en el chat para enviarnos tu pedido.';
+        }
+      });
+    });
 
     try {
       const savedRaw = localStorage.getItem(STORAGE_KEY);
@@ -371,12 +394,12 @@
         setFieldError(phoneInput, 'phone-error', '');
       }
 
-      const cleanEmail = emailInput.value.trim();
+      const cleanEmail = emailInput ? emailInput.value.trim() : '';
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (cleanEmail && !emailRegex.test(cleanEmail)) {
+      if (emailInput && cleanEmail && !emailRegex.test(cleanEmail)) {
         setFieldError(emailInput, 'email-error', 'Introduce un correo válido o déjalo vacío.');
         firstInvalid = firstInvalid || emailInput;
-      } else {
+      } else if (emailInput) {
         setFieldError(emailInput, 'email-error', '');
       }
 

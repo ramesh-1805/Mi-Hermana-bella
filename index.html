@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="css/header-hero.css?v=20261212" />
   <link rel="stylesheet" href="css/bento-menu.css?v=20261212" />
   <link rel="stylesheet" href="css/marquee-salon.css?v=20261212b" />
-  <link rel="stylesheet" href="css/modals.css?v=20261212" />
+  <link rel="stylesheet" href="css/modals.css?v=20261212d" />
 
   <!-- Datos Estructurados (SEO Local / Gastronomía) -->
   <script type="application/ld+json">
@@ -878,171 +878,158 @@
         </button>
       </header>
 
-      <form id="reservation-form" class="booking-form" novalidate>
-        <fieldset class="form-group">
-          <legend class="form-label">1. Método de pago (Venezuela)</legend>
-          <div class="experience-grid">
-            <label class="choice-card">
-              <input type="radio" name="experience" value="pago_movil" checked />
-              <span class="choice-card__box">
-                <strong class="choice-card__title">Pago Móvil</strong>
-                <span class="choice-card__meta">Bolívares al cambio BCV</span>
-              </span>
-            </label>
+      <form id="reservation-form" class="booking-form booking-form--compact" novalidate>
+        <div class="booking-col">
+          <fieldset class="form-group">
+            <legend class="form-label">1. Método de pago (Venezuela)</legend>
+            <div class="experience-grid">
+              <label class="choice-card">
+                <input type="radio" name="experience" value="pago_movil" checked />
+                <span class="choice-card__box">
+                  <strong class="choice-card__title">Pago Móvil</strong>
+                  <span class="choice-card__meta">Bolívares al cambio BCV</span>
+                </span>
+              </label>
 
-            <label class="choice-card">
-              <input type="radio" name="experience" value="binance" />
-              <span class="choice-card__box">
-                <strong class="choice-card__title">Binance Pay / USDT</strong>
-                <span class="choice-card__meta">Pago inmediato sin comisiones</span>
-              </span>
-            </label>
+              <label class="choice-card">
+                <input type="radio" name="experience" value="binance" />
+                <span class="choice-card__box">
+                  <strong class="choice-card__title">Binance Pay / USDT</strong>
+                  <span class="choice-card__meta">Pago inmediato</span>
+                </span>
+              </label>
 
-            <label class="choice-card">
-              <input type="radio" name="experience" value="divisas" />
-              <span class="choice-card__box">
-                <strong class="choice-card__title">Efectivo en Divisas ($)</strong>
-                <span class="choice-card__meta">Pago al momento de la entrega</span>
-              </span>
-            </label>
+              <label class="choice-card">
+                <input type="radio" name="experience" value="divisas" />
+                <span class="choice-card__box">
+                  <strong class="choice-card__title">Efectivo en Divisas ($)</strong>
+                  <span class="choice-card__meta">Al momento de entrega</span>
+                </span>
+              </label>
 
-            <label class="choice-card">
-              <input type="radio" name="experience" value="transferencia" />
-              <span class="choice-card__box">
-                <strong class="choice-card__title">Transferencia / Zelle</strong>
-                <span class="choice-card__meta">Coordinamos los datos por WhatsApp</span>
-              </span>
-            </label>
-          </div>
-        </fieldset>
+              <label class="choice-card">
+                <input type="radio" name="experience" value="transferencia" />
+                <span class="choice-card__box">
+                  <strong class="choice-card__title">Transferencia Bancaria</strong>
+                  <span class="choice-card__meta">Bancos nacionales</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="booking-date" class="form-label">2. Fecha de entrega</label>
-            <input
-              type="date"
-              id="booking-date"
-              name="date"
-              class="form-input"
-              required
-              aria-describedby="date-error"
-            />
-            <p class="form-error" id="date-error" role="alert" hidden></p>
-          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="booking-date" class="form-label">2. Fecha de entrega</label>
+              <input
+                type="date"
+                id="booking-date"
+                name="date"
+                class="form-input"
+                required
+                aria-describedby="date-error"
+              />
+              <p class="form-error" id="date-error" role="alert" hidden></p>
+            </div>
 
-          <div class="form-group">
-            <span class="form-label" id="guests-label">3. Cantidad / Porciones</span>
-            <div class="stepper" role="group" aria-labelledby="guests-label">
-              <button
-                type="button"
-                class="stepper__btn"
-                id="guests-minus"
-                aria-label="Reducir cantidad"
-              >−</button>
-              <output id="guests-output" class="stepper__value" for="guests-minus guests-plus">1 unidad</output>
-              <input type="hidden" id="booking-guests" name="guests" value="1" />
-              <button
-                type="button"
-                class="stepper__btn"
-                id="guests-plus"
-                aria-label="Aumentar cantidad"
-              >+</button>
+            <div class="form-group">
+              <span class="form-label" id="guests-label">3. Cantidad</span>
+              <div class="stepper" role="group" aria-labelledby="guests-label">
+                <button
+                  type="button"
+                  class="stepper__btn"
+                  id="guests-minus"
+                  aria-label="Reducir cantidad"
+                >−</button>
+                <output id="guests-output" class="stepper__value" for="guests-minus guests-plus">1 unidad</output>
+                <input type="hidden" id="booking-guests" name="guests" value="1" />
+                <button
+                  type="button"
+                  class="stepper__btn"
+                  id="guests-plus"
+                  aria-label="Aumentar cantidad"
+                >+</button>
+              </div>
             </div>
           </div>
+
+          <fieldset class="form-group">
+            <legend class="form-label">
+              4. Horario de entrega
+              <span class="form-label__hint" id="slots-status-hint">Lun–Sáb · 07:00–20:00</span>
+            </legend>
+            <div class="slots-grid" id="time-slots" role="radiogroup" aria-describedby="time-error"></div>
+            <input type="hidden" id="booking-time" name="time" value="" required />
+            <p class="form-error" id="time-error" role="alert" hidden></p>
+          </fieldset>
         </div>
 
-        <fieldset class="form-group">
-          <legend class="form-label">
-            4. Horario preferido de entrega
-            <span class="form-label__hint" id="slots-status-hint">Lunes a Sábado · 07:00 – 20:00</span>
-          </legend>
-          <div class="slots-grid" id="time-slots" role="radiogroup" aria-describedby="time-error"></div>
-          <input type="hidden" id="booking-time" name="time" value="" required />
-          <p class="form-error" id="time-error" role="alert" hidden></p>
-        </fieldset>
-
-        <div class="form-group">
-          <label for="booking-pastry" class="form-label">
-            5. Torta o postre que deseas <span class="form-optional">(Hecho bajo pedido)</span>
-          </label>
-          <select id="booking-pastry" name="pastry" class="form-select">
-            <option value="">Torta personalizada (coordinar por WhatsApp)</option>
-            <option value="Mini Pavlovas de Fresa y Mora">Mini Pavlovas de Fresa y Mora</option>
-            <option value="Torta Vintage de Flores Azules">Torta Vintage de Flores Azules</option>
-            <option value="Torta Temática Vaquera & Dorado">Torta Temática Vaquera &amp; Dorado</option>
-            <option value="Torta de Cumpleaños Personalizada (1 piso)">Torta de Cumpleaños Personalizada (1 piso)</option>
-            <option value="Torta Temática Especial (2 o 3 pisos)">Torta Temática Especial (2 o 3 pisos)</option>
-            <option value="Tarta de Fresas con Crema">Tarta de Fresas con Crema</option>
-          </select>
-        </div>
-
-        <div class="form-row">
+        <div class="booking-col">
           <div class="form-group">
-            <label for="booking-name" class="form-label">Nombre y apellido</label>
-            <input
-              type="text"
-              id="booking-name"
-              name="name"
-              class="form-input"
-              autocomplete="name"
-              placeholder="Ej. María González"
-              required
-              minlength="2"
-              aria-describedby="name-error"
-            />
-            <p class="form-error" id="name-error" role="alert" hidden></p>
+            <label for="booking-pastry" class="form-label">
+              5. Torta o postre que deseas
+            </label>
+            <select id="booking-pastry" name="pastry" class="form-select">
+              <option value="">Torta personalizada (a tu gusto)</option>
+              <option value="Mini Pavlovas de Fresa y Mora">Mini Pavlovas de Fresa y Mora</option>
+              <option value="Torta Vintage de Flores Azules">Torta Vintage de Flores Azules</option>
+              <option value="Torta Temática Vaquera & Dorado">Torta Temática Vaquera &amp; Dorado</option>
+              <option value="Torta de Cumpleaños Personalizada (1 piso)">Torta de Cumpleaños Personalizada (1 piso)</option>
+              <option value="Torta Temática Especial (2 o 3 pisos)">Torta Temática Especial (2 o 3 pisos)</option>
+              <option value="Tarta de Fresas con Crema">Tarta de Fresas con Crema</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="booking-name" class="form-label">Nombre y apellido</label>
+              <input
+                type="text"
+                id="booking-name"
+                name="name"
+                class="form-input"
+                autocomplete="name"
+                placeholder="Ej. María González"
+                required
+                minlength="2"
+                aria-describedby="name-error"
+              />
+              <p class="form-error" id="name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="booking-phone" class="form-label">Teléfono / WhatsApp</label>
+              <input
+                type="tel"
+                id="booking-phone"
+                name="phone"
+                class="form-input"
+                autocomplete="tel"
+                placeholder="+58 412 000 0000"
+                required
+                aria-describedby="phone-error"
+              />
+              <p class="form-error" id="phone-error" role="alert" hidden></p>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="booking-phone" class="form-label">Teléfono / WhatsApp</label>
-            <input
-              type="tel"
-              id="booking-phone"
-              name="phone"
-              class="form-input"
-              autocomplete="tel"
-              placeholder="+58 412 000 0000"
-              required
-              aria-describedby="phone-error"
-            />
-            <p class="form-error" id="phone-error" role="alert" hidden></p>
+            <label for="booking-notes" class="form-label">
+              Detalles, sabor o dedicatoria <span class="form-optional">(Opcional)</span>
+            </label>
+            <textarea
+              id="booking-notes"
+              name="notes"
+              class="form-textarea"
+              rows="3"
+              placeholder="Ej. Bizcocho de vainilla con arequipe, temática de cumpleaños, dedicatoria..."
+            ></textarea>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="booking-email" class="form-label">
-            Correo electrónico <span class="form-optional">(Opcional)</span>
-          </label>
-          <input
-            type="email"
-            id="booking-email"
-            name="email"
-            class="form-input"
-            autocomplete="email"
-            placeholder="maria@gmail.com"
-            aria-describedby="email-error"
-          />
-          <p class="form-error" id="email-error" role="alert" hidden></p>
-        </div>
-
-        <div class="form-group">
-          <label for="booking-notes" class="form-label">
-            Detalles de tu torta, sabor o dedicatoria <span class="form-optional">(Opcional)</span>
-          </label>
-          <textarea
-            id="booking-notes"
-            name="notes"
-            class="form-textarea"
-            rows="2"
-            placeholder="Ej. Bizcocho de vainilla relleno de arequipe, temática de cumpleaños, dedicatoria..."
-          ></textarea>
-        </div>
-
-        <div class="modal__footer">
-          <p class="modal__disclaimer">Coordinamos el pago (Pago Móvil, Binance, divisas o transferencia) y la entrega directamente por WhatsApp.</p>
-          <button type="submit" class="btn btn--amber btn--lg btn--full" id="booking-submit-btn">
-            <span class="btn__label" id="booking-submit-label">Confirmar pedido</span>
-          </button>
+          <div class="modal__footer">
+            <button type="submit" class="btn btn--amber btn--lg btn--full" id="booking-submit-btn">
+              <span class="btn__label" id="booking-submit-label">Confirmar pedido</span>
+            </button>
+          </div>
         </div>
       </form>
 
@@ -1051,7 +1038,7 @@
         <p class="eyebrow">Pedido Listo para Enviar</p>
         <h3 class="booking-success__title">¡Gracias, <span id="summary-guest-name"></span>!</h3>
         <p class="booking-success__subtitle">
-          Código de referencia: <strong id="summary-code"></strong>. Envíanos el resumen por WhatsApp para confirmar tu pago y entrega.
+          Código: <strong id="summary-code"></strong>. Elige por qué medio deseas enviarnos tu pedido:
         </p>
 
         <dl class="summary-ticket" id="summary-ticket">
@@ -1073,7 +1060,7 @@
           </div>
         </dl>
 
-        <div class="booking-success__actions">
+        <div class="send-channels-grid" aria-label="Elige dónde enviar tu pedido">
           <a
             href="https://wa.me/584125897720"
             class="btn btn--amber"
@@ -1081,8 +1068,43 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Enviar pedido por WhatsApp
+            WhatsApp
           </a>
+          <a
+            href="mailto:maidrenny@gmail.com"
+            class="btn btn--outline"
+            id="send-gmail-order-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Gmail
+          </a>
+          <a
+            href="https://www.instagram.com/mei_dawson?fqnt=MTlveG5hMXlieHJheA=="
+            class="btn btn--outline"
+            id="send-instagram-order-btn"
+            data-copy-order
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://www.facebook.com/share/18BnAkoxU5/"
+            class="btn btn--outline"
+            id="send-facebook-order-btn"
+            data-copy-order
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Facebook
+          </a>
+        </div>
+        <p class="send-channels-hint" id="send-channels-hint">
+          En WhatsApp y Gmail el mensaje va listo automáticamente; en Instagram y Facebook copiamos tu pedido al portapapeles para que solo lo pegues en el chat.
+        </p>
+
+        <div class="booking-success__actions">
           <button type="button" class="btn btn--subtle" id="cancel-booking-btn">
             Modificar pedido
           </button>
@@ -1152,7 +1174,7 @@
   <script src="js/navigation.js?v=20261212" defer></script>
   <script src="js/hero-video.js?v=20261212" defer></script>
   <script src="js/bento-marquee.js?v=20261212" defer></script>
-  <script src="js/booking.js?v=20261212c" defer></script>
+  <script src="js/booking.js?v=20261212d" defer></script>
   <script src="js/main.js?v=20261212" defer></script>
 </body>
 </html>
