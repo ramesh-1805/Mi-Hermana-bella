@@ -11,7 +11,7 @@
     phone: '584125897720',
     defaultMessage: 'Hola, le escribo porque estoy interesado en su servicio y me gustaría hacer un pedido.'
   };
-  app.TIME_SLOTS = ['10:00', '11:30', '13:00', '16:30', '17:30', '18:45'];
+  app.TIME_SLOTS = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00'];
 
   app.DISH_CATALOG = {
     milhojas: {

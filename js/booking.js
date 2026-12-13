@@ -49,7 +49,7 @@
     const getNextOpenDate = () => {
       const d = new Date();
       if (d.getHours() >= 19) d.setDate(d.getDate() + 1);
-      if (d.getDay() === 1) d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0) d.setDate(d.getDate() + 1);
       return d;
     };
 
@@ -96,13 +96,13 @@
 
       const [y, m, d] = dateVal.split('-').map(Number);
       const chosenDate = new Date(y, m - 1, d);
-      const isMonday = chosenDate.getDay() === 1;
+      const isSunday = chosenDate.getDay() === 0;
 
-      if (isMonday) {
+      if (isSunday) {
         setFieldError(
           dateInput,
           'date-error',
-          'Los lunes nuestro obrador cierra al público para fermentación lenta. Elige de martes a domingo.'
+          'Los domingos no realizamos entregas. Por favor elige de lunes a sábado.'
         );
         timeInput.value = '';
         TIME_SLOTS.forEach((slot) => {
@@ -168,11 +168,11 @@
     };
 
     const updateGuests = (nextCount) => {
-      const clamped = Math.min(8, Math.max(1, nextCount));
+      const clamped = Math.min(20, Math.max(1, nextCount));
       guestsInput.value = String(clamped);
-      guestsOutput.textContent = clamped === 1 ? '1 persona' : `${clamped} personas`;
+      guestsOutput.textContent = clamped === 1 ? '1 unidad' : `${clamped} unidades`;
       minusBtn.disabled = clamped <= 1;
-      plusBtn.disabled = clamped >= 8;
+      plusBtn.disabled = clamped >= 20;
       renderTimeSlots();
     };
 
@@ -180,40 +180,54 @@
     plusBtn.addEventListener('click', () => updateGuests(Number(guestsInput.value) + 1));
     dateInput.addEventListener('change', renderTimeSlots);
 
-    form.querySelectorAll('input[name="experience"]').forEach((radio) => {
-      radio.addEventListener('change', () => {
-        if (radio.checked && radio.value === 'trilogia' && Number(guestsInput.value) < 2) {
-          updateGuests(2);
-        }
-      });
-    });
-
-    updateGuests(2);
+    updateGuests(1);
 
     nameInput.addEventListener('input', () => setFieldError(nameInput, 'name-error', ''));
     phoneInput.addEventListener('input', () => setFieldError(phoneInput, 'phone-error', ''));
     emailInput.addEventListener('input', () => setFieldError(emailInput, 'email-error', ''));
 
+    const PAYMENT_LABELS = {
+      pago_movil: 'Pago Móvil (Bs. BCV)',
+      binance: 'Binance Pay / USDT',
+      divisas: 'Efectivo en Divisas ($)',
+      transferencia: 'Transferencia / Zelle'
+    };
+
     const populateSuccessView = (booking) => {
       document.getElementById('summary-guest-name').textContent = booking.name.split(' ')[0];
       document.getElementById('summary-code').textContent = booking.code;
-      document.getElementById('summary-datetime').textContent = `${formatHumanDate(booking.date)} · ${booking.time} h`;
+      document.getElementById('summary-datetime').textContent = `${formatHumanDate(booking.date)} · ${booking.time}`;
 
-      const expLabel =
-        booking.experience === 'trilogia'
-          ? 'Degustación «Trilogía Rosé»'
-          : 'Mesa en Salón a la Carta';
-      const guestsLabel = booking.guests === 1 ? '1 comensal' : `${booking.guests} comensales`;
-      document.getElementById('summary-experience').textContent = `${guestsLabel} · ${expLabel}`;
-      document.getElementById('summary-pastry').textContent =
-        booking.pastry || 'Selección libre directamente en mesa';
-      document.getElementById('summary-contact').textContent = `${booking.email} · ${booking.phone}`;
+      const payLabel = PAYMENT_LABELS[booking.experience] || 'Pago Móvil (Bs. BCV)';
+      const qtyLabel = booking.guests === 1 ? '1 unidad' : `${booking.guests} unidades`;
+      const pastryLabel = booking.pastry || 'Torta personalizada';
+      document.getElementById('summary-experience').textContent = `${payLabel} · ${qtyLabel}`;
+      document.getElementById('summary-pastry').textContent = pastryLabel;
+      document.getElementById('summary-contact').textContent = booking.email
+        ? `${booking.phone} · ${booking.email}`
+        : booking.phone;
+
+      const waBtn = document.getElementById('send-whatsapp-order-btn');
+      if (waBtn) {
+        const phone = String(app.WHATSAPP_CONFIG?.phone || '584125897720').replace(/\D/g, '');
+        const lines = [
+          `Hola, quiero confirmar mi pedido (${booking.code}):`,
+          `- Postre/Torta: ${pastryLabel}`,
+          `- Cantidad: ${qtyLabel}`,
+          `- Fecha y hora: ${formatHumanDate(booking.date)} a las ${booking.time}`,
+          `- Método de pago: ${payLabel}`,
+          `- Nombre: ${booking.name}`,
+          `- Teléfono: ${booking.phone}`
+        ];
+        if (booking.notes) lines.push(`- Detalles: ${booking.notes}`);
+        waBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+      }
 
       form.hidden = true;
       successView.hidden = false;
 
       if (activePill && activeCodeSpan) {
-        activeCodeSpan.textContent = `Reserva ${booking.code}`;
+        activeCodeSpan.textContent = `Pedido ${booking.code}`;
         activePill.hidden = false;
       }
     };
@@ -321,11 +335,11 @@
         if (chosen < todayMidnight) {
           setFieldError(dateInput, 'date-error', 'La fecha no puede estar en el pasado.');
           firstInvalid = firstInvalid || dateInput;
-        } else if (chosen.getDay() === 1) {
+        } else if (chosen.getDay() === 0) {
           setFieldError(
             dateInput,
             'date-error',
-            'Cerramos los lunes por fermentación de masas. Elige de martes a domingo.'
+            'Los domingos no realizamos entregas. Por favor elige de lunes a sábado.'
           );
           firstInvalid = firstInvalid || dateInput;
         } else {
@@ -334,7 +348,7 @@
       }
 
       if (!timeInput.value) {
-        setFieldError(null, 'time-error', 'Elige un turno horario disponible.');
+        setFieldError(null, 'time-error', 'Elige un horario de entrega disponible.');
         firstInvalid = firstInvalid || slotsContainer.querySelector('button:not(:disabled)') || dateInput;
       } else {
         setFieldError(null, 'time-error', '');
@@ -351,7 +365,7 @@
       const cleanPhone = phoneInput.value.trim();
       const digitsCount = cleanPhone.replace(/\D/g, '').length;
       if (digitsCount < 7 || digitsCount > 15) {
-        setFieldError(phoneInput, 'phone-error', 'Introduce un número de teléfono válido (ej. +34 612 345 678).');
+        setFieldError(phoneInput, 'phone-error', 'Introduce un teléfono válido (ej. +58 412 123 4567).');
         firstInvalid = firstInvalid || phoneInput;
       } else {
         setFieldError(phoneInput, 'phone-error', '');
@@ -359,8 +373,8 @@
 
       const cleanEmail = emailInput.value.trim();
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      if (!emailRegex.test(cleanEmail)) {
-        setFieldError(emailInput, 'email-error', 'Introduce una dirección de correo electrónico válida.');
+      if (cleanEmail && !emailRegex.test(cleanEmail)) {
+        setFieldError(emailInput, 'email-error', 'Introduce un correo válido o déjalo vacío.');
         firstInvalid = firstInvalid || emailInput;
       } else {
         setFieldError(emailInput, 'email-error', '');
@@ -373,10 +387,10 @@
 
       submitBtn.disabled = true;
       submitBtn.setAttribute('aria-busy', 'true');
-      submitLabel.textContent = 'Confirmando plaza en el salón…';
+      submitLabel.textContent = 'Preparando tu pedido…';
 
       const selectedExp =
-        form.querySelector('input[name="experience"]:checked')?.value || 'carta';
+        form.querySelector('input[name="experience"]:checked')?.value || 'pago_movil';
 
       window.setTimeout(() => {
         const randomCode = `TFM-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -401,10 +415,10 @@
 
         submitBtn.disabled = false;
         submitBtn.removeAttribute('aria-busy');
-        submitLabel.textContent = 'Confirmar reserva de mesa';
+        submitLabel.textContent = 'Confirmar pedido';
 
         populateSuccessView(currentBooking);
-      }, 380);
+      }, 280);
     });
 
     if (cancelBookingBtn) {
