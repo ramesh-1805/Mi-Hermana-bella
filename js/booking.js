@@ -22,6 +22,8 @@
     const slotsContainer = document.getElementById('time-slots');
     const timeInput = document.getElementById('booking-time');
     const pastrySelect = document.getElementById('booking-pastry');
+    const customPastryGroup = document.getElementById('custom-pastry-group');
+    const customPastryInput = document.getElementById('booking-custom-pastry');
     const nameInput = document.getElementById('booking-name');
     const phoneInput = document.getElementById('booking-phone');
     const emailInput = document.getElementById('booking-email');
@@ -184,6 +186,24 @@
 
     nameInput.addEventListener('input', () => setFieldError(nameInput, 'name-error', ''));
     phoneInput.addEventListener('input', () => setFieldError(phoneInput, 'phone-error', ''));
+
+    const syncCustomPastry = () => {
+      if (!pastrySelect || !customPastryGroup) return;
+      const isCustom = pastrySelect.value === '__otro__';
+      customPastryGroup.hidden = !isCustom;
+      if (isCustom && customPastryInput) {
+        customPastryInput.focus();
+      } else if (customPastryInput) {
+        setFieldError(customPastryInput, 'custom-pastry-error', '');
+      }
+    };
+
+    if (pastrySelect) {
+      pastrySelect.addEventListener('change', syncCustomPastry);
+    }
+    if (customPastryInput) {
+      customPastryInput.addEventListener('input', () => setFieldError(customPastryInput, 'custom-pastry-error', ''));
+    }
     if (emailInput) {
       emailInput.addEventListener('input', () => setFieldError(emailInput, 'email-error', ''));
     }
@@ -289,6 +309,7 @@
 
         if (presetPastry && pastrySelect) {
           pastrySelect.value = presetPastry;
+          syncCustomPastry();
         }
       }
 
@@ -377,6 +398,18 @@
         setFieldError(null, 'time-error', '');
       }
 
+      let chosenPastry = pastrySelect.value;
+      if (chosenPastry === '__otro__') {
+        const customVal = customPastryInput ? customPastryInput.value.trim() : '';
+        if (customVal.length < 3) {
+          setFieldError(customPastryInput, 'custom-pastry-error', 'Cuéntanos qué postre o torta te gustaría pedir.');
+          firstInvalid = firstInvalid || customPastryInput;
+        } else {
+          setFieldError(customPastryInput, 'custom-pastry-error', '');
+          chosenPastry = customVal;
+        }
+      }
+
       const cleanName = nameInput.value.trim();
       if (cleanName.length < 2) {
         setFieldError(nameInput, 'name-error', 'Introduce tu nombre y apellido (mínimo 2 caracteres).');
@@ -423,7 +456,7 @@
           date: dateVal,
           time: timeInput.value,
           guests: Number(guestsInput.value),
-          pastry: pastrySelect.value,
+          pastry: chosenPastry,
           name: cleanName,
           phone: cleanPhone,
           email: cleanEmail,

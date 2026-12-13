@@ -976,7 +976,21 @@
               <option value="Torta de Cumpleaños Personalizada (1 piso)">Torta de Cumpleaños Personalizada (1 piso)</option>
               <option value="Torta Temática Especial (2 o 3 pisos)">Torta Temática Especial (2 o 3 pisos)</option>
               <option value="Tarta de Fresas con Crema">Tarta de Fresas con Crema</option>
+              <option value="__otro__">Otro (especificar mi idea creativa)</option>
             </select>
+          </div>
+
+          <div class="form-group" id="custom-pastry-group" hidden>
+            <label for="booking-custom-pastry" class="form-label">Describe tu pedido creativo</label>
+            <input
+              type="text"
+              id="booking-custom-pastry"
+              name="customPastry"
+              class="form-input"
+              placeholder="Ej. Torta de 2 pisos con temática espacial, cupcakes de chocolate..."
+              aria-describedby="custom-pastry-error"
+            />
+            <p class="form-error" id="custom-pastry-error" role="alert" hidden></p>
           </div>
 
           <div class="form-row">
@@ -1174,7 +1188,7 @@
   <script src="js/navigation.js?v=20261212" defer></script>
   <script src="js/hero-video.js?v=20261212" defer></script>
   <script src="js/bento-marquee.js?v=20261212" defer></script>
-  <script src="js/booking.js?v=20261212d" defer></script>
+  <script src="js/booking.js?v=20261212e" defer></script>
   <script src="js/main.js?v=20261212" defer></script>
 </body>
 </html>
